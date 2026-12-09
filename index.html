@@ -91,8 +91,8 @@
   .hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
   .idea-btn { display: inline-flex; align-items: center; gap: 6px; flex: none; }
   .idea-btn svg { width: 18px; height: 18px; }
-  dialog#ideas { border: 0; border-radius: 14px; padding: 0; width: min(760px, 94vw); max-height: 86vh; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
-  dialog#ideas::backdrop { background: rgba(0,0,0,.4); }
+  dialog.dlg { border: 0; border-radius: 14px; padding: 0; width: min(760px, 94vw); max-height: 86vh; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  dialog.dlg::backdrop { background: rgba(0,0,0,.4); }
   .dlg-h { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; }
   .dlg-h h2 { margin: 0; font-size: 18px; }
   .dlg-b { padding: 6px 20px 20px; }
@@ -105,6 +105,13 @@
   .ideas b { display: block; font-size: 14px; }
   .ideas small { color: var(--muted); }
   .ideas .sub { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+  .hd-btns { display: flex; gap: 8px; flex: none; }
+  .tuto ol { margin: 6px 0 0; padding-left: 20px; }
+  .tuto li { margin: 5px 0; }
+  .tuto .tip { background: #fff8e1; border: 1px solid #f3d98b; border-radius: 8px; padding: 10px 12px; margin: 14px 0 4px; font-size: 14px; color: var(--ink); }
+  .tuto table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; }
+  .tuto td { border-top: 1px solid var(--line); padding: 7px 6px; vertical-align: top; }
+  .tuto td:first-child { font-weight: 600; white-space: nowrap; }
   footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 30px; }
 </style>
 </head>
@@ -117,13 +124,58 @@
       <h1>Avant / Après</h1>
       <p>Collez les liens de deux images de même taille, ajoutez une description, puis partagez ou intégrez la comparaison.</p>
     </div>
+    <div class="hd-btns">
+    <button id="tutoBtn" class="idea-btn" type="button" title="Comment obtenir deux images de même taille">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1f6feb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+      Tutoriel
+    </button>
     <button id="ideasBtn" class="idea-btn" type="button" title="Idées de comparaisons">
       <svg viewBox="0 0 24 24" fill="none" stroke="#e0a100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
       Idées
     </button>
+    </div>
   </header>
 
-  <dialog id="ideas" aria-labelledby="ideasTitle">
+  <dialog id="tuto" class="dlg" aria-labelledby="tutoTitle">
+    <div class="dlg-h">
+      <h2 id="tutoTitle">Tutoriel : obtenir deux images de même taille</h2>
+      <button type="button" data-close="tuto" aria-label="Fermer">✕</button>
+    </div>
+    <div class="dlg-b tuto">
+      <div class="tip"><b>L'astuce qui règle presque tout :</b> faites vos deux captures d'écran sans toucher à la fenêtre ni au zoom entre les deux. Elles auront exactement la même taille en pixels et le même cadrage. Windows : <b>Win + Maj + S</b>. Mac : <b>Cmd + Maj + 4</b>, puis <b>Espace</b> pour capturer toute la fenêtre.</div>
+
+      <h3>1. Trouver les deux images</h3>
+      <table>
+        <tr><td>IGN « Remonter le temps »</td><td><a href="https://remonterletemps.ign.fr" target="_blank" rel="noopener">remonterletemps.ign.fr</a> : photos aériennes de la France depuis les années 1950, avec un mode comparaison côte à côte. Cadrez, capturez l'année ancienne, changez de date, capturez à nouveau.</td></tr>
+        <tr><td>Géoportail</td><td><a href="https://geoportail.gouv.fr" target="_blank" rel="noopener">geoportail.gouv.fr</a> : même zone en photo aérienne, carte IGN, carte de Cassini ou d'état-major, carte géologique. Changez seulement de couche entre les deux captures.</td></tr>
+        <tr><td>Google Earth Pro</td><td>Logiciel gratuit pour ordinateur. Bouton « Images historiques » (icône horloge) : faites glisser le curseur de date sans bouger la vue. Fichier &gt; Enregistrer &gt; Enregistrer l'image donne aussi deux fichiers de même taille.</td></tr>
+        <tr><td>Copernicus Browser</td><td><a href="https://browser.dataspace.copernicus.eu" target="_blank" rel="noopener">browser.dataspace.copernicus.eu</a> : images Sentinel-2 gratuites (inscription gratuite). Idéal pour séismes, incendies, crues, en couleurs naturelles ou en infrarouge. Choisissez deux dates, gardez le même cadrage.</td></tr>
+        <tr><td>NASA Earth Observatory</td><td><a href="https://earthobservatory.nasa.gov" target="_blank" rel="noopener">earthobservatory.nasa.gov</a>, rubrique « World of Change » : paires d'images déjà alignées (glaciers, lacs, villes, déforestation).</td></tr>
+        <tr><td>Microscope, radio, œuvre</td><td>Pour une image brute et annotée, partez du même fichier : dupliquez-le, annotez la copie, et les tailles seront identiques.</td></tr>
+      </table>
+
+      <h3>2. Mettre les deux images à la même taille</h3>
+      <p>Si vos images ne font pas la même taille, recadrez-les ou redimensionnez-les avec un outil gratuit :</p>
+      <ol>
+        <li><b>Photopea</b> (<a href="https://photopea.com" target="_blank" rel="noopener">photopea.com</a>, en ligne, en français) : Image &gt; Taille de l'image pour redimensionner, outil Recadrage avec une taille fixe en pixels. Parfait aussi pour annoter (texte, flèches, calques).</li>
+        <li><b>Squoosh</b> (<a href="https://squoosh.app" target="_blank" rel="noopener">squoosh.app</a>, en ligne) : redimensionne et compresse une image sans rien installer.</li>
+        <li><b>Windows</b> : l'application Photos (Modifier &gt; Redimensionner) ou Paint (Redimensionner, en pixels, ratio décoché si besoin).</li>
+        <li><b>Mac</b> : Aperçu, menu Outils &gt; Ajuster la taille.</li>
+        <li><b>GIMP</b> (logiciel libre) : Image &gt; Échelle et taille de l'image.</li>
+      </ol>
+      <p>Conseil : visez environ 1600 à 2000 pixels de large, en JPG. Les photos HEIC de l'iPhone doivent être converties en JPG.</p>
+
+      <h3>3. Mettre les images en ligne et copier les liens</h3>
+      <ol>
+        <li><b>Nextcloud (apps.education.fr)</b> : clic sur le fichier &gt; Partager &gt; « Lien de partage », sans mot de passe. Copiez le lien.</li>
+        <li><b>Dropbox</b> : Partager &gt; Copier le lien (accès : « Toute personne disposant du lien »).</li>
+        <li><b>Google Drive</b> : Partager &gt; « Tous les utilisateurs disposant du lien » &gt; Copier le lien.</li>
+        <li>Collez les deux liens ici : le comparateur les transforme tout seul en liens directs et vérifie que les tailles correspondent.</li>
+      </ol>
+    </div>
+  </dialog>
+
+  <dialog id="ideas" class="dlg" aria-labelledby="ideasTitle">
     <div class="dlg-h">
       <h2 id="ideasTitle">Idées de comparaisons</h2>
       <button type="button" id="ideasClose" aria-label="Fermer">✕</button>
@@ -665,7 +717,9 @@
   });
   $("ideasBtn").addEventListener("click", () => $("ideas").showModal());
   $("ideasClose").addEventListener("click", () => $("ideas").close());
-  $("ideas").addEventListener("click", e => { if (e.target === $("ideas")) $("ideas").close(); });
+  $("tutoBtn").addEventListener("click", () => $("tuto").showModal());
+  document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => $(b.dataset.close).close()));
+  document.querySelectorAll("dialog.dlg").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 
   render();
   renderList();
