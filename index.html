@@ -170,6 +170,7 @@
         <li><b>Nextcloud (apps.education.fr)</b> : clic sur le fichier &gt; Partager &gt; « Lien de partage », sans mot de passe. Copiez le lien.</li>
         <li><b>Dropbox</b> : Partager &gt; Copier le lien (accès : « Toute personne disposant du lien »).</li>
         <li><b>Google Drive</b> : Partager &gt; « Tous les utilisateurs disposant du lien » &gt; Copier le lien. Le partage doit bien être réglé sur « Tous les utilisateurs disposant du lien », sinon l'image ne s'affichera pas pour les autres.</li>
+        <li><b>Attention à la durée de vie des liens :</b> sur Nextcloud, ouvrez les options du partage et vérifiez la date d'expiration (souvent imposée sur apps.education.fr). Si le partage expire, ou si le fichier est déplacé ou supprimé, la comparaison ne s'affichera plus nulle part, y compris dans les sites où vous l'avez intégrée.</li>
         <li>Collez les deux liens ici : le comparateur les transforme tout seul en liens directs et vérifie que les tailles correspondent.</li>
       </ol>
     </div>
@@ -244,6 +245,9 @@
 
   <section id="shareCard" class="card hidden">
     <h2>Partager et intégrer</h2>
+    <div class="tip" style="background:#fff8e1;border:1px solid #f3d98b;border-radius:8px;padding:10px 12px;font-size:14px">
+      <b>Durée de validité :</b> le lien et l'iframe fonctionnent tant que les deux images restent en ligne chez leur hébergeur. Ils cesseront de marcher si le partage expire (Nextcloud apps.education.fr impose souvent une date d'expiration : vérifiez-la ou repoussez-la dans les options du partage), si le partage est retiré, ou si le fichier est déplacé, renommé ou supprimé. Remplacer le fichier par une nouvelle version au même endroit garde en général le lien valide.
+    </div>
     <label for="shareUrl">Lien partageable</label>
     <div class="code">
       <input id="shareUrl" type="text" readonly>
@@ -265,7 +269,7 @@
   <section class="card">
     <h2>Mes comparaisons enregistrées</h2>
     <ul id="list" class="list"></ul>
-    <p class="empty" style="font-size:12px;margin-top:12px">Les comparaisons sont enregistrées dans ce navigateur. Les liens partagés et les codes d'intégration fonctionnent partout, car ils contiennent toutes les informations de la comparaison.</p>
+    <p class="empty" style="font-size:12px;margin-top:12px">Les comparaisons sont enregistrées dans ce navigateur uniquement : elles n'apparaîtront pas sur un autre ordinateur et seront perdues si vous videz les données de navigation. Gardez une copie des liens importants. Les liens partagés et les codes d'intégration fonctionnent partout, car ils contiennent toutes les informations de la comparaison.</p>
   </section>
 </div>
 
