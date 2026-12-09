@@ -89,11 +89,11 @@
     <div class="row">
       <div>
         <label for="urlA">Lien de l'image « avant »</label>
-        <input id="urlA" type="url" placeholder="https://…/avant.jpg">
+        <input id="urlA" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive">
       </div>
       <div>
         <label for="urlB">Lien de l'image « après »</label>
-        <input id="urlB" type="url" placeholder="https://…/apres.jpg">
+        <input id="urlB" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive">
       </div>
     </div>
     <label for="title">Titre</label>
@@ -281,6 +281,50 @@
     return { c, embed: p.get("embed") === "1" };
   }
 
+  /* ---------- Liens de partage -> liens directs ---------- */
+  // Retourne { url, source } ; source = nom du service si le lien a été converti.
+  function directImageUrl(raw) {
+    const s = (raw || "").trim();
+    let u;
+    try { u = new URL(s); } catch { return { url: s, source: "" }; }
+    if (!/^https?:$/.test(u.protocol)) return { url: s, source: "" };
+    const host = u.hostname.toLowerCase();
+
+    // Dropbox : www.dropbox.com/s/... ou /scl/fi/...  ->  raw=1 (garde rlkey)
+    if (/(^|\.)dropbox\.com$/.test(host) && !/^dl\.dropboxusercontent\.com$/.test(host)) {
+      if (/^\/(s|scl\/fi|sh)\//.test(u.pathname)) {
+        u.hostname = "www.dropbox.com";
+        u.searchParams.delete("dl");
+        u.searchParams.set("raw", "1");
+        return { url: u.href, source: "Dropbox" };
+      }
+    }
+
+    // Google Drive : /file/d/ID/view ou open?id=ID  ->  miniature pleine taille
+    if (host === "drive.google.com" || host === "docs.google.com") {
+      const m = u.pathname.match(/\/file\/d\/([^/]+)/);
+      const id = m ? m[1] : u.searchParams.get("id");
+      if (id && !/\/thumbnail$/.test(u.pathname)) {
+        return { url: "https://drive.google.com/thumbnail?id=" + encodeURIComponent(id) + "&sz=w4000", source: "Google Drive" };
+      }
+    }
+
+    // Nextcloud / ownCloud : https://serveur/(index.php/)s/TOKEN  ->  .../s/TOKEN/download
+    const nc = u.pathname.match(/^(.*\/s\/[A-Za-z0-9]{6,})\/?$/);
+    if (nc) {
+      // Partage de dossier avec un fichier précis (?path=/x&files=photo.jpg)
+      const files = u.searchParams.get("files");
+      const path = u.searchParams.get("path") || "/";
+      u.pathname = nc[1] + "/download";
+      u.search = "";
+      if (files) { u.searchParams.set("path", path); u.searchParams.set("files", files); }
+      return { url: u.href, source: "Nextcloud" };
+    }
+    // Lien Nextcloud d'aperçu : /s/TOKEN/preview reste valide tel quel.
+
+    return { url: u.href, source: "" };
+  }
+
   /* ---------- Vue partagée / intégrée ---------- */
   const q = fromQuery();
   if (q) {
@@ -294,6 +338,7 @@
     $("vDesc").classList.toggle("hidden", embed || !c.d);
     $("vFooter").classList.toggle("hidden", embed);
     $("vMake").href = baseUrl();
+    c.a = directImageUrl(c.a).url; c.b = directImageUrl(c.b).url;
     makeSlider($("vSlider"), c);
     return;
   }
@@ -308,10 +353,14 @@
 
   function readForm() {
     return {
-      a: $("urlA").value.trim(), b: $("urlB").value.trim(),
+      a: directImageUrl($("urlA").value).url, b: directImageUrl($("urlB").value).url,
       t: $("title").value.trim(), d: $("desc").value.trim(),
       la: $("labA").value.trim(), lb: $("labB").value.trim()
     };
+  }
+  function convNote() {
+    const src = [directImageUrl($("urlA").value).source, directImageUrl($("urlB").value).source].filter(Boolean);
+    return src.length ? ` Lien${src.length > 1 ? "s" : ""} ${[...new Set(src)].join(" et ")} converti${src.length > 1 ? "s" : ""} automatiquement en lien direct.` : "";
   }
   function setMsg(el, text, kind) { el.textContent = text; el.className = "msg " + (kind || ""); }
   const validUrl = s => { try { const u = new URL(s); return /^https?:$/.test(u.protocol); } catch { return false; } };
@@ -338,18 +387,18 @@
     setMsg($("checkMsg"), "Chargement des images…");
     makeSlider($("preview"), c, (ra, rb) => {
       if (!ra.ok || !rb.ok) {
-        setMsg($("checkMsg"), "Une image ne se charge pas. Vérifiez que le lien pointe directement vers l'image (.jpg, .png, .webp…) et que le site autorise son affichage ailleurs.", "err");
+        setMsg($("checkMsg"), "Une image ne se charge pas." + convNote() + " Vérifiez que le lien de partage est public (sans mot de passe ni date d'expiration dépassée) et qu'il s'agit bien d'une image (JPG, PNG, WebP…). Les photos HEIC de l'iPhone ne s'affichent pas dans la plupart des navigateurs.", "err");
         return;
       }
       c.w = ra.w; c.h = ra.h;
       current = c;
       $("saveBtn").disabled = false;
       if (ra.w === rb.w && ra.h === rb.h) {
-        setMsg($("checkMsg"), `Les deux images font ${ra.w} × ${ra.h} px.`, "ok");
+        setMsg($("checkMsg"), `Les deux images font ${ra.w} × ${ra.h} px.` + convNote(), "ok");
       } else if (Math.abs(ra.w / ra.h - rb.w / rb.h) < 0.01) {
-        setMsg($("checkMsg"), `Tailles différentes (${ra.w} × ${ra.h} et ${rb.w} × ${rb.h}) mais même proportion : la comparaison reste correcte.`, "warn");
+        setMsg($("checkMsg"), `Tailles différentes (${ra.w} × ${ra.h} et ${rb.w} × ${rb.h}) mais même proportion : la comparaison reste correcte.` + convNote(), "warn");
       } else {
-        setMsg($("checkMsg"), `Attention : les images n'ont pas la même taille (${ra.w} × ${ra.h} et ${rb.w} × ${rb.h}). L'image « après » sera recadrée pour s'aligner.`, "warn");
+        setMsg($("checkMsg"), `Attention : les images n'ont pas la même taille (${ra.w} × ${ra.h} et ${rb.w} × ${rb.h}). L'image « après » sera recadrée pour s'aligner.` + convNote(), "warn");
       }
     });
   }
