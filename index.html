@@ -227,7 +227,7 @@
         const r = await tryOne(img, u);
         if (r.ok) return r;
       }
-      return { ok: false };
+      return { ok: false, tried: d.url };
     };
     Promise.all([load(imgBefore, c.a), load(imgAfter, c.b)]).then(([ra, rb]) => {
       if (ra.ok && !c.w) box.style.aspectRatio = `${ra.w} / ${ra.h}`;
@@ -292,7 +292,7 @@
   /* ---------- Liens de partage -> liens directs ---------- */
   // Retourne { url, source } ; source = nom du service si le lien a été converti.
   function directImageUrl(raw) {
-    const s = (raw || "").trim();
+    const s = (raw || "").trim().replace(/&amp;/g, "&");
     let u;
     try { u = new URL(s); } catch { return { url: s, source: "" }; }
     if (!/^https?:$/.test(u.protocol)) return { url: s, source: "" };
@@ -301,10 +301,10 @@
     // Dropbox : www.dropbox.com/s/... ou /scl/fi/...  ->  raw=1 (garde rlkey)
     if (/(^|\.)dropbox\.com$/.test(host) && !/^dl\.dropboxusercontent\.com$/.test(host)) {
       if (/^\/(s|scl\/fi|sh)\//.test(u.pathname)) {
-        u.hostname = "www.dropbox.com";
-        u.searchParams.delete("dl");
-        u.searchParams.set("raw", "1");
-        return { url: u.href, source: "Dropbox" };
+        u.searchParams.delete("dl"); u.searchParams.delete("raw");
+        const direct = new URL(u.href); direct.hostname = "dl.dropboxusercontent.com";
+        const raw = new URL(u.href); raw.hostname = "www.dropbox.com"; raw.searchParams.set("raw", "1");
+        return { url: direct.href, source: "Dropbox", alts: [raw.href] };
       }
     }
 
@@ -399,6 +399,11 @@
     makeSlider($("preview"), c, (ra, rb) => {
       if (!ra.ok || !rb.ok) {
         setMsg($("checkMsg"), "Une image ne se charge pas." + convNote() + " Vérifiez que le lien de partage est public (sans mot de passe ni date d'expiration dépassée) et qu'il s'agit bien d'une image (JPG, PNG, WebP…). Les photos HEIC de l'iPhone ne s'affichent pas dans la plupart des navigateurs.", "err");
+        for (const [r, lab] of [[ra, "avant"], [rb, "après"]]) if (!r.ok && r.tried) {
+          const a = document.createElement("a"); a.href = r.tried; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.textContent = `Tester le lien direct « ${lab} »`;
+          $("checkMsg").append(" ", a, ".");
+        }
         return;
       }
       c.w = ra.w; c.h = ra.h;
