@@ -1,11 +1,95 @@
 # Avant / Après
 
-Comparateur d'images avant / après avec barre coulissante verticale.
+Comparateur d'images en ligne avec barre coulissante, pensé pour la classe et pour les sites web.
 
-Site : https://cfoveau.github.io/avant-apres/
+👉 **Utiliser l'outil : https://cfoveau.github.io/avant-apres/**
 
-- Collez les liens de deux images de même taille, ajoutez un titre et une description.
-- Enregistrez la comparaison (liste conservée dans votre navigateur).
-- Copiez le lien partageable ou le code d'intégration (iframe) pour un site ou un média.
+On colle les liens de deux images de même taille, on ajoute un titre et une description, et on obtient une comparaison interactive : en faisant glisser la barre, on passe d'une image à l'autre. La comparaison peut être partagée par un simple lien ou intégrée dans un site, un blog, un ENT ou un média grâce à un code iframe.
 
-Les liens et iframes contiennent toutes les informations de la comparaison : aucun serveur ni base de données n'est nécessaire.
+## Le principe : tout est dans le lien
+
+L'outil n'a **ni serveur, ni base de données, ni compte**. C'est une seule page web.
+
+Quand vous enregistrez une comparaison, toutes ses informations (adresses des deux images, titre, description, étiquettes, orientation et position de la barre, taille des images) sont écrites **dans le lien partageable lui-même**. Quiconque ouvre ce lien voit donc exactement la même comparaison, sur n'importe quel appareil, sans rien installer.
+
+Conséquences :
+
+- **Les images ne sont pas copiées.** Elles restent chez votre hébergeur (Nextcloud, Dropbox, Google Drive, votre site…) et sont affichées directement depuis là.
+- **Le lien fonctionne tant que les images restent en ligne.** Si le partage expire (Nextcloud apps.education.fr impose souvent une date d'expiration), s'il est retiré, ou si le fichier est déplacé, renommé ou supprimé, la comparaison ne s'affiche plus, y compris dans les sites où elle est intégrée. Remplacer un fichier par une nouvelle version au même endroit garde en général le lien valide.
+- **Aucune donnée personnelle n'est collectée.** Rien n'est envoyé à un serveur de l'outil.
+
+## Fonctionnalités
+
+- **Barre verticale ou horizontale** : comparaison gauche / droite ou haut / bas.
+- **Position de départ réglable** de 0 à 100 %.
+- **Étiquettes personnalisables** (« Avant / Après », « Brute / Annotée », « 1950 / Aujourd'hui », « Visible / Infrarouge »…).
+- **Vérification des tailles** : l'outil indique si les deux images ont les mêmes dimensions en pixels.
+- **Lien partageable** et **deux codes d'intégration** :
+  - une iframe *responsive* qui s'adapte à la largeur de la page, avec la description en légende ;
+  - une iframe à taille fixe, pour les éditeurs qui n'acceptent pas le CSS.
+- **Accessibilité** : la barre se déplace aussi au clavier (flèches, Maj + flèches pour aller plus vite, Début / Fin), et la description sert de texte alternatif aux images.
+- **Bouton « Idées »** : une trentaine d'exemples pédagogiques (SVT, géographie, histoire, physique-chimie, arts…) qui pré-remplissent le titre et les étiquettes.
+- **Bouton « Tutoriel »** : comment trouver deux images au même cadrage, les mettre à la même taille et les partager.
+
+## Hébergeurs d'images compatibles
+
+Collez simplement le lien de partage, l'outil le convertit tout seul en lien direct vers l'image :
+
+| Hébergeur | Ce qu'il faut faire |
+|---|---|
+| **Nextcloud** (dont apps.education.fr) | Partager › Lien de partage, sans mot de passe. Vérifiez la date d'expiration. |
+| **Dropbox** | Partager › Copier le lien (« Toute personne disposant du lien »). |
+| **Google Drive** | Partager › « Tous les utilisateurs disposant du lien » › Copier le lien. |
+| **Tout autre site** | Un lien qui mène directement à l'image (JPG, PNG, WebP…). |
+
+Les photos HEIC de l'iPhone ne s'affichent pas dans la plupart des navigateurs : convertissez-les en JPG.
+
+## Obtenir deux images de même taille
+
+L'astuce la plus simple : faire les deux captures d'écran **sans toucher à la fenêtre ni au zoom** entre les deux (Windows : `Win + Maj + S` ; Mac : `Cmd + Maj + 4`). Elles ont alors la même taille et le même cadrage.
+
+Sources utiles : [IGN Remonter le temps](https://remonterletemps.ign.fr), [Géoportail](https://geoportail.gouv.fr), Google Earth Pro (images historiques), [Copernicus Browser](https://browser.dataspace.copernicus.eu), [NASA Earth Observatory](https://earthobservatory.nasa.gov).
+
+Pour redimensionner ou annoter : [Photopea](https://photopea.com), [Squoosh](https://squoosh.app), Photos ou Paint (Windows), Aperçu (Mac), GIMP.
+
+Pour une paire « brute / annotée », dupliquez l'image puis annotez la copie : les tailles sont identiques d'office.
+
+## « Mes comparaisons » : une liste gardée dans le navigateur
+
+La liste des comparaisons enregistrées est stockée **uniquement dans le navigateur** (stockage local), sur l'appareil utilisé :
+
+- elle n'apparaît pas sur un autre ordinateur ni sur le téléphone ;
+- elle disparaît si l'on vide les données de navigation ou en navigation privée.
+
+Pour la sauvegarder ou changer d'appareil, utilisez **Exporter ma liste** (fichier `.json`) puis **Importer une sauvegarde** sur l'autre appareil. L'import fusionne les listes sans créer de doublons.
+
+Les liens et iframes déjà publiés **ne dépendent pas de cette liste** : ils continuent de fonctionner même si elle est effacée.
+
+## Intégrer une comparaison dans un site
+
+Après avoir enregistré une comparaison, copiez l'un des deux codes proposés et collez-le dans le mode HTML de votre éditeur (WordPress, Moodle, ENT, Genially, Padlet, Digipad…). Exemple :
+
+```html
+<figure style="margin:0;max-width:1600px">
+  <iframe src="https://cfoveau.github.io/avant-apres/?a=…&b=…&embed=1"
+          title="Recul du glacier" style="width:100%;aspect-ratio:1600/1000;border:0;display:block"
+          loading="lazy" allowfullscreen></iframe>
+  <figcaption>Mer de Glace, 1900 et aujourd'hui.</figcaption>
+</figure>
+```
+
+## Paramètres du lien (pour les curieux)
+
+| Paramètre | Rôle |
+|---|---|
+| `a`, `b` | adresses des images « avant » et « après » |
+| `t`, `d` | titre et description |
+| `la`, `lb` | étiquettes des deux images (par défaut « Avant » / « Après ») |
+| `o` | orientation : `v` verticale (par défaut) ou `h` horizontale |
+| `p` | position de départ de la barre, en % (50 par défaut) |
+| `w`, `h` | taille des images en pixels, pour réserver la bonne proportion |
+| `embed=1` | affichage épuré pour l'intégration en iframe |
+
+## Technique
+
+Un seul fichier `index.html` (HTML, CSS et JavaScript, sans dépendance), publié avec GitHub Pages depuis la branche `main`.
