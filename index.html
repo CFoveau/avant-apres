@@ -113,7 +113,17 @@
   .tuto .tip { background: #fff8e1; border: 1px solid #f3d98b; border-radius: 8px; padding: 10px 12px; margin: 14px 0 4px; font-size: 14px; color: var(--ink); }
   .tuto table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 6px; }
   .tuto td { border-top: 1px solid var(--line); padding: 7px 6px; vertical-align: top; }
-  .tuto td:first-child { font-weight: 600; white-space: nowrap; }
+  .tuto td:first-child { font-weight: 600; width: 28%; }
+  dialog.dlg { max-width: calc(100% - 16px); overflow-x: hidden; overflow-wrap: anywhere; }
+  .dlg-b { overflow-wrap: anywhere; }
+  @media (max-width: 620px) {
+    dialog.dlg { width: calc(100% - 16px); max-height: 92vh; margin: auto; }
+    .dlg-h { padding: 12px 14px; } .dlg-h h2 { font-size: 16px; }
+    .dlg-b { padding: 4px 14px 16px; }
+    .tuto table, .tuto tbody, .tuto tr, .tuto td { display: block; width: auto; }
+    .tuto tr { border-top: 1px solid var(--line); padding: 6px 0; }
+    .tuto td, .tuto td:first-child { border: 0; padding: 2px 0; width: auto; }
+  }
   footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 30px; }
 </style>
 </head>
