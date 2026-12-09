@@ -61,6 +61,21 @@
   .ba .tag { position: absolute; top: 10px; padding: 3px 9px; font-size: 12px; font-weight: 700; letter-spacing: .03em;
              color: #fff; background: rgba(0,0,0,.55); border-radius: 4px; pointer-events: none; text-transform: uppercase; }
   .ba .tag.l { left: 10px; } .ba .tag.r { right: 10px; }
+  /* Barre horizontale (déplacement de haut en bas) */
+  .ba.horiz { cursor: ns-resize; touch-action: pan-x; }
+  .ba.horiz .before { clip-path: inset(0 0 calc(100% - var(--pos, 50%)) 0); }
+  .ba.horiz .bar { top: var(--pos, 50%); bottom: auto; left: 0; right: 0; width: auto; height: 3px; margin: -1.5px 0 0 0; }
+  .ba.horiz .knob svg { transform: rotate(90deg); }
+  .ba.horiz .tag.r { top: auto; bottom: 10px; left: 10px; right: auto; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+  @media (max-width: 680px) { .opts { grid-template-columns: 1fr; } }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg label { margin: 0; padding: 8px 14px; font-weight: 600; cursor: pointer; font-size: 14px; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label:has(input:checked) { background: var(--accent); color: #fff; }
+  .range { display: flex; gap: 10px; align-items: center; }
+  .range input[type=range] { flex: 1; }
+  .range input[type=number] { width: 72px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
   .ba:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
   .ba .ph { position: absolute; inset: 0; display: grid; place-items: center; color: #aaa; font-size: 14px; padding: 20px; text-align: center; }
 
@@ -102,12 +117,28 @@
     <textarea id="desc" maxlength="1000" placeholder="Texte affiché sous la comparaison (et utilisé comme texte alternatif)"></textarea>
     <div class="row">
       <div>
-        <label for="labA">Étiquette gauche</label>
+        <label for="labA">Étiquette de l'image « avant »</label>
         <input id="labA" type="text" maxlength="30" value="Avant">
       </div>
       <div>
-        <label for="labB">Étiquette droite</label>
+        <label for="labB">Étiquette de l'image « après »</label>
         <input id="labB" type="text" maxlength="30" value="Après">
+      </div>
+    </div>
+    <div class="opts">
+      <div>
+        <label>Barre de comparaison</label>
+        <div class="seg" role="radiogroup" aria-label="Orientation de la barre">
+          <label><input type="radio" name="orient" value="v" checked>Verticale (gauche / droite)</label>
+          <label><input type="radio" name="orient" value="h">Horizontale (haut / bas)</label>
+        </div>
+      </div>
+      <div>
+        <label for="startPos">Position de départ de la barre (%)</label>
+        <div class="range">
+          <input id="startRange" type="range" min="0" max="100" step="1" value="50" aria-label="Position de départ">
+          <input id="startPos" type="number" min="0" max="100" step="1" value="50">
+        </div>
       </div>
     </div>
     <div id="checkMsg" class="msg"></div>
@@ -178,6 +209,9 @@
     const ratio = (c.w && c.h) ? `${c.w} / ${c.h}` : "16 / 9";
     box.style.aspectRatio = ratio;
     const alt = (c.d || c.t || "").slice(0, 200);
+    const horiz = c.o === "h";
+    box.classList.toggle("horiz", horiz);
+    box.setAttribute("aria-orientation", horiz ? "vertical" : "horizontal");
     box.innerHTML = `
       <div class="after"><img alt=""></div>
       <div class="before"><img alt=""></div>
@@ -196,10 +230,11 @@
       box.style.setProperty("--pos", pos + "%");
       box.setAttribute("aria-valuenow", Math.round(pos));
     };
-    set(50);
+    const start = Number.isFinite(+c.p) && c.p !== "" && c.p !== undefined ? +c.p : 50;
+    set(start);
     const fromEvent = e => {
       const r = box.getBoundingClientRect();
-      set(((e.clientX - r.left) / r.width) * 100);
+      set(horiz ? ((e.clientY - r.top) / r.height) * 100 : ((e.clientX - r.left) / r.width) * 100);
     };
     let drag = false;
     box.addEventListener("pointerdown", e => { drag = true; box.setPointerCapture(e.pointerId); fromEvent(e); });
@@ -208,8 +243,8 @@
     box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
     box.addEventListener("keydown", e => {
       const step = e.shiftKey ? 10 : 2;
-      if (e.key === "ArrowLeft") { set(pos - step); e.preventDefault(); }
-      else if (e.key === "ArrowRight") { set(pos + step); e.preventDefault(); }
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") { set(pos - step); e.preventDefault(); }
+      else if (e.key === "ArrowRight" || e.key === "ArrowDown") { set(pos + step); e.preventDefault(); }
       else if (e.key === "Home") { set(0); e.preventDefault(); }
       else if (e.key === "End") { set(100); e.preventDefault(); }
     });
@@ -244,7 +279,7 @@
   }
 
   /* ---------- Encodage dans l'URL ---------- */
-  const FIELDS = ["a", "b", "t", "d", "la", "lb", "w", "h"];
+  const FIELDS = ["a", "b", "t", "d", "la", "lb", "o", "p", "w", "h"];
   function baseUrl() {
     const u = new URL(location.href);
     u.search = ""; u.hash = "";
@@ -257,6 +292,8 @@
       if (v === undefined || v === null || v === "") continue;
       if (k === "la" && v === "Avant") continue;
       if (k === "lb" && v === "Après") continue;
+      if (k === "o" && v === "v") continue;
+      if (k === "p" && +v === 50) continue;
       p.set(k, v);
     }
     if (c.la === "") p.set("la", "");
@@ -366,7 +403,9 @@
     return {
       a: directImageUrl($("urlA").value).url, b: directImageUrl($("urlB").value).url,
       t: $("title").value.trim(), d: $("desc").value.trim(),
-      la: $("labA").value.trim(), lb: $("labB").value.trim()
+      la: $("labA").value.trim(), lb: $("labB").value.trim(),
+      o: document.querySelector('input[name=orient]:checked').value,
+      p: clampPos($("startPos").value)
     };
   }
   function convNote() {
@@ -419,6 +458,13 @@
     });
   }
   ["urlA", "urlB", "title", "desc", "labA", "labB"].forEach(id => $(id).addEventListener("input", refresh));
+  function clampPos(v) { v = Math.round(+v); return Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 50; }
+  function setOrient(o) { document.querySelector(`input[name=orient][value="${o === "h" ? "h" : "v"}"]`).checked = true; }
+  function setPos(v) { $("startPos").value = $("startRange").value = clampPos(v); }
+  document.querySelectorAll("input[name=orient]").forEach(r => r.addEventListener("change", refresh));
+  $("startRange").addEventListener("input", () => { $("startPos").value = $("startRange").value; refresh(); });
+  $("startPos").addEventListener("input", () => { $("startRange").value = clampPos($("startPos").value); refresh(); });
+  $("startPos").addEventListener("change", () => setPos($("startPos").value));
 
   function showShare(c) {
     $("shareCard").classList.remove("hidden");
@@ -452,6 +498,7 @@
     $("formTitle").textContent = "Nouvelle comparaison";
     ["urlA", "urlB", "title", "desc"].forEach(id => $(id).value = "");
     $("labA").value = "Avant"; $("labB").value = "Après";
+    setOrient("v"); setPos(50);
     $("shareCard").classList.add("hidden");
     setMsg($("saveMsg"), "");
     render();
@@ -464,6 +511,7 @@
     $("urlA").value = item.a; $("urlB").value = item.b;
     $("title").value = item.t || ""; $("desc").value = item.d || "";
     $("labA").value = item.la ?? "Avant"; $("labB").value = item.lb ?? "Après";
+    setOrient(item.o || "v"); setPos(item.p ?? 50);
     setMsg($("saveMsg"), "");
     render();
     showShare(item);
