@@ -87,6 +87,24 @@
   body.embed .ba { border-radius: 0; }
   body.embed .caption { margin: 0; padding: 6px 10px; font-size: 13px; color: var(--muted); background: #fff; }
   .hidden { display: none !important; }
+  /* ---------- Idées ---------- */
+  .hd { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .idea-btn { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+  .idea-btn svg { width: 18px; height: 18px; }
+  dialog#ideas { border: 0; border-radius: 14px; padding: 0; width: min(760px, 94vw); max-height: 86vh; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+  dialog#ideas::backdrop { background: rgba(0,0,0,.4); }
+  .dlg-h { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; }
+  .dlg-h h2 { margin: 0; font-size: 18px; }
+  .dlg-b { padding: 6px 20px 20px; }
+  .dlg-b h3 { font-size: 15px; margin: 18px 0 4px; }
+  .dlg-b p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+  .ideas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 620px) { .ideas { grid-template-columns: 1fr; } }
+  .ideas button { width: 100%; text-align: left; font-weight: 400; padding: 10px 12px; line-height: 1.35; }
+  .ideas button:hover { border-color: var(--accent); }
+  .ideas b { display: block; font-size: 14px; }
+  .ideas small { color: var(--muted); }
+  .ideas .sub { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
   footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 30px; }
 </style>
 </head>
@@ -94,10 +112,27 @@
 
 <!-- ===================== ÉDITEUR ===================== -->
 <div id="editor" class="wrap hidden">
-  <header>
-    <h1>Avant / Après</h1>
-    <p>Collez les liens de deux images de même taille, ajoutez une description, puis partagez ou intégrez la comparaison.</p>
+  <header class="hd">
+    <div>
+      <h1>Avant / Après</h1>
+      <p>Collez les liens de deux images de même taille, ajoutez une description, puis partagez ou intégrez la comparaison.</p>
+    </div>
+    <button id="ideasBtn" class="idea-btn" type="button" title="Idées de comparaisons">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#e0a100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+      Idées
+    </button>
   </header>
+
+  <dialog id="ideas" aria-labelledby="ideasTitle">
+    <div class="dlg-h">
+      <h2 id="ideasTitle">Idées de comparaisons</h2>
+      <button type="button" id="ideasClose" aria-label="Fermer">✕</button>
+    </div>
+    <div class="dlg-b">
+      <p style="margin-top:12px">Cliquez sur une idée pour pré-remplir le titre et les étiquettes. Il ne vous restera qu'à coller vos deux liens d'image.</p>
+      <div id="ideasBody"></div>
+    </div>
+  </dialog>
 
   <section class="card">
     <h2 id="formTitle">Nouvelle comparaison</h2>
@@ -391,6 +426,69 @@
     return;
   }
 
+  /* ---------- Idées ---------- */
+  const IDEAS = [
+    { cat: "Avant / après : la même vue à deux moments", hint: "Deux images prises du même point de vue, à des dates différentes.", la: "Avant", lb: "Après", items: [
+      ["Géographie", "Ville avant et après un séisme", "Images satellites (ex. Copernicus, Maxar Open Data)"],
+      ["SVT / Géographie", "Recul d'un glacier", "Mer de Glace, glacier d'Aletsch : photo ancienne et récente", "1900", "Aujourd'hui"],
+      ["Géographie", "Inondation ou crue", "Vallée avant et pendant la crue (Sentinel-2)", "Avant", "Pendant"],
+      ["Géographie", "Déforestation", "Amazonie à 20 ans d'intervalle (Landsat / Google Earth)"],
+      ["Géographie", "Étalement urbain", "Une commune sur la photo aérienne IGN « Remonter le temps » et aujourd'hui", "Années 1950", "Aujourd'hui"],
+      ["SVT", "Éruption volcanique", "Paysage avant et après une coulée de lave"],
+      ["SVT / Géographie", "Recul du trait de côte", "Falaise ou dune : photo aérienne ancienne et récente", "Avant", "Aujourd'hui"],
+      ["Histoire", "Ville détruite puis reconstruite", "Le Havre, Saint-Malo, Oradour… 1944 et aujourd'hui", "1944", "Aujourd'hui"],
+      ["Histoire / Arts", "Restauration d'une œuvre", "Tableau ou monument avant et après restauration"],
+      ["SVT / Géographie", "Forêt avant et après un incendie", "Images Sentinel-2 d'un massif incendié, puis la repousse"],
+      ["SVT", "Croissance d'une plante", "Même cadrage au jour 0 et au jour 10 (germination, tropisme)", "J0", "J+10"],
+      ["SVT", "Saisons et phénologie", "Même arbre ou forêt en hiver et en été", "Hiver", "Été"],
+      ["Physique-chimie", "Réaction chimique", "Tube à essai avant et après ajout d'un réactif"],
+      ["Technologie", "Chantier ou aménagement", "Cour d'école, bâtiment, rond-point avant et après travaux"],
+    ]},
+    { cat: "Brute / annotée : la même image, avec et sans explications", hint: "Deux images identiques : l'originale, et une copie annotée (légendes, flèches, contours).", la: "Brute", lb: "Annotée", items: [
+      ["SVT", "Observation au microscope", "Cellules d'oignon, de joue, mitose : image brute puis légendée"],
+      ["SVT", "Lame mince de roche", "Granite, basalte en lumière polarisée, minéraux identifiés"],
+      ["SVT", "Radiographie ou IRM", "Squelette, fracture, cerveau : image médicale et structures nommées"],
+      ["SVT / Géologie", "Affleurement ou paysage géologique", "Photo de terrain puis couches, failles et plis tracés"],
+      ["Géographie", "Image satellite à interpréter", "Ville, delta, littoral : photo puis croquis de paysage superposé"],
+      ["Géographie", "Paysage à lire", "Photo puis plans (premier, second, arrière-plan) et éléments repérés"],
+      ["Histoire / HDA", "Œuvre d'art analysée", "Tableau puis lignes de force, personnages, symboles"],
+      ["Histoire", "Document historique", "Affiche ou caricature puis éléments à décrypter"],
+      ["Physique-chimie", "Expérience ou montage", "Photo du montage puis noms du matériel et schéma électrique"],
+      ["Physique", "Chronophotographie", "Mouvement brut puis positions pointées et vecteurs vitesse"],
+      ["Mathématiques", "Géométrie dans le réel", "Bâtiment ou objet puis figures, axes de symétrie, angles"],
+      ["Histoire", "Document historique et transcription", "Manuscrit ou archive ancienne puis texte transcrit en surimpression", "Original", "Transcription"],
+      ["Langues / Français", "Texte ou manuscrit", "Page brute puis surlignages et annotations d'analyse"],
+    ]},
+    { cat: "Deux regards sur le même lieu ou le même objet", hint: "Même cadrage, mais deux façons de voir : capteur, éclairage, type de carte.", la: "Vue 1", lb: "Vue 2", items: [
+      ["Physique / SVT", "Visible et infrarouge", "Photo classique et caméra thermique (isolation, animaux, corps)", "Visible", "Infrarouge"],
+      ["Géographie", "Couleurs naturelles et fausses couleurs", "Image Sentinel-2 en vraies couleurs et en infrarouge (végétation en rouge)", "Couleurs naturelles", "Fausses couleurs"],
+      ["SVT", "Carte géologique et image satellite", "Même zone sur Géoportail : photo aérienne puis carte géologique", "Satellite", "Carte géologique"],
+      ["Histoire / Géographie", "Carte ancienne et carte actuelle", "Carte de Cassini ou d'état-major et carte IGN d'aujourd'hui", "Carte ancienne", "Carte actuelle"],
+      ["SVT", "Lumière naturelle et polarisée", "Lame mince observée en LPNA puis en LPA", "LPNA", "LPA"],
+      ["Astronomie", "Le ciel dans deux longueurs d'onde", "Nébuleuse vue par Hubble (visible) et par James Webb (infrarouge)", "Hubble", "James Webb"],
+    ]},
+  ];
+  function renderIdeas(onPick) {
+    const body = $("ideasBody");
+    body.innerHTML = "";
+    for (const g of IDEAS) {
+      const h = document.createElement("h3"); h.textContent = g.cat;
+      const p = document.createElement("p"); p.textContent = g.hint;
+      const ul = document.createElement("ul"); ul.className = "ideas";
+      for (const [sub, title, desc, la, lb] of g.items) {
+        const li = document.createElement("li");
+        const b = document.createElement("button"); b.type = "button";
+        const s1 = document.createElement("span"); s1.className = "sub"; s1.textContent = sub;
+        const t = document.createElement("b"); t.textContent = title;
+        const d = document.createElement("small"); d.textContent = desc;
+        b.append(s1, t, d);
+        b.onclick = () => onPick({ t: title, la: la || g.la, lb: lb || g.lb });
+        li.appendChild(b); ul.appendChild(li);
+      }
+      body.append(h, p, ul);
+    }
+  }
+
   /* ---------- Éditeur ---------- */
   $("editor").classList.remove("hidden");
   let current = null;   // comparaison en cours (avec dimensions)
@@ -556,6 +654,18 @@
     setTimeout(() => e.target.textContent = old, 1400);
   });
   $("openBtn").addEventListener("click", () => window.open($("shareUrl").value, "_blank", "noopener"));
+
+  renderIdeas(idea => {
+    if (!$("title").value.trim() || window.confirm("Remplacer le titre et les étiquettes actuels par cette idée ?")) {
+      $("title").value = idea.t; $("labA").value = idea.la; $("labB").value = idea.lb;
+      render();
+    }
+    $("ideas").close();
+    $("urlA").focus();
+  });
+  $("ideasBtn").addEventListener("click", () => $("ideas").showModal());
+  $("ideasClose").addEventListener("click", () => $("ideas").close());
+  $("ideas").addEventListener("click", e => { if (e.target === $("ideas")) $("ideas").close(); });
 
   render();
   renderList();
