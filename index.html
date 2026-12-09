@@ -183,6 +183,14 @@
         <li><b>Attention à la durée de vie des liens :</b> sur Nextcloud, ouvrez les options du partage et vérifiez la date d'expiration (souvent imposée sur apps.education.fr). Si le partage expire, ou si le fichier est déplacé ou supprimé, la comparaison ne s'affichera plus nulle part, y compris dans les sites où vous l'avez intégrée.</li>
         <li>Collez les deux liens ici : le comparateur les transforme tout seul en liens directs et vérifie que les tailles correspondent.</li>
       </ol>
+
+      <h3>4. Sauvegarder vos comparaisons</h3>
+      <ol>
+        <li>La liste « Mes comparaisons enregistrées » est gardée <b>dans ce navigateur seulement</b>. Elle ne vous suit pas sur un autre ordinateur ni sur votre téléphone, et elle s'efface si vous videz les données de navigation.</li>
+        <li>Cliquez sur <b>Exporter ma liste</b> pour télécharger un petit fichier de sauvegarde (.json). Rangez-le par exemple dans votre Nextcloud.</li>
+        <li>Sur un autre appareil, ou après un nettoyage du navigateur, cliquez sur <b>Importer une sauvegarde</b> et choisissez ce fichier : vos comparaisons réapparaissent, sans doublons.</li>
+        <li>Les liens partagés et les codes d'intégration déjà publiés continuent de fonctionner même sans la liste, tant que les images restent en ligne.</li>
+      </ol>
     </div>
   </dialog>
 
@@ -279,7 +287,17 @@
   <section class="card">
     <h2>Mes comparaisons enregistrées</h2>
     <ul id="list" class="list"></ul>
-    <p class="empty" style="font-size:12px;margin-top:12px">Les comparaisons sont enregistrées dans ce navigateur uniquement : elles n'apparaîtront pas sur un autre ordinateur et seront perdues si vous videz les données de navigation. Gardez une copie des liens importants. Les liens partagés et les codes d'intégration fonctionnent partout, car ils contiennent toutes les informations de la comparaison.</p>
+    <div class="tip" style="background:#eef4ff;border:1px solid #c9dafc;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px">
+      <b>Où est gardée cette liste ?</b> Uniquement dans ce navigateur, sur cet appareil. Elle n'apparaît pas sur un autre ordinateur ou sur votre téléphone, et elle disparaît si vous videz les données de navigation (cookies, historique) ou utilisez la navigation privée.<br>
+      <b>Pour la sauvegarder ou la retrouver ailleurs :</b> cliquez sur « Exporter » pour télécharger un fichier de sauvegarde, puis sur l'autre appareil (ou après un nettoyage) cliquez sur « Importer » et choisissez ce fichier. Les comparaisons déjà présentes ne sont pas dupliquées.<br>
+      <b>Les liens partagés et les iframes ne dépendent pas de cette liste :</b> ils contiennent toute la comparaison et fonctionnent partout, tant que les images restent en ligne chez leur hébergeur.
+    </div>
+    <div class="btns">
+      <button id="exportBtn" type="button">⬇ Exporter ma liste</button>
+      <button id="importBtn" type="button">⬆ Importer une sauvegarde</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <div id="ioMsg" class="msg"></div>
   </section>
 </div>
 
@@ -737,6 +755,52 @@
   $("tutoBtn").addEventListener("click", () => $("tuto").showModal());
   document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => $(b.dataset.close).close()));
   document.querySelectorAll("dialog.dlg").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+
+  /* ---------- Export / import ---------- */
+  $("exportBtn").addEventListener("click", () => {
+    const list = load();
+    if (!list.length) { setMsg($("ioMsg"), "Votre liste est vide : rien à exporter.", "warn"); return; }
+    const data = { app: "avant-apres", version: 1, exported: new Date().toISOString(), comparisons: list };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "avant-apres-sauvegarde-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    setMsg($("ioMsg"), `${list.length} comparaison${list.length > 1 ? "s" : ""} exportée${list.length > 1 ? "s" : ""}. Le fichier est dans vos téléchargements.`, "ok");
+  });
+  $("importBtn").addEventListener("click", () => $("importFile").click());
+  $("importFile").addEventListener("change", async () => {
+    const f = $("importFile").files[0];
+    $("importFile").value = "";
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      const incoming = Array.isArray(data) ? data : data.comparisons;
+      if (!Array.isArray(incoming)) throw new Error();
+      const list = load();
+      const key = x => x.id || (x.a + "|" + x.b);
+      const seen = new Set(list.map(key));
+      const seenPair = new Set(list.map(x => x.a + "|" + x.b + "|" + (x.t || "")));
+      let added = 0;
+      for (const x of incoming) {
+        if (!x || typeof x.a !== "string" || typeof x.b !== "string") continue;
+        if (seen.has(key(x)) || seenPair.has(x.a + "|" + x.b + "|" + (x.t || ""))) continue;
+        const item = {};
+        for (const k of ["id", "a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "created", "updated"]) if (x[k] !== undefined) item[k] = x[k];
+        if (!item.id) item.id = Math.random().toString(36).slice(2, 10);
+        list.push(item); seen.add(key(item)); seenPair.add(item.a + "|" + item.b + "|" + (item.t || ""));
+        added++;
+      }
+      list.sort((u, v) => String(v.updated || v.created || "").localeCompare(String(u.updated || u.created || "")));
+      saveAll(list);
+      renderList();
+      const skipped = incoming.length - added;
+      setMsg($("ioMsg"), `${added} comparaison${added > 1 ? "s" : ""} importée${added > 1 ? "s" : ""}` + (skipped ? `, ${skipped} déjà présente${skipped > 1 ? "s" : ""} ou invalide${skipped > 1 ? "s" : ""} ignorée${skipped > 1 ? "s" : ""}.` : "."), "ok");
+    } catch {
+      setMsg($("ioMsg"), "Ce fichier n'est pas une sauvegarde valide du comparateur.", "err");
+    }
+  });
 
   render();
   renderList();
