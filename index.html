@@ -169,7 +169,7 @@
       <ol>
         <li><b>Nextcloud (apps.education.fr)</b> : clic sur le fichier &gt; Partager &gt; « Lien de partage », sans mot de passe. Copiez le lien.</li>
         <li><b>Dropbox</b> : Partager &gt; Copier le lien (accès : « Toute personne disposant du lien »).</li>
-        <li><b>Google Drive</b> : Partager &gt; « Tous les utilisateurs disposant du lien » &gt; Copier le lien.</li>
+        <li><b>Google Drive</b> : Partager &gt; « Tous les utilisateurs disposant du lien » &gt; Copier le lien. Cela fonctionne en général, mais c'est moins fiable : Google limite l'affichage de ses fichiers sur d'autres sites, et les images peuvent apparaître un peu moins nettes. Préférez Nextcloud ou Dropbox pour une comparaison à diffuser largement.</li>
         <li>Collez les deux liens ici : le comparateur les transforme tout seul en liens directs et vérifie que les tailles correspondent.</li>
       </ol>
     </div>
@@ -433,11 +433,14 @@
     }
 
     // Google Drive : /file/d/ID/view ou open?id=ID  ->  miniature pleine taille
-    if (host === "drive.google.com" || host === "docs.google.com") {
+    const lh = host === "lh3.googleusercontent.com" && u.pathname.match(/^\/d\/([^/=]+)/);
+    if (lh || host === "drive.google.com" || host === "docs.google.com") {
       const m = u.pathname.match(/\/file\/d\/([^/]+)/);
-      const id = m ? m[1] : u.searchParams.get("id");
-      if (id && !/\/thumbnail$/.test(u.pathname)) {
-        return { url: "https://drive.google.com/thumbnail?id=" + encodeURIComponent(id) + "&sz=w4000", source: "Google Drive" };
+      const id = lh ? lh[1] : m ? m[1] : u.searchParams.get("id");
+      if (id) {
+        const e = encodeURIComponent(id);
+        return { url: "https://lh3.googleusercontent.com/d/" + e + "=w4000", source: "Google Drive",
+                 alts: ["https://drive.google.com/thumbnail?id=" + e + "&sz=w4000", "https://drive.google.com/uc?export=view&id=" + e] };
       }
     }
 
