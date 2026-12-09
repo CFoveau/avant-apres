@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avant / Après – comparateur d'images</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #fff; --ink: #1d1d1f; --muted: #6b6b70;
+    --line: #e3e1dc; --accent: #1f6feb; --danger: #c62828;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; }
+  header p { margin: 0 0 24px; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+  .card h2 { margin: 0 0 14px; font-size: 18px; }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 12px 0 4px; }
+  input[type=url], input[type=text], textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px;
+    font: inherit; background: #fff;
+  }
+  textarea { min-height: 70px; resize: vertical; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .row { grid-template-columns: 1fr; } }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--danger); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .msg { font-size: 13px; margin-top: 10px; min-height: 1em; }
+  .msg.warn { color: #9a5b00; } .msg.err { color: var(--danger); } .msg.ok { color: #1b7f3b; }
+  .code { display: flex; gap: 8px; align-items: stretch; margin-top: 6px; }
+  .code textarea, .code input { font: 12.5px/1.4 ui-monospace, Menlo, Consolas, monospace; min-height: 0; }
+  .code textarea { height: 74px; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .list li:first-child { border-top: 0; }
+  .list img { width: 72px; height: 48px; object-fit: cover; border-radius: 6px; background: #eee; flex: none; }
+  .list .t { flex: 1; min-width: 0; }
+  .list .t b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list .t small { color: var(--muted); }
+  .list button { padding: 6px 10px; font-size: 13px; }
+  .empty { color: var(--muted); font-size: 14px; }
+  .desc { margin: 12px 0 0; color: var(--ink); white-space: pre-wrap; }
+
+  /* ---------- Comparateur ---------- */
+  .ba { position: relative; width: 100%; overflow: hidden; user-select: none; -webkit-user-select: none;
+        touch-action: pan-y; background: #111; border-radius: 10px; cursor: ew-resize; outline: none; }
+  .ba img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+  .ba .after { position: absolute; inset: 0; }
+  .ba .before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+  .ba .bar { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 3px; margin-left: -1.5px; background: #fff;
+             box-shadow: 0 0 6px rgba(0,0,0,.45); pointer-events: none; }
+  .ba .knob { position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%;
+              background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.4); display: grid; place-items: center; }
+  .ba .knob svg { width: 22px; height: 22px; }
+  .ba .tag { position: absolute; top: 10px; padding: 3px 9px; font-size: 12px; font-weight: 700; letter-spacing: .03em;
+             color: #fff; background: rgba(0,0,0,.55); border-radius: 4px; pointer-events: none; text-transform: uppercase; }
+  .ba .tag.l { left: 10px; } .ba .tag.r { right: 10px; }
+  .ba:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+  .ba .ph { position: absolute; inset: 0; display: grid; place-items: center; color: #aaa; font-size: 14px; padding: 20px; text-align: center; }
+
+  /* ---------- Mode partage / intégration ---------- */
+  body.view .wrap { max-width: 1100px; }
+  body.embed { background: transparent; overflow: hidden; }
+  body.embed .wrap { max-width: none; padding: 0; }
+  body.embed .ba { height: 100vh; aspect-ratio: auto !important; }
+  body.embed .ba { border-radius: 0; }
+  body.embed .caption { margin: 0; padding: 6px 10px; font-size: 13px; color: var(--muted); background: #fff; }
+  .hidden { display: none !important; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== ÉDITEUR ===================== -->
+<div id="editor" class="wrap hidden">
+  <header>
+    <h1>Avant / Après</h1>
+    <p>Collez les liens de deux images de même taille, ajoutez une description, puis partagez ou intégrez la comparaison.</p>
+  </header>
+
+  <section class="card">
+    <h2 id="formTitle">Nouvelle comparaison</h2>
+    <div class="row">
+      <div>
+        <label for="urlA">Lien de l'image « avant »</label>
+        <input id="urlA" type="url" placeholder="https://…/avant.jpg">
+      </div>
+      <div>
+        <label for="urlB">Lien de l'image « après »</label>
+        <input id="urlB" type="url" placeholder="https://…/apres.jpg">
+      </div>
+    </div>
+    <label for="title">Titre</label>
+    <input id="title" type="text" maxlength="140" placeholder="Ex. : Rénovation de la façade, 2024">
+    <label for="desc">Description</label>
+    <textarea id="desc" maxlength="1000" placeholder="Texte affiché sous la comparaison (et utilisé comme texte alternatif)"></textarea>
+    <div class="row">
+      <div>
+        <label for="labA">Étiquette gauche</label>
+        <input id="labA" type="text" maxlength="30" value="Avant">
+      </div>
+      <div>
+        <label for="labB">Étiquette droite</label>
+        <input id="labB" type="text" maxlength="30" value="Après">
+      </div>
+    </div>
+    <div id="checkMsg" class="msg"></div>
+  </section>
+
+  <section class="card">
+    <h2>Aperçu</h2>
+    <div id="preview"></div>
+    <p id="previewDesc" class="desc"></p>
+    <div class="btns">
+      <button id="saveBtn" class="primary" disabled>Enregistrer la comparaison</button>
+      <button id="newBtn">Nouvelle</button>
+    </div>
+    <div id="saveMsg" class="msg"></div>
+  </section>
+
+  <section id="shareCard" class="card hidden">
+    <h2>Partager et intégrer</h2>
+    <label for="shareUrl">Lien partageable</label>
+    <div class="code">
+      <input id="shareUrl" type="text" readonly>
+      <button data-copy="shareUrl">Copier</button>
+      <button id="openBtn">Ouvrir</button>
+    </div>
+    <label for="embedCode">Code d'intégration (iframe responsive, pour un site, un blog, un CMS)</label>
+    <div class="code">
+      <textarea id="embedCode" readonly></textarea>
+      <button data-copy="embedCode">Copier</button>
+    </div>
+    <label for="embedFixed">Code d'intégration à taille fixe (pour les éditeurs qui n'acceptent pas le CSS)</label>
+    <div class="code">
+      <textarea id="embedFixed" readonly></textarea>
+      <button data-copy="embedFixed">Copier</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Mes comparaisons enregistrées</h2>
+    <ul id="list" class="list"></ul>
+    <p class="empty" style="font-size:12px;margin-top:12px">Les comparaisons sont enregistrées dans ce navigateur. Les liens partagés et les codes d'intégration fonctionnent partout, car ils contiennent toutes les informations de la comparaison.</p>
+  </section>
+</div>
+
+<!-- ===================== VUE PARTAGÉE / INTÉGRÉE ===================== -->
+<div id="viewer" class="wrap hidden">
+  <h1 id="vTitle" style="margin:0 0 14px;font-size:24px"></h1>
+  <div id="vSlider"></div>
+  <p id="vDesc" class="desc caption"></p>
+  <footer id="vFooter"><a id="vMake" href="./">Créer ma propre comparaison avant / après</a></footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const STORE = "ba-comparaisons-v1";
+
+  /* ---------- Slider ---------- */
+  function makeSlider(host, c, onSize) {
+    host.innerHTML = "";
+    const box = document.createElement("div");
+    box.className = "ba";
+    box.tabIndex = 0;
+    box.setAttribute("role", "slider");
+    box.setAttribute("aria-label", "Curseur de comparaison avant / après");
+    box.setAttribute("aria-valuemin", "0");
+    box.setAttribute("aria-valuemax", "100");
+    const ratio = (c.w && c.h) ? `${c.w} / ${c.h}` : "16 / 9";
+    box.style.aspectRatio = ratio;
+    const alt = (c.d || c.t || "").slice(0, 200);
+    box.innerHTML = `
+      <div class="after"><img alt=""></div>
+      <div class="before"><img alt=""></div>
+      <div class="bar"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div></div>
+      <span class="tag l"></span><span class="tag r"></span>`;
+    const [imgAfter, imgBefore] = box.querySelectorAll("img");
+    imgBefore.alt = (c.la || "Avant") + (alt ? " : " + alt : "");
+    imgAfter.alt = (c.lb || "Après") + (alt ? " : " + alt : "");
+    const tl = box.querySelector(".tag.l"), tr = box.querySelector(".tag.r");
+    tl.textContent = c.la ?? "Avant"; tr.textContent = c.lb ?? "Après";
+    tl.classList.toggle("hidden", !tl.textContent); tr.classList.toggle("hidden", !tr.textContent);
+
+    let pos = 50;
+    const set = p => {
+      pos = Math.max(0, Math.min(100, p));
+      box.style.setProperty("--pos", pos + "%");
+      box.setAttribute("aria-valuenow", Math.round(pos));
+    };
+    set(50);
+    const fromEvent = e => {
+      const r = box.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    };
+    let drag = false;
+    box.addEventListener("pointerdown", e => { drag = true; box.setPointerCapture(e.pointerId); fromEvent(e); });
+    box.addEventListener("pointermove", e => { if (drag) fromEvent(e); });
+    const end = () => { drag = false; };
+    box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
+    box.addEventListener("keydown", e => {
+      const step = e.shiftKey ? 10 : 2;
+      if (e.key === "ArrowLeft") { set(pos - step); e.preventDefault(); }
+      else if (e.key === "ArrowRight") { set(pos + step); e.preventDefault(); }
+      else if (e.key === "Home") { set(0); e.preventDefault(); }
+      else if (e.key === "End") { set(100); e.preventDefault(); }
+    });
+
+    // Charge les deux images et mesure leur taille
+    const load = (img, src) => new Promise(res => {
+      img.onload = () => res({ ok: true, w: img.naturalWidth, h: img.naturalHeight });
+      img.onerror = () => res({ ok: false });
+      img.referrerPolicy = "no-referrer";
+      img.src = src;
+    });
+    Promise.all([load(imgBefore, c.a), load(imgAfter, c.b)]).then(([ra, rb]) => {
+      if (ra.ok && !c.w) box.style.aspectRatio = `${ra.w} / ${ra.h}`;
+      if (!ra.ok || !rb.ok) {
+        const ph = document.createElement("div");
+        ph.className = "ph";
+        ph.textContent = "Impossible de charger " + (!ra.ok && !rb.ok ? "les deux images" : !ra.ok ? "l'image « avant »" : "l'image « après »") + ".";
+        box.appendChild(ph);
+      }
+      onSize && onSize(ra, rb);
+    });
+    host.appendChild(box);
+    return box;
+  }
+
+  /* ---------- Encodage dans l'URL ---------- */
+  const FIELDS = ["a", "b", "t", "d", "la", "lb", "w", "h"];
+  function baseUrl() {
+    const u = new URL(location.href);
+    u.search = ""; u.hash = "";
+    return u.href;
+  }
+  function toQuery(c, embed) {
+    const p = new URLSearchParams();
+    for (const k of FIELDS) {
+      const v = c[k];
+      if (v === undefined || v === null || v === "") continue;
+      if (k === "la" && v === "Avant") continue;
+      if (k === "lb" && v === "Après") continue;
+      p.set(k, v);
+    }
+    if (c.la === "") p.set("la", "");
+    if (c.lb === "") p.set("lb", "");
+    if (embed) p.set("embed", "1");
+    return p.toString();
+  }
+  const shareLink = c => baseUrl() + "?" + toQuery(c, false);
+  const embedLink = c => baseUrl() + "?" + toQuery(c, true);
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function embedCodes(c) {
+    const src = esc(embedLink(c));
+    const title = esc(c.t || "Comparaison avant / après");
+    const w = c.w || 16, h = c.h || 9;
+    const cap = c.d ? `\n  <figcaption style="font-size:14px;color:#555;margin-top:6px">${esc(c.d)}</figcaption>` : "";
+    const responsive =
+`<figure style="margin:0;max-width:${c.w ? c.w + "px" : "100%"}">
+  <iframe src="${src}" title="${title}" style="width:100%;aspect-ratio:${w}/${h};border:0;display:block" loading="lazy" allowfullscreen></iframe>${cap}
+</figure>`;
+    const fw = 800, fh = Math.round(fw * h / w);
+    const fixed = `<iframe src="${src}" title="${title}" width="${fw}" height="${fh}" frameborder="0" scrolling="no" loading="lazy" allowfullscreen></iframe>`;
+    return { responsive, fixed };
+  }
+  function fromQuery() {
+    const p = new URLSearchParams(location.search);
+    if (!p.get("a") || !p.get("b")) return null;
+    const c = {};
+    for (const k of FIELDS) if (p.has(k)) c[k] = p.get(k);
+    c.w = +c.w || 0; c.h = +c.h || 0;
+    return { c, embed: p.get("embed") === "1" };
+  }
+
+  /* ---------- Vue partagée / intégrée ---------- */
+  const q = fromQuery();
+  if (q) {
+    const { c, embed } = q;
+    document.body.classList.add(embed ? "embed" : "view");
+    $("viewer").classList.remove("hidden");
+    document.title = (c.t ? c.t + " – " : "") + "Avant / Après";
+    $("vTitle").textContent = c.t || "";
+    $("vTitle").classList.toggle("hidden", embed || !c.t);
+    $("vDesc").textContent = c.d || "";
+    $("vDesc").classList.toggle("hidden", embed || !c.d);
+    $("vFooter").classList.toggle("hidden", embed);
+    $("vMake").href = baseUrl();
+    makeSlider($("vSlider"), c);
+    return;
+  }
+
+  /* ---------- Éditeur ---------- */
+  $("editor").classList.remove("hidden");
+  let current = null;   // comparaison en cours (avec dimensions)
+  let editingId = null;
+
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch { return []; } };
+  const saveAll = list => localStorage.setItem(STORE, JSON.stringify(list));
+
+  function readForm() {
+    return {
+      a: $("urlA").value.trim(), b: $("urlB").value.trim(),
+      t: $("title").value.trim(), d: $("desc").value.trim(),
+      la: $("labA").value.trim(), lb: $("labB").value.trim()
+    };
+  }
+  function setMsg(el, text, kind) { el.textContent = text; el.className = "msg " + (kind || ""); }
+  const validUrl = s => { try { const u = new URL(s); return /^https?:$/.test(u.protocol); } catch { return false; } };
+
+  let timer;
+  function refresh() {
+    clearTimeout(timer);
+    timer = setTimeout(render, 350);
+  }
+  function render() {
+    const c = readForm();
+    $("previewDesc").textContent = c.d;
+    $("saveBtn").disabled = true;
+    current = null;
+    if (!c.a && !c.b) {
+      $("preview").innerHTML = '<div class="ba" style="aspect-ratio:16/9;cursor:default"><div class="ph">L\'aperçu apparaîtra ici dès que les deux liens seront collés.</div></div>';
+      setMsg($("checkMsg"), "");
+      return;
+    }
+    if (!validUrl(c.a) || !validUrl(c.b)) {
+      setMsg($("checkMsg"), "Indiquez deux liens d'image complets (commençant par http:// ou https://).", "warn");
+      return;
+    }
+    setMsg($("checkMsg"), "Chargement des images…");
+    makeSlider($("preview"), c, (ra, rb) => {
+      if (!ra.ok || !rb.ok) {
+        setMsg($("checkMsg"), "Une image ne se charge pas. Vérifiez que le lien pointe directement vers l'image (.jpg, .png, .webp…) et que le site autorise son affichage ailleurs.", "err");
+        return;
+      }
+      c.w = ra.w; c.h = ra.h;
+      current = c;
+      $("saveBtn").disabled = false;
+      if (ra.w === rb.w && ra.h === rb.h) {
+        setMsg($("checkMsg"), `Les deux images font ${ra.w} × ${ra.h} px.`, "ok");
+      } else if (Math.abs(ra.w / ra.h - rb.w / rb.h) < 0.01) {
+        setMsg($("checkMsg"), `Tailles différentes (${ra.w} × ${ra.h} et ${rb.w} × ${rb.h}) mais même proportion : la comparaison reste correcte.`, "warn");
+      } else {
+        setMsg($("checkMsg"), `Attention : les images n'ont pas la même taille (${ra.w} × ${ra.h} et ${rb.w} × ${rb.h}). L'image « après » sera recadrée pour s'aligner.`, "warn");
+      }
+    });
+  }
+  ["urlA", "urlB", "title", "desc", "labA", "labB"].forEach(id => $(id).addEventListener("input", refresh));
+
+  function showShare(c) {
+    $("shareCard").classList.remove("hidden");
+    $("shareUrl").value = shareLink(c);
+    const e = embedCodes(c);
+    $("embedCode").value = e.responsive;
+    $("embedFixed").value = e.fixed;
+  }
+
+  $("saveBtn").addEventListener("click", () => {
+    if (!current) return;
+    const list = load();
+    const now = new Date().toISOString();
+    if (editingId) {
+      const i = list.findIndex(x => x.id === editingId);
+      if (i >= 0) list[i] = { ...list[i], ...current, updated: now };
+      else list.unshift({ id: editingId, ...current, created: now });
+    } else {
+      editingId = Math.random().toString(36).slice(2, 10);
+      list.unshift({ id: editingId, ...current, created: now });
+    }
+    saveAll(list);
+    $("formTitle").textContent = "Modifier la comparaison";
+    setMsg($("saveMsg"), "Comparaison enregistrée.", "ok");
+    showShare(current);
+    renderList();
+  });
+
+  function resetForm() {
+    editingId = null;
+    $("formTitle").textContent = "Nouvelle comparaison";
+    ["urlA", "urlB", "title", "desc"].forEach(id => $(id).value = "");
+    $("labA").value = "Avant"; $("labB").value = "Après";
+    $("shareCard").classList.add("hidden");
+    setMsg($("saveMsg"), "");
+    render();
+  }
+  $("newBtn").addEventListener("click", resetForm);
+
+  function edit(item) {
+    editingId = item.id;
+    $("formTitle").textContent = "Modifier la comparaison";
+    $("urlA").value = item.a; $("urlB").value = item.b;
+    $("title").value = item.t || ""; $("desc").value = item.d || "";
+    $("labA").value = item.la ?? "Avant"; $("labB").value = item.lb ?? "Après";
+    setMsg($("saveMsg"), "");
+    render();
+    showShare(item);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderList() {
+    const list = load();
+    const ul = $("list");
+    ul.innerHTML = "";
+    if (!list.length) { ul.innerHTML = '<li class="empty">Aucune comparaison enregistrée pour l\'instant.</li>'; return; }
+    for (const item of list) {
+      const li = document.createElement("li");
+      const img = document.createElement("img");
+      img.referrerPolicy = "no-referrer"; img.src = item.b; img.alt = "";
+      const t = document.createElement("div"); t.className = "t";
+      const b = document.createElement("b"); b.textContent = item.t || item.d || "Sans titre";
+      const s = document.createElement("small");
+      s.textContent = new Date(item.updated || item.created).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" }) + (item.w ? ` · ${item.w} × ${item.h}` : "");
+      t.append(b, s);
+      const mk = (label, fn, cls) => { const x = document.createElement("button"); x.textContent = label; if (cls) x.className = cls; x.onclick = fn; return x; };
+      li.append(img, t,
+        mk("Ouvrir", () => window.open(shareLink(item), "_blank", "noopener")),
+        mk("Modifier / intégrer", () => edit(item)),
+        mk("Supprimer", () => {
+          if (!window.confirm("Supprimer cette comparaison de la liste ?")) return;
+          saveAll(load().filter(x => x.id !== item.id));
+          if (editingId === item.id) resetForm();
+          renderList();
+        }, "danger"));
+      ul.appendChild(li);
+    }
+  }
+
+  document.addEventListener("click", e => {
+    const id = e.target.dataset && e.target.dataset.copy;
+    if (!id) return;
+    const el = $(id);
+    el.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(el.value) : Promise.reject()).catch(() => document.execCommand("copy"));
+    const old = e.target.textContent; e.target.textContent = "Copié ✓";
+    setTimeout(() => e.target.textContent = old, 1400);
+  });
+  $("openBtn").addEventListener("click", () => window.open($("shareUrl").value, "_blank", "noopener"));
+
+  render();
+  renderList();
+})();
+</script>
+</body>
+</html>
