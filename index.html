@@ -215,12 +215,20 @@
     });
 
     // Charge les deux images et mesure leur taille
-    const load = (img, src) => new Promise(res => {
+    const tryOne = (img, src) => new Promise(res => {
       img.onload = () => res({ ok: true, w: img.naturalWidth, h: img.naturalHeight });
       img.onerror = () => res({ ok: false });
       img.referrerPolicy = "no-referrer";
       img.src = src;
     });
+    const load = async (img, src) => {
+      const d = directImageUrl(src);
+      for (const u of [d.url, ...(d.alts || [])]) {
+        const r = await tryOne(img, u);
+        if (r.ok) return r;
+      }
+      return { ok: false };
+    };
     Promise.all([load(imgBefore, c.a), load(imgAfter, c.b)]).then(([ra, rb]) => {
       if (ra.ok && !c.w) box.style.aspectRatio = `${ra.w} / ${ra.h}`;
       if (!ra.ok || !rb.ok) {
@@ -310,17 +318,20 @@
     }
 
     // Nextcloud / ownCloud : https://serveur/(index.php/)s/TOKEN  ->  .../s/TOKEN/download
-    const nc = u.pathname.match(/^(.*\/s\/[A-Za-z0-9]{6,})\/?$/);
+    // Accepte aussi les formes déjà converties (/download, /preview).
+    const nc = u.pathname.match(/^(.*?)(\/index\.php)?\/s\/([A-Za-z0-9]{6,})(\/download|\/preview)?\/?$/);
     if (nc) {
-      // Partage de dossier avec un fichier précis (?path=/x&files=photo.jpg)
+      const root = u.origin + nc[1] + (nc[2] || ""), token = nc[3];
+      const share = root + "/s/" + token;
       const files = u.searchParams.get("files");
-      const path = u.searchParams.get("path") || "/";
-      u.pathname = nc[1] + "/download";
-      u.search = "";
-      if (files) { u.searchParams.set("path", path); u.searchParams.set("files", files); }
-      return { url: u.href, source: "Nextcloud" };
+      const qs = files ? "?" + new URLSearchParams({ path: u.searchParams.get("path") || "/", files }).toString() : "";
+      const alts = [
+        share + "/download" + qs,
+        share + "/preview",
+        root + "/apps/files_sharing/publicpreview/" + token + "?x=4000&y=4000&a=1" + (files ? "&file=" + encodeURIComponent(((u.searchParams.get("path") || "/").replace(/\/$/, "")) + "/" + files) : ""),
+      ];
+      return { url: alts[0], source: "Nextcloud", alts: alts.slice(1) };
     }
-    // Lien Nextcloud d'aperçu : /s/TOKEN/preview reste valide tel quel.
 
     return { url: u.href, source: "" };
   }
