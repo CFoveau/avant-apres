@@ -560,10 +560,10 @@
       t: "Coupe de côlon au microscope : coloration complète et noyaux seuls", la: "Coloration complète", lb: "Noyaux seuls",
       d: "Coupe de glandes du côlon. En brun, une protéine révélée par immunohistochimie ; en bleu, les noyaux colorés à l'hématoxyline. À droite, la couleur brune a été retirée par traitement numérique pour ne garder que les noyaux.",
       credit: "Image : Center for Microscopy And Molecular Imaging (CMMI), sans restriction de droits connue, via scikit-image." },
-    { a: "hubble-brut.jpg", b: "hubble-detecte.jpg", w: 1000, h: 872, sub: "Physique / SNT",
-      t: "Champ profond de Hubble : galaxies détectées automatiquement", la: "Image brute", lb: "Objets détectés",
-      d: "Une petite portion du ciel photographiée par le télescope Hubble : presque chaque point est une galaxie. À droite, un programme a repéré et entouré automatiquement les objets lumineux.",
-      credit: "Image : NASA / ESA, domaine public. Détection : scikit-image." },
+    { a: "mitose-brute.jpg", b: "mitose-annotee.jpg", w: 1024, h: 1024, sub: "SVT", o: "h", p: 35,
+      t: "Cellules humaines en fluorescence : repérer les mitoses", la: "Brute", lb: "Annotée",
+      d: "Noyaux de cellules humaines colorés par un marqueur fluorescent de l'ADN. Les noyaux en division ont des chromosomes condensés : ils paraissent plus petits et plus lumineux. Sur l'image annotée, un programme a entouré chaque noyau et repéré les mitoses probables.",
+      credit: "Image : David Root (Broad Institute), domaine public (CC0), via scikit-image. Annotations : scikit-image." },
   ];
   const exUrl = f => new URL("exemples/" + f, baseUrl()).href;
   function exComparison(x) {
