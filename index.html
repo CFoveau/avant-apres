@@ -96,6 +96,12 @@
                align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; }
   #qrOverlay canvas { width: min(78vmin, 640px); height: min(78vmin, 640px); image-rendering: pixelated; }
   #qrOverlay p { margin: 0; font-size: 18px; font-weight: 600; }
+  .vnav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 15px; }
+  .vnav a { display: inline-block; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; }
+  .vnav a:hover { border-color: var(--accent); color: var(--accent); }
+  .vnav #vExNav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .vnav #vExNav.hidden { display: none; }
+  .vnav #vCount { color: var(--muted); font-size: 13px; padding: 0 4px; }
   .vbtns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
   /* Barre horizontale (déplacement de haut en bas) */
   .ba.horiz { cursor: ns-resize; touch-action: pan-x; }
@@ -388,6 +394,15 @@
 
 <!-- ===================== VUE PARTAGÉE / INTÉGRÉE ===================== -->
 <div id="viewer" class="wrap hidden">
+  <nav id="vNav" class="vnav">
+    <a id="vHome" href="./">← Accueil</a>
+    <span id="vExNav" class="hidden">
+      <a id="vAllEx" href="./?exemples=1">Tous les exemples</a>
+      <a id="vPrev" href="#">‹ Précédent</a>
+      <span id="vCount"></span>
+      <a id="vNext" href="#">Suivant ›</a>
+    </span>
+  </nav>
   <h1 id="vTitle" style="margin:0 0 14px;font-size:24px"></h1>
   <div id="vSlider"></div>
   <p id="vDesc" class="desc caption"></p>
@@ -734,28 +749,6 @@
     return { url: u.href, source: "" };
   }
 
-  /* ---------- Vue partagée / intégrée ---------- */
-  const q = fromQuery();
-  if (q) {
-    const { c, embed } = q;
-    document.body.classList.add(embed ? "embed" : "view");
-    $("viewer").classList.remove("hidden");
-    document.title = (c.t ? c.t + " – " : "") + "Avant / Après";
-    $("vTitle").textContent = c.t || "";
-    $("vTitle").classList.toggle("hidden", embed || !c.t);
-    $("vDesc").textContent = c.d || "";
-    $("vDesc").classList.toggle("hidden", embed || !c.d);
-    $("vFooter").classList.toggle("hidden", embed);
-    $("vMake").href = baseUrl();
-    c.a = directImageUrl(c.a).url; c.b = directImageUrl(c.b).url;
-    if (c.x) c.x = c.x.map(z => ({ u: directImageUrl(z.u).url, l: z.l }));
-    const vbox = makeSlider($("vSlider"), c);
-    $("vBtns").classList.toggle("hidden", embed);
-    $("vFs").onclick = () => toggleFullscreen(vbox);
-    $("vQr").onclick = () => showQrOverlay(c);
-    return;
-  }
-
   /* ---------- Exemples ---------- */
   const EXAMPLES = [
     { a: "fond-oeil-brut.jpg", b: "fond-oeil-annote.jpg", w: 1000, h: 1000, sub: "SVT",
@@ -786,6 +779,40 @@
   function exComparison(x) {
     return { a: exUrl(x.a), b: exUrl(x.b), t: x.t, d: x.d + " " + x.credit, la: x.la, lb: x.lb, o: x.o || "v", p: x.p ?? 50, w: x.w, h: x.h, x: (x.x || []).map(z => ({ u: exUrl(z.u), l: z.l })) };
   }
+  const exLink = i => shareLink(exComparison(EXAMPLES[i])) + "&ex=" + i;
+  /* ---------- Vue partagée / intégrée ---------- */
+  const q = fromQuery();
+  if (q) {
+    const { c, embed } = q;
+    document.body.classList.add(embed ? "embed" : "view");
+    $("viewer").classList.remove("hidden");
+    document.title = (c.t ? c.t + " – " : "") + "Avant / Après";
+    $("vTitle").textContent = c.t || "";
+    $("vTitle").classList.toggle("hidden", embed || !c.t);
+    $("vDesc").textContent = c.d || "";
+    $("vDesc").classList.toggle("hidden", embed || !c.d);
+    $("vFooter").classList.toggle("hidden", embed);
+    $("vMake").href = baseUrl();
+    c.a = directImageUrl(c.a).url; c.b = directImageUrl(c.b).url;
+    if (c.x) c.x = c.x.map(z => ({ u: directImageUrl(z.u).url, l: z.l }));
+    const vbox = makeSlider($("vSlider"), c);
+    $("vBtns").classList.toggle("hidden", embed);
+    $("vNav").classList.toggle("hidden", embed);
+    $("vHome").href = baseUrl();
+    const exi = parseInt(new URLSearchParams(location.search).get("ex"), 10);
+    if (!embed && exi >= 0 && exi < EXAMPLES.length) {
+      const n = EXAMPLES.length;
+      $("vExNav").classList.remove("hidden");
+      $("vAllEx").href = baseUrl() + "?exemples=1";
+      $("vPrev").href = exLink((exi - 1 + n) % n);
+      $("vNext").href = exLink((exi + 1) % n);
+      $("vCount").textContent = `Exemple ${exi + 1} / ${n}`;
+    }
+    $("vFs").onclick = () => toggleFullscreen(vbox);
+    $("vQr").onclick = () => showQrOverlay(c);
+    return;
+  }
+
   function renderExamples(onLoad) {
     const ul = $("exList"); ul.innerHTML = "";
     for (const x of EXAMPLES) {
@@ -803,7 +830,8 @@
       const cr = document.createElement("span"); cr.className = "credit"; cr.textContent = x.credit;
       const btns = document.createElement("div"); btns.className = "btns";
       const pres = document.createElement("button"); pres.type = "button"; pres.className = "primary"; pres.textContent = "Présenter";
-      pres.onclick = () => window.open(shareLink(c), "_blank", "noopener");
+      const idx = EXAMPLES.indexOf(x);
+      pres.onclick = () => { location.href = exLink(idx); };
       const load = document.createElement("button"); load.type = "button"; load.textContent = "Charger dans l'éditeur";
       load.onclick = () => onLoad(c);
       btns.append(pres, load);
@@ -1119,6 +1147,10 @@
     $("examples").close();
   });
   $("exBtn").addEventListener("click", () => $("examples").showModal());
+  if (new URLSearchParams(location.search).has("exemples")) {
+    history.replaceState(null, "", baseUrl());
+    $("examples").showModal();
+  }
   document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => $(b.dataset.close).close()));
   document.querySelectorAll("dialog.dlg").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 
