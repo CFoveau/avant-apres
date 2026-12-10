@@ -61,6 +61,23 @@
   .ba .tag { position: absolute; top: 10px; padding: 3px 9px; font-size: 12px; font-weight: 700; letter-spacing: .03em;
              color: #fff; background: rgba(0,0,0,.55); border-radius: 4px; pointer-events: none; text-transform: uppercase; }
   .ba .tag.l { left: 10px; } .ba .tag.r { right: 10px; }
+  .ba .fsbtn { position: absolute; right: 10px; bottom: 10px; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 8px;
+               background: rgba(0,0,0,.55); color: #fff; display: grid; place-items: center; cursor: pointer; z-index: 3; }
+  .ba .fsbtn:hover { background: rgba(0,0,0,.75); }
+  .ba .fsbtn svg { width: 20px; height: 20px; }
+  .ba.fs { position: fixed !important; inset: 0; width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+           aspect-ratio: auto !important; border-radius: 0; z-index: 1000; }
+  .ba.fs img { object-fit: contain; }
+  .ba:fullscreen { width: 100%; height: 100%; aspect-ratio: auto !important; border-radius: 0; }
+  .ba:fullscreen img { object-fit: contain; }
+  .qrbox { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-top: 6px; }
+  .qrbox canvas { width: 220px; height: 220px; image-rendering: pixelated; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .qrbox .side { flex: 1; min-width: 200px; font-size: 14px; color: var(--muted); }
+  #qrOverlay { position: fixed; inset: 0; z-index: 2000; background: rgba(255,255,255,.97); display: flex; flex-direction: column;
+               align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; }
+  #qrOverlay canvas { width: min(78vmin, 640px); height: min(78vmin, 640px); image-rendering: pixelated; }
+  #qrOverlay p { margin: 0; font-size: 18px; font-weight: 600; }
+  .vbtns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
   /* Barre horizontale (déplacement de haut en bas) */
   .ba.horiz { cursor: ns-resize; touch-action: pan-x; }
   .ba.horiz .before { clip-path: inset(0 0 calc(100% - var(--pos, 50%)) 0); }
@@ -315,6 +332,17 @@
       <textarea id="embedFixed" readonly></textarea>
       <button data-copy="embedFixed">Copier</button>
     </div>
+    <label>QR code (pour ouvrir la comparaison sur un téléphone ou une tablette)</label>
+    <div class="qrbox">
+      <canvas id="qrCanvas" width="10" height="10" aria-label="QR code du lien partageable"></canvas>
+      <div class="side">
+        <p id="qrNote" style="margin:0 0 10px"></p>
+        <div class="btns" style="margin-top:0">
+          <button id="qrDl" type="button">Télécharger le QR code (PNG)</button>
+          <button id="qrShow" type="button">Afficher en grand</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="card">
@@ -339,14 +367,72 @@
   <h1 id="vTitle" style="margin:0 0 14px;font-size:24px"></h1>
   <div id="vSlider"></div>
   <p id="vDesc" class="desc caption"></p>
+  <div id="vBtns" class="vbtns">
+    <button id="vFs" type="button">⛶ Plein écran</button>
+    <button id="vQr" type="button">QR code</button>
+  </div>
   <footer id="vFooter"><a id="vMake" href="./">Créer ma propre comparaison avant / après</a></footer>
 </div>
 
+<script src="qrcode.js"></script>
 <script>
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
   const STORE = "ba-comparaisons-v1";
+
+  /* ---------- Plein écran ---------- */
+  function toggleFullscreen(box) {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl || box.classList.contains("fs")) {
+      if (fsEl) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      box.classList.remove("fs"); document.body.style.overflow = "";
+      return;
+    }
+    const req = box.requestFullscreen || box.webkitRequestFullscreen;
+    if (req && document.fullscreenEnabled !== false) {
+      Promise.resolve(req.call(box)).catch(() => pseudoFs(box));
+    } else pseudoFs(box);  // iPhone : plein écran simulé
+  }
+  function pseudoFs(box) { box.classList.add("fs"); document.body.style.overflow = "hidden"; }
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.querySelectorAll(".ba.fs").forEach(b => { b.classList.remove("fs"); document.body.style.overflow = ""; });
+  });
+
+  /* ---------- QR code ---------- */
+  function drawQr(canvas, text, scale) {
+    const qr = qrcode(0, "M");
+    qr.addData(text, "Byte");
+    qr.make();
+    const n = qr.getModuleCount(), q = 4, px = scale || 8;
+    canvas.width = canvas.height = (n + 2 * q) * px;
+    const g = canvas.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, canvas.width, canvas.height);
+    g.fillStyle = "#000";
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) g.fillRect((c + q) * px, (r + q) * px, px, px);
+    return n;
+  }
+  // Lien pour le QR : sans la description (et sans le titre) si le lien est trop long à scanner.
+  function qrLink(c) {
+    const full = shareLink(c);
+    if (full.length <= 500) return { url: full, note: "" };
+    const noD = shareLink({ ...c, d: "" });
+    if (noD.length <= 500) return { url: noD, note: "Le lien complet est trop long pour un QR code lisible : ce QR code ouvre la comparaison sans la description." };
+    return { url: shareLink({ ...c, d: "", t: "" }), note: "Le lien complet est trop long pour un QR code lisible : ce QR code ouvre la comparaison sans le titre ni la description." };
+  }
+  function showQrOverlay(c) {
+    const ov = document.createElement("div"); ov.id = "qrOverlay";
+    const cv = document.createElement("canvas");
+    const { url } = qrLink(c);
+    try { drawQr(cv, url, 12); } catch { return; }
+    const p = document.createElement("p"); p.textContent = c.t ? "Scannez pour ouvrir : " + c.t : "Scannez pour ouvrir la comparaison";
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "Fermer"; b.onclick = () => ov.remove();
+    ov.append(cv, p, b);
+    ov.addEventListener("click", e => { if (e.target === ov) ov.remove(); });
+    document.body.appendChild(ov);
+    const esc = e => { if (e.key === "Escape") { ov.remove(); document.removeEventListener("keydown", esc); } };
+    document.addEventListener("keydown", esc);
+  }
 
   /* ---------- Slider ---------- */
   function makeSlider(host, c, onSize) {
@@ -368,7 +454,11 @@
       <div class="after"><img alt=""></div>
       <div class="before"><img alt=""></div>
       <div class="bar"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div></div>
-      <span class="tag l"></span><span class="tag r"></span>`;
+      <span class="tag l"></span><span class="tag r"></span>
+      <button type="button" class="fsbtn" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`;
+    const fsb = box.querySelector(".fsbtn");
+    fsb.addEventListener("pointerdown", e => e.stopPropagation());
+    fsb.addEventListener("click", e => { e.stopPropagation(); toggleFullscreen(box); });
     const [imgAfter, imgBefore] = box.querySelectorAll("img");
     imgBefore.alt = (c.la || "Avant") + (alt ? " : " + alt : "");
     imgAfter.alt = (c.lb || "Après") + (alt ? " : " + alt : "");
@@ -426,6 +516,7 @@
       }
       onSize && onSize(ra, rb);
     });
+    box.addEventListener("dblclick", () => toggleFullscreen(box));
     host.appendChild(box);
     return box;
   }
@@ -542,7 +633,10 @@
     $("vFooter").classList.toggle("hidden", embed);
     $("vMake").href = baseUrl();
     c.a = directImageUrl(c.a).url; c.b = directImageUrl(c.b).url;
-    makeSlider($("vSlider"), c);
+    const vbox = makeSlider($("vSlider"), c);
+    $("vBtns").classList.toggle("hidden", embed);
+    $("vFs").onclick = () => toggleFullscreen(vbox);
+    $("vQr").onclick = () => showQrOverlay(c);
     return;
   }
 
@@ -733,12 +827,19 @@
   $("startPos").addEventListener("input", () => { $("startRange").value = clampPos($("startPos").value); refresh(); });
   $("startPos").addEventListener("change", () => setPos($("startPos").value));
 
+  let currentShare = null;
   function showShare(c) {
     $("shareCard").classList.remove("hidden");
     $("shareUrl").value = shareLink(c);
     const e = embedCodes(c);
     $("embedCode").value = e.responsive;
     $("embedFixed").value = e.fixed;
+    currentShare = c;
+    try {
+      const q = qrLink(c);
+      drawQr($("qrCanvas"), q.url, 8);
+      $("qrNote").textContent = (q.note ? q.note + " " : "") + "Projetez-le ou imprimez-le : les élèves le scannent avec l'appareil photo de leur téléphone ou de leur tablette.";
+    } catch { $("qrNote").textContent = "Impossible de générer le QR code pour ce lien."; }
   }
 
   $("saveBtn").addEventListener("click", () => {
@@ -822,6 +923,13 @@
     const old = e.target.textContent; e.target.textContent = "Copié ✓";
     setTimeout(() => e.target.textContent = old, 1400);
   });
+  $("qrDl").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = $("qrCanvas").toDataURL("image/png");
+    a.download = "qr-" + ((currentShare && currentShare.t) || "comparaison").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("qrShow").addEventListener("click", () => currentShare && showQrOverlay(currentShare));
   $("openBtn").addEventListener("click", () => window.open($("shareUrl").value, "_blank", "noopener"));
 
   renderIdeas(idea => {

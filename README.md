@@ -27,6 +27,8 @@ Conséquences :
 - **Lien partageable** et **deux codes d'intégration** :
   - une iframe *responsive* qui s'adapte à la largeur de la page, avec la description en légende ;
   - une iframe à taille fixe, pour les éditeurs qui n'acceptent pas le CSS.
+- **Plein écran** : bouton en bas à droite de chaque comparaison (ou double-clic), idéal pour le vidéoprojecteur ou le TNI. Sur iPhone, un plein écran simulé est utilisé.
+- **QR code** : généré automatiquement pour chaque comparaison, téléchargeable en PNG ou affichable en grand pour que les élèves le scannent. Si le lien est très long, le QR code ouvre la comparaison sans la description pour rester lisible.
 - **Accessibilité** : la barre se déplace aussi au clavier (flèches, Maj + flèches pour aller plus vite, Début / Fin), et la description sert de texte alternatif aux images.
 - **Bouton « Idées »** : une trentaine d'exemples pédagogiques (SVT, géographie, histoire, physique-chimie, arts…) qui pré-remplissent le titre et les étiquettes.
 - **Bouton « Exemples »** : quatre comparaisons réelles prêtes à présenter (fond d'œil brut / annoté, fond d'œil couleur / canal vert, coupe de côlon au microscope, cellules en mitose), avec des images libres hébergées dans le dossier `exemples/`.
@@ -100,4 +102,4 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 
 ## Technique
 
-Un seul fichier `index.html` (HTML, CSS et JavaScript, sans dépendance), publié avec GitHub Pages depuis la branche `main`.
+Un fichier `index.html` (HTML, CSS et JavaScript) et la bibliothèque `qrcode.js` (qrcode-generator de Kazuhiko Arase, licence MIT), publié avec GitHub Pages depuis la branche `main`.
