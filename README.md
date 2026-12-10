@@ -29,6 +29,7 @@ Conséquences :
   - une iframe à taille fixe, pour les éditeurs qui n'acceptent pas le CSS.
 - **Accessibilité** : la barre se déplace aussi au clavier (flèches, Maj + flèches pour aller plus vite, Début / Fin), et la description sert de texte alternatif aux images.
 - **Bouton « Idées »** : une trentaine d'exemples pédagogiques (SVT, géographie, histoire, physique-chimie, arts…) qui pré-remplissent le titre et les étiquettes.
+- **Bouton « Exemples »** : quatre comparaisons réelles prêtes à présenter (fond d'œil brut / annoté, fond d'œil couleur / canal vert, coupe de côlon au microscope, champ profond de Hubble), avec des images libres hébergées dans le dossier `exemples/`.
 - **Bouton « Tutoriel »** : comment trouver deux images au même cadrage, les mettre à la même taille et les partager.
 
 ## Hébergeurs d'images compatibles
@@ -89,6 +90,13 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 | `p` | position de départ de la barre, en % (50 par défaut) |
 | `w`, `h` | taille des images en pixels, pour réserver la bonne proportion |
 | `embed=1` | affichage épuré pour l'intégration en iframe |
+
+## Crédits des images d'exemple
+
+- Fond d'œil : Mikael Häggström, domaine public (CC0), via Wikimedia Commons.
+- Coupe de côlon (immunohistochimie) : Center for Microscopy And Molecular Imaging (CMMI), sans restriction de droits connue, via scikit-image.
+- Champ profond de Hubble : NASA / ESA, domaine public.
+- Annotations et traitements (canal vert, séparation des colorations, détection des galaxies) réalisés avec scikit-image.
 
 ## Technique
 
