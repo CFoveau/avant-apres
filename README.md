@@ -20,6 +20,7 @@ Conséquences :
 
 ## Fonctionnalités
 
+- **Jusqu'à 6 images** d'un même lieu ou d'un même objet (carte IGN, carte de Cassini, carte géologique, vue aérienne, années différentes…) : un menu sur chaque étiquette permet de choisir les deux images comparées, y compris en plein écran et dans les iframes.
 - **Barre verticale ou horizontale** : comparaison gauche / droite ou haut / bas.
 - **Position de départ réglable** de 0 à 100 %.
 - **Étiquettes personnalisables** (« Avant / Après », « Brute / Annotée », « 1950 / Aujourd'hui », « Visible / Infrarouge »…).
@@ -88,6 +89,7 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 | `a`, `b` | adresses des images « avant » et « après » |
 | `t`, `d` | titre et description |
 | `la`, `lb` | étiquettes des deux images (par défaut « Avant » / « Après ») |
+| `c`, `lc` | images supplémentaires et leurs étiquettes (répétés, jusqu'à 4 fois) |
 | `o` | orientation : `v` verticale (par défaut) ou `h` horizontale |
 | `p` | position de départ de la barre, en % (50 par défaut) |
 | `w`, `h` | taille des images en pixels, pour réserver la bonne proportion |
