@@ -691,14 +691,21 @@
       t: "Coupe de côlon au microscope : coloration complète et noyaux seuls", la: "Coloration complète", lb: "Noyaux seuls",
       d: "Coupe de glandes du côlon. En brun, une protéine révélée par immunohistochimie ; en bleu, les noyaux colorés à l'hématoxyline. À droite, la couleur brune a été retirée par traitement numérique pour ne garder que les noyaux.",
       credit: "Image : Center for Microscopy And Molecular Imaging (CMMI), sans restriction de droits connue, via scikit-image." },
-    { a: "mitose-brute.jpg", b: "mitose-annotee.jpg", w: 1024, h: 1024, sub: "SVT", o: "h", p: 35,
-      t: "Cellules humaines en fluorescence : repérer les mitoses", la: "Brute", lb: "Annotée",
-      d: "Noyaux de cellules humaines colorés par un marqueur fluorescent de l'ADN. Les noyaux en division ont des chromosomes condensés : ils paraissent plus petits et plus lumineux. Sur l'image annotée, un programme a entouré chaque noyau et repéré les mitoses probables.",
-      credit: "Image : David Root (Broad Institute), domaine public (CC0), via scikit-image. Annotations : scikit-image." },
+    { a: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg", b: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOLOGIE&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", w: 1600, h: 1000, sub: "SVT / Géographie / Histoire",
+      la: "Vue aérienne", lb: "Carte géologique",
+      x: [
+        { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", l: "Plan IGN" },
+        { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", l: "Photo aérienne 1950-1965" },
+        { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg", l: "Carte d'état-major (1820-1866)" },
+        { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=BNF-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", l: "Carte de Cassini (XVIIIe s.)" },
+      ],
+      t: "Le puy de Dôme et la Chaîne des Puys : six regards sur un même lieu",
+      d: "Les volcans de la Chaîne des Puys (Auvergne) vus en photo aérienne actuelle, sur la carte géologique, sur le plan IGN, en photo aérienne des années 1950, sur la carte d'état-major et sur la carte de Cassini. Choisissez les deux couches à comparer avec les menus sur les étiquettes.",
+      credit: "Cartes et photos : IGN / Géoplateforme, carte de Cassini (BnF / IGN), carte géologique : BRGM. Données publiques sous Licence Ouverte Etalab, affichées en direct depuis leurs serveurs." },
   ];
-  const exUrl = f => new URL("exemples/" + f, baseUrl()).href;
+  const exUrl = f => /^https?:/.test(f) ? f : new URL("exemples/" + f, baseUrl()).href;
   function exComparison(x) {
-    return { a: exUrl(x.a), b: exUrl(x.b), t: x.t, d: x.d + " " + x.credit, la: x.la, lb: x.lb, o: x.o || "v", p: x.p ?? 50, w: x.w, h: x.h };
+    return { a: exUrl(x.a), b: exUrl(x.b), t: x.t, d: x.d + " " + x.credit, la: x.la, lb: x.lb, o: x.o || "v", p: x.p ?? 50, w: x.w, h: x.h, x: (x.x || []).map(z => ({ u: exUrl(z.u), l: z.l })) };
   }
   function renderExamples(onLoad) {
     const ul = $("exList"); ul.innerHTML = "";
