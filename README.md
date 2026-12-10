@@ -28,6 +28,7 @@ Conséquences :
 - **Lien partageable** et **deux codes d'intégration** :
   - une iframe *responsive* qui s'adapte à la largeur de la page, avec la description en légende ;
   - une iframe à taille fixe, pour les éditeurs qui n'acceptent pas le CSS.
+- **Zoom** : pincement à deux doigts sur tablette et téléphone, Ctrl + molette (ou pincement du pavé tactile) et boutons + / − sur ordinateur. Une fois zoomé, on déplace l'image en la faisant glisser loin de la barre ; « Vue entière » revient à l'image complète. Les deux images restent toujours alignées.
 - **Plein écran** : bouton en bas à droite de chaque comparaison (ou double-clic), idéal pour le vidéoprojecteur ou le TNI. Sur iPhone, un plein écran simulé est utilisé.
 - **QR code** : généré automatiquement pour chaque comparaison, téléchargeable en PNG ou affichable en grand pour que les élèves le scannent. Si le lien est très long, le QR code ouvre la comparaison sans la description pour rester lisible.
 - **Accessibilité** : la barre se déplace aussi au clavier (flèches, Maj + flèches pour aller plus vite, Début / Fin), et la description sert de texte alternatif aux images.
