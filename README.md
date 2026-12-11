@@ -36,7 +36,7 @@ Conséquences :
 - **QR code** : généré automatiquement pour chaque comparaison, téléchargeable en PNG ou affichable en grand pour que les élèves le scannent. Si le lien est très long, le QR code ouvre la comparaison sans la description pour rester lisible.
 - **Accessibilité** : la barre se déplace aussi au clavier (flèches, Maj + flèches pour aller plus vite, Début / Fin), et la description sert de texte alternatif aux images.
 - **Bouton « Idées »** : une trentaine d'exemples pédagogiques (SVT, géographie, histoire, physique-chimie, arts…) qui pré-remplissent le titre et les étiquettes.
-- **Bouton « Exemples »** : six comparaisons réelles prêtes à présenter (fond d'œil brut / annoté, quiz sur le fond d'œil, fond d'œil couleur / canal vert, coupe de côlon au microscope, lecture d'un graphique brut / annoté, et le puy de Dôme vu à travers six couches : vue aérienne, carte géologique, plan IGN, photo des années 1950, carte d'état-major, carte de Cassini), avec des images libres hébergées dans le dossier `exemples/`.
+- **Bouton « Exemples »** : quatre comparaisons réelles prêtes à présenter, classées par type (lecture d'un graphique brut / annoté, quiz sur le fond d'œil, coupe de côlon au microscope, et le puy de Dôme vu à travers six couches : vue aérienne, carte géologique, plan IGN, photo des années 1950, carte d'état-major, carte de Cassini), avec des images libres hébergées dans le dossier `exemples/`.
 - **Bouton « Tutoriel »** : comment trouver deux images au même cadrage, les mettre à la même taille et les partager.
 
 ## Hébergeurs d'images compatibles
@@ -106,7 +106,7 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 - Coupe de côlon (immunohistochimie) : Center for Microscopy And Molecular Imaging (CMMI), sans restriction de droits connue, via scikit-image.
 - Puy de Dôme : IGN / Géoplateforme (orthophotos, plan IGN, photos 1950-1965, carte d'état-major, carte de Cassini BnF / IGN) et BRGM (carte géologique), Licence Ouverte Etalab, affichés en direct depuis les serveurs WMS publics.
 - Graphique de l'activité enzymatique : réalisé pour Comparo (données illustratives), libre de droits.
-- Annotations et traitements (canal vert, séparation des colorations) réalisés avec scikit-image.
+- Annotations et traitements (séparation des colorations) réalisés avec scikit-image.
 
 ## Technique
 
