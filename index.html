@@ -24,6 +24,8 @@
     font: inherit; background: #fff;
   }
   textarea { min-height: 70px; resize: vertical; }
+  #desc { min-height: 120px; line-height: 1.45; }
+  @media (max-width: 680px) { #desc { min-height: 170px; } }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media (max-width: 680px) { .row { grid-template-columns: 1fr; } }
   .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
@@ -1013,6 +1015,9 @@
     });
   }
   ["urlA", "urlB", "title", "desc", "labA", "labB"].forEach(id => $(id).addEventListener("input", refresh));
+  // La description s'agrandit toute seule quand le texte dépasse
+  const growDesc = () => { const t = $("desc"); t.style.height = "auto"; t.style.height = Math.max(t.scrollHeight + 2, t.offsetHeight > 0 ? 0 : 0) + "px"; if (!t.value) t.style.height = ""; };
+  $("desc").addEventListener("input", growDesc);
   $("addImg").addEventListener("click", () => { addExtra(); const r = $("extras").lastElementChild; r && r.querySelector(".xu").focus(); });
   function clampPos(v) { v = Math.round(+v); return Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 50; }
   function setOrient(o) { document.querySelector(`input[name=orient][value="${o === "h" ? "h" : "v"}"]`).checked = true; }
@@ -1072,7 +1077,7 @@
     editingId = item.id;
     $("formTitle").textContent = "Modifier la comparaison";
     $("urlA").value = item.a; $("urlB").value = item.b;
-    $("title").value = item.t || ""; $("desc").value = item.d || "";
+    $("title").value = item.t || ""; $("desc").value = item.d || ""; setTimeout(growDesc, 0);
     $("labA").value = item.la ?? "Avant"; $("labB").value = item.lb ?? "Après";
     if ($("labA").value === "Image 1") $("labA").value = "";
     if ($("labB").value === "Image 2") $("labB").value = "";
