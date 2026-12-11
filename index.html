@@ -1311,7 +1311,16 @@
     for (const n of ["Home", "Create", "List"]) $("view" + n).classList.toggle("hidden", n !== v);
     if (v === "Home") {
       if (!homeDone) {
-        const ex = EXAMPLES[HOME_EX], c = exComparison(ex);
+        const ex = EXAMPLES[HOME_EX];
+        let c = exComparison(ex);
+        // Accueil seulement : deux couches tirées au hasard à chaque visite
+        const L = [{ u: c.a, l: c.la }, { u: c.b, l: c.lb }, ...(c.x || [])];
+        if (L.length > 2) {
+          const i = Math.floor(Math.random() * L.length);
+          let j = Math.floor(Math.random() * (L.length - 1)); if (j >= i) j++;
+          const rest = L.filter((_, k) => k !== i && k !== j);
+          c = { ...c, a: L[i].u, la: L[i].l, b: L[j].u, lb: L[j].l, x: rest };
+        }
         makeSlider($("homeSlider"), c);
         const cap = $("homeCaption"); cap.textContent = "";
         const b = document.createElement("b"); b.textContent = ex.t;
