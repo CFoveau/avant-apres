@@ -829,6 +829,10 @@
       t: "Le puy de Dôme et la Chaîne des Puys : six regards sur un même lieu",
       d: "Les volcans de la Chaîne des Puys (Auvergne) vus en photo aérienne actuelle, sur la carte géologique, sur le plan IGN, en photo aérienne des années 1950, sur la carte d'état-major et sur la carte de Cassini. Choisissez les deux couches à comparer avec les menus sur les étiquettes.",
       credit: "Cartes et photos : IGN / Géoplateforme, carte de Cassini (BnF / IGN), carte géologique : BRGM. Données publiques sous Licence Ouverte Etalab, affichées en direct depuis leurs serveurs." },
+    { a: "graphique-brut.jpg", b: "graphique-annote.jpg", w: 1600, h: 1000, sub: "SVT / Maths / Physique",
+      t: "Lire un graphique : activité d'une enzyme selon la température", la: "Graphique brut", lb: "Graphique annoté",
+      d: "Le même graphique, brut puis annoté : axes et unités mis en évidence, lecture de l'optimum (37 °C) et d'un point (20 °C) avec les pointillés de lecture, interprétation de la chute au-delà de 50 °C.",
+      credit: "Graphique réalisé pour Comparo (données illustratives), libre de droits." },
   ];
   const exUrl = f => /^https?:/.test(f) ? f : new URL("exemples/" + f, baseUrl()).href;
   function exComparison(x) {
@@ -925,6 +929,8 @@
       ["Physique-chimie", "Expérience ou montage", "Photo du montage puis noms du matériel et schéma électrique"],
       ["Physique", "Chronophotographie", "Mouvement brut puis positions pointées et vecteurs vitesse"],
       ["Mathématiques", "Géométrie dans le réel", "Bâtiment ou objet puis figures, axes de symétrie, angles"],
+      ["Maths / Sciences", "Lire un graphique", "Graphique brut puis annoté : axes et unités surlignés, pointillés de lecture d'un point, interprétation", "Graphique brut", "Graphique annoté"],
+      ["Physique-chimie", "Exploiter une courbe expérimentale", "Courbe de mesures puis tangente, asymptote, valeur lue ou calculée", "Courbe brute", "Courbe exploitée"],
       ["Histoire", "Document historique et transcription", "Manuscrit ou archive ancienne puis texte transcrit en surimpression", "Original", "Transcription"],
       ["Langues / Français", "Texte ou manuscrit", "Page brute puis surlignages et annotations d'analyse"],
     ]},
