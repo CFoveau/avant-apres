@@ -69,7 +69,7 @@ La liste des comparaisons enregistrées est stockée **uniquement dans le naviga
 - elle n'apparaît pas sur un autre ordinateur ni sur le téléphone ;
 - elle disparaît si l'on vide les données de navigation ou en navigation privée.
 
-Pour la sauvegarder ou changer d'appareil, utilisez **Exporter ma liste** (fichier `.json`) puis **Importer une sauvegarde** sur l'autre appareil. L'import fusionne les listes sans créer de doublons.
+Pour la sauvegarder ou changer d'appareil, utilisez **Exporter ma liste** (fichier `.json`) puis **Importer une sauvegarde** sur l'autre appareil. L'import fusionne les listes sans créer de doublons, et plusieurs fichiers peuvent être importés à la suite. Si une même comparaison a été modifiée entre deux sauvegardes, c'est la version la plus récemment modifiée qui est gardée.
 
 Les liens et iframes déjà publiés **ne dépendent pas de cette liste** : ils continuent de fonctionner même si elle est effacée.
 
