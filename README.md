@@ -1,4 +1,4 @@
-# Avant / Après
+# Comparo, le comparateur d'images
 
 Comparateur d'images en ligne avec barre coulissante, pensé pour la classe et pour les sites web.
 
