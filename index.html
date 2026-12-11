@@ -68,14 +68,15 @@
   .ba .knob svg { width: 22px; height: 22px; }
   /* Étiquettes : au-dessus de l'image, jamais dessus */
   .bawrap { position: relative; }
-  .ba-labels { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: 34px; padding-bottom: 6px; box-sizing: border-box; }
-  .ba-labels .lab { display: flex; align-items: center; gap: 5px; min-width: 0; max-width: 49%; font-size: 12px; font-weight: 700; color: #555; }
-  .ba-labels.horiz .lab.l::before { content: "▲"; font-size: 10px; }
-  .ba-labels.horiz .lab.r::before { content: "▼"; font-size: 10px; }
-  .ba-labels .tag { display: inline-block; padding: 4px 9px; font-size: 12px; font-weight: 700; letter-spacing: .03em; line-height: 1.2;
-             color: #fff; background: #333; border-radius: 4px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .ba-labels { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; height: 28px; padding: 0; box-sizing: border-box; }
+  .ba-labels:not(.hidden) + .ba { border-top-left-radius: 0; border-top-right-radius: 0; }
+  .ba-labels .lab { display: flex; align-items: flex-end; gap: 5px; min-width: 0; max-width: 49%; font-size: 12px; font-weight: 700; color: #555; }
+  .ba-labels.horiz .lab.l::after { content: "▲"; font-size: 10px; align-self: center; }
+  .ba-labels.horiz .lab.r::before { content: "▼"; font-size: 10px; align-self: center; }
+  .ba-labels .tag { display: inline-block; padding: 6px 10px 5px; font-size: 12px; font-weight: 700; letter-spacing: .03em; line-height: 1.2;
+             color: #fff; background: #333; border-radius: 6px 6px 0 0; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .ba-labels select.tag { pointer-events: auto; border: 0; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
-                   color: #fff; background-color: #333; border-radius: 4px; padding: 4px 22px 4px 9px; cursor: pointer; max-width: 100%;
+                   color: #fff; background-color: #333; border-radius: 6px 6px 0 0; padding: 6px 24px 5px 10px; cursor: pointer; max-width: 100%;
                    appearance: none; -webkit-appearance: none;
                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
                    background-repeat: no-repeat; background-position: right 7px center; background-size: 9px; }
@@ -113,7 +114,7 @@
   .ba .fsbtn svg { width: 20px; height: 20px; }
   .bawrap.isfs { display: flex; flex-direction: column; background: #111; width: 100%; height: 100%; }
   .bawrap.fs { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 1000; }
-  .bawrap.isfs .ba-labels { height: auto; padding: max(8px, env(safe-area-inset-top)) 10px 8px; }
+  .bawrap.isfs .ba-labels { height: auto; padding: max(8px, env(safe-area-inset-top)) 0 0; }
   .bawrap.isfs .ba-labels .lab { color: #ccc; }
   .bawrap.isfs .ba-labels .tag { background-color: #444; }
   .bawrap.isfs .ba { flex: 1; min-height: 0; width: 100%; aspect-ratio: auto !important; border-radius: 0; }
@@ -169,7 +170,7 @@
   body.embed { background: transparent; overflow: hidden; }
   body.embed .wrap { max-width: none; padding: 0; }
   body.embed .bawrap { height: 100vh; display: flex; flex-direction: column; }
-  body.embed .ba-labels { padding: 4px 6px 4px; height: 34px; }
+  body.embed .ba-labels { padding: 0; height: 28px; }
   body.embed .ba { flex: 1; min-height: 0; aspect-ratio: auto !important; }
   body.embed .ba { border-radius: 0; }
   body.embed .caption { margin: 0; padding: 6px 10px; font-size: 13px; color: var(--muted); background: #fff; }
@@ -754,11 +755,11 @@
     const pct = (h / w * 100).toFixed(3);
     const responsive =
 `<figure style="margin:0;max-width:${c.w ? c.w + "px" : "100%"}">
-  <div style="position:relative;width:100%;padding-top:calc(${pct}% + 34px)">
+  <div style="position:relative;width:100%;padding-top:calc(${pct}% + 28px)">
     <iframe src="${src}" title="${title}" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe>
   </div>${cap}
 </figure>`;
-    const fw = 800, fh = Math.round(fw * h / w) + 34;
+    const fw = 800, fh = Math.round(fw * h / w) + 28;
     const fixed = `<iframe src="${src}" title="${title}" width="${fw}" height="${fh}" frameborder="0" scrolling="no" loading="lazy" allowfullscreen></iframe>`;
     return { responsive, fixed };
   }
