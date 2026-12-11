@@ -885,6 +885,11 @@
       t: "Fond d'œil : image brute et annotée", la: "Brute", lb: "Annotée",
       d: "Photographie du fond de l'œil gauche d'un adulte. Faites glisser la barre pour repérer la papille optique (tache aveugle), la macula et les vaisseaux sanguins.",
       credit: "Photo : Mikael Häggström, domaine public (CC0), via Wikimedia Commons." },
+    { a: "fond-oeil-brut.jpg", b: "fond-oeil-annote.jpg", w: 1000, h: 1000, sub: "Quiz · SVT",
+      t: "Quiz : repérer les structures du fond d'œil", la: "À toi de chercher", lb: "Correction",
+      q: "Repère la papille optique (tache aveugle) et la macula. Laquelle permet la vision la plus nette ?",
+      d: "Mode quiz : l'élève observe d'abord la photographie seule et cherche les structures demandées, puis clique sur « Voir la réponse » pour faire apparaître l'image annotée.",
+      credit: "Photo : Mikael Häggström, domaine public (CC0), via Wikimedia Commons." },
     { a: "fond-oeil-brut.jpg", b: "fond-oeil-vert.jpg", w: 1000, h: 1000, sub: "SVT / SNT", o: "h", p: 40,
       t: "Fond d'œil : couleur et canal vert", la: "Couleur", lb: "Canal vert",
       d: "La même rétine. En ne gardant que la composante verte de l'image et en renforçant le contraste, les vaisseaux sanguins ressortent beaucoup mieux : c'est ainsi que travaillent les ophtalmologues.",
@@ -911,7 +916,7 @@
   ];
   const exUrl = f => /^https?:/.test(f) ? f : new URL("exemples/" + f, baseUrl()).href;
   function exComparison(x) {
-    return { a: exUrl(x.a), b: exUrl(x.b), t: x.t, d: x.d + " " + x.credit, la: x.la, lb: x.lb, o: x.o || "v", p: x.p ?? 50, w: x.w, h: x.h, x: (x.x || []).map(z => ({ u: exUrl(z.u), l: z.l })) };
+    return { a: exUrl(x.a), b: exUrl(x.b), t: x.t, d: x.d + " " + x.credit, la: x.la, lb: x.lb, o: x.o || "v", p: x.p ?? 50, w: x.w, h: x.h, x: (x.x || []).map(z => ({ u: exUrl(z.u), l: z.l })), q: x.q || "" };
   }
   const exLink = i => shareLink(exComparison(EXAMPLES[i])) + "&ex=" + i;
   /* ---------- Vue partagée / intégrée ---------- */
