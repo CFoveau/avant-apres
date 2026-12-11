@@ -30,6 +30,7 @@ Conséquences :
 - **Lien partageable** et **deux codes d'intégration** :
   - une iframe *responsive* qui s'adapte à la largeur de la page, avec la description en légende ;
   - une iframe à taille fixe, pour les éditeurs qui n'acceptent pas le CSS.
+- **Mode quiz** (option) : l'élève voit d'abord l'image 1 et une question ; un clic sur « Voir la réponse » fait apparaître l'image 2 et débloque la barre (« Cacher la réponse » pour recommencer). Idéal pour une paire brute / annotée.
 - **Zoom** : pincement à deux doigts sur tablette et téléphone, Ctrl + molette (ou pincement du pavé tactile) et boutons + / − sur ordinateur. Une fois zoomé, on déplace l'image en la faisant glisser loin de la barre ; « Vue entière » revient à l'image complète. Les deux images restent toujours alignées.
 - **Plein écran** : bouton en bas à droite de chaque comparaison (ou double-clic), idéal pour le vidéoprojecteur ou le TNI. Sur iPhone, un plein écran simulé est utilisé.
 - **QR code** : généré automatiquement pour chaque comparaison, téléchargeable en PNG ou affichable en grand pour que les élèves le scannent. Si le lien est très long, le QR code ouvre la comparaison sans la description pour rester lisible.
@@ -96,6 +97,7 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 | `o` | orientation : `v` verticale (par défaut) ou `h` horizontale |
 | `p` | position de départ de la barre, en % (50 par défaut) |
 | `w`, `h` | taille des images en pixels, pour réserver la bonne proportion |
+| `q` | question du mode quiz (active le mode quiz) |
 | `embed=1` | affichage épuré pour l'intégration en iframe |
 
 ## Crédits des images d'exemple

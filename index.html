@@ -119,6 +119,26 @@
   .bawrap.isfs .ba-labels .tag { background-color: #444; }
   .bawrap.isfs .ba { flex: 1; min-height: 0; width: 100%; aspect-ratio: auto !important; border-radius: 0; }
   .bawrap.isfs .ba img { object-fit: contain; }
+  /* ---------- Mode quiz ---------- */
+  .ba.locked { cursor: default; }
+  .ba.locked .bar { display: none; }
+  .bawrap.locked .lab.r { visibility: hidden; }
+  .quiz { display: flex; gap: 12px; align-items: center; margin-top: 8px; padding: 10px 12px; border-radius: 10px;
+          background: #fff8e1; border: 1px solid #f3d98b; color: var(--ink); }
+  .quiz .qtext { flex: 1; font-size: 15px; font-weight: 600; line-height: 1.35; }
+  .quiz .qtext::before { content: "❓ "; }
+  .quiz button { flex: none; background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; font: 700 14px system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+  .quiz.done { background: #eef4ff; border-color: #c9dafc; }
+  .quiz.done button { background: #fff; color: var(--ink); border: 1px solid var(--line); font-weight: 600; }
+  @media (max-width: 520px) { .quiz { flex-direction: column; align-items: stretch; text-align: center; } .quiz .qtext { font-size: 14px; } }
+  .bawrap.isfs .quiz { margin: 0; border-radius: 0; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  body.embed .quiz { margin: 0; border-radius: 0; padding: 6px 10px; height: 52px; box-sizing: border-box; }
+  body.embed .quiz .qtext { font-size: 13.5px; }
+  body.embed .quiz button { padding: 7px 11px; font-size: 13px; }
+  .quizopt { display: flex; gap: 8px; align-items: center; margin: 16px 0 0; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .quizopt input { width: 18px; height: 18px; margin: 0; }
+  #quizBox { margin-top: 4px; }
+  #quizBox .hint { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
   .qrbox { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-top: 6px; }
   .qrbox canvas { width: 220px; height: 220px; image-rendering: pixelated; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
   .qrbox .side { flex: 1; min-width: 200px; font-size: 14px; color: var(--muted); }
@@ -383,6 +403,11 @@
         </div>
       </div>
     </div>
+    <label class="quizopt"><input type="checkbox" id="quizOn"> Mode quiz : cacher l'image 2 jusqu'à ce que l'élève clique sur « Voir la réponse »</label>
+    <div id="quizBox" class="hidden">
+      <input id="quizQ" type="text" maxlength="200" placeholder="Question posée aux élèves. Ex. : Où se trouve la papille optique ?">
+      <p class="hint">L'élève voit d'abord l'image 1 et la question. Un clic sur « Voir la réponse » fait apparaître l'image 2 et débloque la barre.</p>
+    </div>
     <div id="checkMsg" class="msg"></div>
   </section>
 
@@ -604,6 +629,33 @@
     };
     const start = Number.isFinite(+c.p) && c.p !== "" && c.p !== undefined ? +c.p : 50;
     set(start);
+    // ----- Mode quiz : l'image 2 reste cachée jusqu'au clic sur « Voir la réponse » -----
+    let locked = false;
+    if (c.q) {
+      const quiz = document.createElement("div"); quiz.className = "quiz";
+      const qt = document.createElement("span"); qt.className = "qtext"; qt.textContent = c.q;
+      const qb = document.createElement("button"); qb.type = "button";
+      quiz.append(qt, qb);
+
+      const lock = () => {
+        locked = true; set(100);
+        box.classList.add("locked"); wrap.classList.add("locked");
+        quiz.classList.remove("done"); qb.textContent = "Voir la réponse";
+      };
+      const unlock = () => {
+        locked = false;
+        box.classList.remove("locked"); wrap.classList.remove("locked");
+        quiz.classList.add("done"); qb.textContent = "↺ Cacher la réponse";
+        // la barre glisse jusqu'à sa position de départ
+        const from = 100, to = start === 100 ? 50 : start, t0 = performance.now();
+        const step = now => { const k = Math.min(1, (now - t0) / 700); set(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+        setTimeout(() => set(to), 760);   // position finale garantie
+      };
+      qb.addEventListener("click", e => { e.stopPropagation(); locked ? unlock() : lock(); });
+      wrap.appendChild(quiz);
+      lock();
+    }
     const fromEvent = e => {
       const r = box.getBoundingClientRect();
       set(horiz ? ((e.clientY - r.top) / r.height) * 100 : ((e.clientX - r.left) / r.width) * 100);
@@ -652,10 +704,11 @@
         g = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z, tx, ty,
               mx: (a.x + b.x) / 2 - r.left, my: (a.y + b.y) / 2 - r.top };
         mode = "pinch";
-        if (pos0 !== null) set(pos0);   // annule le petit déplacement causé par le premier doigt
+        if (pos0 !== null && !locked) set(pos0);   // annule le petit déplacement causé par le premier doigt
         return;
       }
       if (pts.size > 2) return;
+      if (locked) { mode = "none"; return; }
       pos0 = pos;
       const [lx, ly, r] = local(e);
       if (z > 1 && barDist(lx, ly, r) > 28) { mode = "pan"; g = { x: e.clientX, y: e.clientY, tx, ty }; box.style.cursor = "grabbing"; }
@@ -683,6 +736,7 @@
     };
     box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
     box.addEventListener("keydown", e => {
+      if (locked) return;
       const step = e.shiftKey ? 10 : 2;
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") { set(pos - step); e.preventDefault(); }
       else if (e.key === "ArrowRight" || e.key === "ArrowDown") { set(pos + step); e.preventDefault(); }
@@ -721,7 +775,7 @@
   }
 
   /* ---------- Encodage dans l'URL ---------- */
-  const FIELDS = ["a", "b", "t", "d", "la", "lb", "o", "p", "w", "h"];
+  const FIELDS = ["a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "q"];
   function baseUrl() {
     const u = new URL(location.href);
     u.search = ""; u.hash = "";
@@ -753,13 +807,14 @@
     const w = c.w || 16, h = c.h || 9;
     const cap = c.d ? `\n  <figcaption style="font-size:14px;color:#555;margin-top:6px">${esc(c.d)}</figcaption>` : "";
     const pct = (h / w * 100).toFixed(3);
+    const extra = 28 + (c.q ? 52 : 0);   // ligne d'étiquettes (+ question du quiz)
     const responsive =
 `<figure style="margin:0;max-width:${c.w ? c.w + "px" : "100%"}">
-  <div style="position:relative;width:100%;padding-top:calc(${pct}% + 28px)">
+  <div style="position:relative;width:100%;padding-top:calc(${pct}% + ${extra}px)">
     <iframe src="${src}" title="${title}" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe>
   </div>${cap}
 </figure>`;
-    const fw = 800, fh = Math.round(fw * h / w) + 28;
+    const fw = 800, fh = Math.round(fw * h / w) + extra;
     const fixed = `<iframe src="${src}" title="${title}" width="${fw}" height="${fh}" frameborder="0" scrolling="no" loading="lazy" allowfullscreen></iframe>`;
     return { responsive, fixed };
   }
@@ -999,6 +1054,7 @@
       la: $("labA").value.trim() || "Image 1", lb: $("labB").value.trim() || "Image 2",
       o: document.querySelector('input[name=orient]:checked').value,
       p: clampPos($("startPos").value),
+      q: $("quizOn").checked ? ($("quizQ").value.trim() || "Que remarques-tu ? Réfléchis avant de voir la réponse.") : "",
       x: readExtras()
     };
   }
@@ -1030,6 +1086,7 @@
     });
     $("addImg").disabled = $("extras").children.length >= 4;
   }
+  function setQuiz(q) { $("quizOn").checked = !!q; $("quizQ").value = q || ""; $("quizBox").classList.toggle("hidden", !q); }
   function setExtras(list) { $("extras").innerHTML = ""; (list || []).forEach(z => addExtra(z.u, z.l)); renumberExtras(); }
   function convNote() {
     const src = [directImageUrl($("urlA").value).source, directImageUrl($("urlB").value).source].filter(Boolean);
@@ -1109,6 +1166,8 @@
   window.addEventListener("resize", growDesc);
   growDesc();
   $("desc").addEventListener("input", growDesc);
+  $("quizOn").addEventListener("change", () => { $("quizBox").classList.toggle("hidden", !$("quizOn").checked); if ($("quizOn").checked) $("quizQ").focus(); refresh(); });
+  $("quizQ").addEventListener("input", refresh);
   $("addImg").addEventListener("click", () => { addExtra(); const r = $("extras").lastElementChild; r && r.querySelector(".xu").focus(); });
   function clampPos(v) { v = Math.round(+v); return Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 50; }
   function setOrient(o) { document.querySelector(`input[name=orient][value="${o === "h" ? "h" : "v"}"]`).checked = true; }
@@ -1157,7 +1216,7 @@
     $("formTitle").textContent = "Nouvelle comparaison";
     ["urlA", "urlB", "title", "desc"].forEach(id => $(id).value = "");
     $("labA").value = ""; $("labB").value = "";
-    setOrient("v"); setPos(50); setExtras([]);
+    setOrient("v"); setPos(50); setExtras([]); setQuiz("");
     $("shareCard").classList.add("hidden");
     setMsg($("saveMsg"), "");
     render();
@@ -1173,7 +1232,7 @@
     $("labA").value = item.la ?? "Avant"; $("labB").value = item.lb ?? "Après";
     if ($("labA").value === "Image 1") $("labA").value = "";
     if ($("labB").value === "Image 2") $("labB").value = "";
-    setOrient(item.o || "v"); setPos(item.p ?? 50); setExtras(item.x);
+    setOrient(item.o || "v"); setPos(item.p ?? 50); setExtras(item.x); setQuiz(item.q);
     setMsg($("saveMsg"), "");
     render();
     showShare(item);
@@ -1287,7 +1346,7 @@
         if (!x || typeof x.a !== "string" || typeof x.b !== "string") continue;
         if (seen.has(key(x)) || seenPair.has(x.a + "|" + x.b + "|" + (x.t || ""))) continue;
         const item = {};
-        for (const k of ["id", "a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "x", "created", "updated"]) if (x[k] !== undefined) item[k] = x[k];
+        for (const k of ["id", "a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "x", "q", "created", "updated"]) if (x[k] !== undefined) item[k] = x[k];
         if (!item.id) item.id = Math.random().toString(36).slice(2, 10);
         list.push(item); seen.add(key(item)); seenPair.add(item.a + "|" + item.b + "|" + (item.t || ""));
         added++;
