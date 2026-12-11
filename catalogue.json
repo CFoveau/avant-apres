@@ -19,6 +19,22 @@
    ]
   },
   {
+   "cat": "Brute / annotée",
+   "m": [
+    "Géographie",
+    "SVT"
+   ],
+   "t": "Lire un paysage : le bassin d'Arcachon",
+   "d": "Image satellite du bassin d'Arcachon, brute puis annotée : milieux naturels (océan, presqu'île, chenaux, dune du Pilat, forêt) en bleu, espaces aménagés (villes, port, zone d'activités, aérodrome, champs) en orange.",
+   "credit": "Image : Copernicus Sentinel-2 (ESA), 10 août 2024, données libres modifiées. Annotations réalisées pour Comparo.",
+   "la": "Image brute",
+   "lb": "Paysage annoté",
+   "a": "arcachon-brut.jpg",
+   "b": "arcachon-annote.jpg",
+   "w": 1600,
+   "h": 1000
+  },
+  {
    "cat": "Mode quiz",
    "a": "fond-oeil-brut.jpg",
    "b": "fond-oeil-annote.jpg",
