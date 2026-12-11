@@ -43,7 +43,14 @@
   .list img { width: 72px; height: 48px; object-fit: cover; border-radius: 6px; background: #eee; flex: none; }
   .list .t { flex: 1; min-width: 0; }
   .list .t b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .list .t small { color: var(--muted); }
+  .list .t small { color: var(--muted); display: block; }
+  .list .acts { display: flex; gap: 6px; flex: none; }
+  @media (max-width: 620px) {
+    .list li { display: grid; grid-template-columns: 72px 1fr; gap: 6px 12px; }
+    .list .t b { white-space: normal; }
+    .list .acts { grid-column: 1 / -1; }
+    .list .acts button { flex: 1; }
+  }
   .list button { padding: 6px 10px; font-size: 13px; }
   .empty { color: var(--muted); font-size: 14px; }
   .desc { margin: 12px 0 0; color: var(--ink); white-space: pre-wrap; }
@@ -1110,7 +1117,9 @@
       s.textContent = new Date(item.updated || item.created).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" }) + (item.w ? ` · ${item.w} × ${item.h}` : "");
       t.append(b, s);
       const mk = (label, fn, cls) => { const x = document.createElement("button"); x.textContent = label; if (cls) x.className = cls; x.onclick = fn; return x; };
-      li.append(img, t,
+      const acts = document.createElement("div"); acts.className = "acts";
+      li.append(img, t, acts);
+      acts.append(
         mk("Ouvrir", () => window.open(shareLink(item), "_blank", "noopener")),
         mk("Modifier / intégrer", () => edit(item)),
         mk("Supprimer", () => {
