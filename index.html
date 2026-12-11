@@ -304,6 +304,7 @@
     </div>
     <div class="dlg-b">
       <p style="margin-top:12px">Une banque de comparaisons prêtes à l'emploi. « Présenter » l'ouvre en grand, « Ajouter » la range dans vos comparaisons pour la retrouver, la partager ou l'intégrer. Certaines images viennent en direct des serveurs de l'IGN et peuvent mettre quelques secondes à s'afficher.</p>
+      <p id="catCount" style="margin:4px 0 6px;font-weight:700"></p>
       <div id="catFilters" class="cat-filters" role="group" aria-label="Filtrer par matière"></div>
       <p id="catMsg" class="msg"></p>
       <ul id="catList" class="ex-grid"></ul>
@@ -1381,13 +1382,16 @@
     const fl = $("catFilters"); fl.innerHTML = "";
     const subjects = [...new Set(CAT.flatMap(x => x.m || []))].sort((u, v) => u.localeCompare(v, "fr"));
     for (const s of ["", ...subjects]) {
-      const b = document.createElement("button"); b.type = "button"; b.textContent = s || "Toutes les matières";
+      const n = s ? CAT.filter(x => (x.m || []).includes(s)).length : CAT.length;
+      const b = document.createElement("button"); b.type = "button"; b.textContent = (s || "Toutes les matières") + " (" + n + ")";
       b.setAttribute("aria-pressed", String(s === catFilter));
       b.onclick = () => { catFilter = s; renderCatalogue(); };
       fl.appendChild(b);
     }
     const ul = $("catList"); ul.innerHTML = "";
     const shown = CAT.filter(x => !catFilter || (x.m || []).includes(catFilter));
+    const pl = n => n + " comparaison" + (n > 1 ? "s" : "") + " disponible" + (n > 1 ? "s" : "");
+    $("catCount").textContent = catFilter ? `${pl(shown.length)} en ${catFilter}, sur ${CAT.length} au total` : pl(CAT.length);
     const cats = [...new Set(shown.map(x => x.cat))];
     for (const cat of cats) {
       const h = document.createElement("li"); h.className = "ex-cat"; h.textContent = cat; ul.appendChild(h);
