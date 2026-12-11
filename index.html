@@ -67,8 +67,14 @@
                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
                    background-repeat: no-repeat; background-position: right 7px center; background-size: 9px; }
   .ba select.tag option { color: #000; background: #fff; text-transform: none; }
-  .extra { display: grid; grid-template-columns: 1fr 200px auto; gap: 8px; align-items: end; margin-top: 8px; }
-  @media (max-width: 680px) { .extra { grid-template-columns: 1fr auto; } .extra .xl { grid-column: 1; } }
+  .extra { display: grid; grid-template-columns: 1fr 230px 44px; gap: 8px; align-items: end; margin-top: 10px; }
+  .extra.imgrow + .extra.imgrow, .extra.imgrow + #extras { margin-top: 10px; }
+  @media (max-width: 680px) {
+    .extra { grid-template-columns: 1fr 44px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .extra .xl { grid-column: 1; }
+    .extra > div:first-child { grid-column: 1; }
+    .extra > button, .extra > span { grid-column: 2; grid-row: 1; }
+  }
   .extra label { margin-top: 0; }
   .extra button { padding: 9px 12px; }
   .ba .fsbtn { position: absolute; right: 10px; bottom: 10px; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 8px;
@@ -207,7 +213,7 @@
       Idées
     </button>
     </div>
-    <p>Collez les liens de deux images de même taille, ajoutez une description, puis partagez ou intégrez la comparaison.</p>
+    <p>Collez les liens de deux images (ou plus) de même taille, donnez-leur une étiquette, puis partagez ou intégrez la comparaison.</p>
   </header>
 
   <dialog id="examples" class="dlg" aria-labelledby="exTitle">
@@ -282,15 +288,15 @@
 
   <section class="card">
     <h2 id="formTitle">Nouvelle comparaison</h2>
-    <div class="row">
-      <div>
-        <label for="urlA">Lien de l'image « avant »</label>
-        <input id="urlA" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive">
-      </div>
-      <div>
-        <label for="urlB">Lien de l'image « après »</label>
-        <input id="urlB" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive">
-      </div>
+    <div class="extra imgrow">
+      <div><label for="urlA">Lien de l'image 1</label><input id="urlA" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive"></div>
+      <div class="xl"><label for="labA">Étiquette de l'image 1</label><input id="labA" type="text" maxlength="30" placeholder="Ex. : Avant, Brute, 1950…"></div>
+      <span></span>
+    </div>
+    <div class="extra imgrow">
+      <div><label for="urlB">Lien de l'image 2</label><input id="urlB" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive"></div>
+      <div class="xl"><label for="labB">Étiquette de l'image 2</label><input id="labB" type="text" maxlength="30" placeholder="Ex. : Après, Annotée, 2020…"></div>
+      <span></span>
     </div>
     <div id="extras"></div>
     <div class="btns" style="margin-top:10px">
@@ -301,16 +307,6 @@
     <input id="title" type="text" maxlength="140" placeholder="Ex. : Rénovation de la façade, 2024">
     <label for="desc">Description</label>
     <textarea id="desc" maxlength="1000" placeholder="Texte affiché sous la comparaison (et utilisé comme texte alternatif)"></textarea>
-    <div class="row">
-      <div>
-        <label for="labA">Étiquette de l'image « avant »</label>
-        <input id="labA" type="text" maxlength="30" value="Avant">
-      </div>
-      <div>
-        <label for="labB">Étiquette de l'image « après »</label>
-        <input id="labB" type="text" maxlength="30" value="Après">
-      </div>
-    </div>
     <div class="opts">
       <div>
         <label>Barre de comparaison</label>
@@ -638,7 +634,7 @@
       if (!ra.ok || !rb.ok) {
         const ph = document.createElement("div");
         ph.className = "ph";
-        ph.textContent = "Impossible de charger " + (!ra.ok && !rb.ok ? "les deux images" : !ra.ok ? "l'image « avant »" : "l'image « après »") + ".";
+        ph.textContent = "Impossible de charger " + (!ra.ok && !rb.ok ? "les deux images" : !ra.ok ? "l'image 1" : "l'image 2") + ".";
         box.appendChild(ph);
       }
       onSize && onSize(ra, rb);
@@ -915,7 +911,7 @@
     return {
       a: directImageUrl($("urlA").value).url, b: directImageUrl($("urlB").value).url,
       t: $("title").value.trim(), d: $("desc").value.trim(),
-      la: $("labA").value.trim(), lb: $("labB").value.trim(),
+      la: $("labA").value.trim() || "Image 1", lb: $("labB").value.trim() || "Image 2",
       o: document.querySelector('input[name=orient]:checked').value,
       p: clampPos($("startPos").value),
       x: readExtras()
@@ -933,7 +929,7 @@
     if (n >= 4) return;
     const row = document.createElement("div"); row.className = "extra";
     row.innerHTML = `<div><label>Lien de l'image ${n + 3}</label><input class="xu" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive"></div>
-      <div class="xl"><label>Étiquette</label><input type="text" maxlength="30" placeholder="Ex. : Carte géologique"></div>
+      <div class="xl"><label class="xlab">Étiquette de l'image ${n + 3}</label><input type="text" maxlength="30" placeholder="Ex. : Carte géologique"></div>
       <button type="button" class="danger" title="Retirer cette image" aria-label="Retirer cette image">✕</button>`;
     row.querySelector(".xu").value = u || "";
     row.querySelector(".xl input").value = l || "";
@@ -943,7 +939,10 @@
     renumberExtras();
   }
   function renumberExtras() {
-    [...document.querySelectorAll("#extras .extra")].forEach((row, i) => row.querySelector("label").textContent = `Lien de l'image ${i + 3}`);
+    [...document.querySelectorAll("#extras .extra")].forEach((row, i) => {
+      row.querySelector("label").textContent = `Lien de l'image ${i + 3}`;
+      row.querySelector(".xlab").textContent = `Étiquette de l'image ${i + 3}`;
+    });
     $("addImg").disabled = $("extras").children.length >= 4;
   }
   function setExtras(list) { $("extras").innerHTML = ""; (list || []).forEach(z => addExtra(z.u, z.l)); renumberExtras(); }
@@ -977,9 +976,9 @@
     makeSlider($("preview"), c, (ra, rb) => {
       if (!ra.ok || !rb.ok) {
         setMsg($("checkMsg"), "Une image ne se charge pas." + convNote() + " Vérifiez que le lien de partage est public (sans mot de passe ni date d'expiration dépassée) et qu'il s'agit bien d'une image (JPG, PNG, WebP…). Les photos HEIC de l'iPhone ne s'affichent pas dans la plupart des navigateurs.", "err");
-        for (const [r, lab] of [[ra, "avant"], [rb, "après"]]) if (!r.ok && r.tried) {
+        for (const [r, lab] of [[ra, "1"], [rb, "2"]]) if (!r.ok && r.tried) {
           const a = document.createElement("a"); a.href = r.tried; a.target = "_blank"; a.rel = "noopener noreferrer";
-          a.textContent = `Tester le lien direct « ${lab} »`;
+          a.textContent = `Tester le lien direct de l'image ${lab}`;
           $("checkMsg").append(" ", a, ".");
         }
         return;
@@ -992,7 +991,7 @@
       } else if (Math.abs(ra.w / ra.h - rb.w / rb.h) < 0.01) {
         setMsg($("checkMsg"), `Tailles différentes (${ra.w} × ${ra.h} et ${rb.w} × ${rb.h}) mais même proportion : la comparaison reste correcte.` + convNote(), "warn");
       } else {
-        setMsg($("checkMsg"), `Attention : les images n'ont pas la même taille (${ra.w} × ${ra.h} et ${rb.w} × ${rb.h}). L'image « après » sera recadrée pour s'aligner.` + convNote(), "warn");
+        setMsg($("checkMsg"), `Attention : les images n'ont pas la même taille (${ra.w} × ${ra.h} et ${rb.w} × ${rb.h}). L'image 2 sera recadrée pour s'aligner sur l'image 1.` + convNote(), "warn");
       }
       // Images supplémentaires : vérifie qu'elles se chargent et ont la même taille que l'image 1
       (c.x || []).forEach((z, i) => {
@@ -1061,7 +1060,7 @@
     editingId = null;
     $("formTitle").textContent = "Nouvelle comparaison";
     ["urlA", "urlB", "title", "desc"].forEach(id => $(id).value = "");
-    $("labA").value = "Avant"; $("labB").value = "Après";
+    $("labA").value = ""; $("labB").value = "";
     setOrient("v"); setPos(50); setExtras([]);
     $("shareCard").classList.add("hidden");
     setMsg($("saveMsg"), "");
@@ -1075,6 +1074,8 @@
     $("urlA").value = item.a; $("urlB").value = item.b;
     $("title").value = item.t || ""; $("desc").value = item.d || "";
     $("labA").value = item.la ?? "Avant"; $("labB").value = item.lb ?? "Après";
+    if ($("labA").value === "Image 1") $("labA").value = "";
+    if ($("labB").value === "Image 2") $("labB").value = "";
     setOrient(item.o || "v"); setPos(item.p ?? 50); setExtras(item.x);
     setMsg($("saveMsg"), "");
     render();
