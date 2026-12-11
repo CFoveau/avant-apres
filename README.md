@@ -20,6 +20,8 @@ Conséquences :
 
 ## Fonctionnalités
 
+- **Page d'accueil** : un exemple interactif s'affiche d'entrée, avec deux accès directs : « Créer une nouvelle comparaison » et « Mes comparaisons enregistrées ».
+
 - **Jusqu'à 6 images** d'un même lieu ou d'un même objet (carte IGN, carte de Cassini, carte géologique, vue aérienne, années différentes…) : un menu sur chaque étiquette permet de choisir les deux images comparées, y compris en plein écran et dans les iframes.
 - **Barre verticale ou horizontale** : comparaison gauche / droite ou haut / bas.
 - **Position de départ réglable** de 0 à 100 %.

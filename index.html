@@ -116,6 +116,21 @@
   .vnav #vExNav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .vnav #vExNav.hidden { display: none; }
   .vnav #vCount { color: var(--muted); font-size: 13px; padding: 0 4px; }
+  .home-demo { padding: 14px; }
+  .home-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+  @media (max-width: 680px) { .home-actions { grid-template-columns: 1fr; } }
+  .big-btn { display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 12px; border: 1px solid var(--line);
+             background: var(--card); color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+  .big-btn:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(31,111,235,.12); }
+  .big-btn svg { width: 30px; height: 30px; flex: none; color: var(--accent); }
+  .big-btn b { display: block; font-size: 17px; }
+  .big-btn small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+  .big-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .big-btn.primary svg, .big-btn.primary small { color: #fff; }
+  .big-btn.primary small { opacity: .9; }
+  .back { display: inline-block; margin-bottom: 14px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+          color: var(--ink); text-decoration: none; font-weight: 600; }
+  .back:hover { border-color: var(--accent); color: var(--accent); }
   .vbtns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
   /* Barre horizontale (déplacement de haut en bas) */
   .ba.horiz { cursor: ns-resize; touch-action: pan-x; }
@@ -296,6 +311,25 @@
     </div>
   </dialog>
 
+  <div id="viewHome">
+    <section class="card home-demo">
+      <div id="homeSlider"></div>
+      <p id="homeCaption" class="desc" style="margin-top:10px"></p>
+    </section>
+    <div class="home-actions">
+      <a class="big-btn primary" href="#nouvelle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span><b>Créer une nouvelle comparaison</b><small>Collez vos liens d'images, réglez la barre, voyez l'aperçu</small></span>
+      </a>
+      <a class="big-btn" href="#mes-comparaisons">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span><b>Mes comparaisons enregistrées</b><small id="homeCount">Retrouvez, modifiez ou partagez vos comparaisons</small></span>
+      </a>
+    </div>
+  </div>
+
+  <div id="viewCreate" class="hidden">
+    <a class="back" href="#">← Accueil</a>
   <section class="card">
     <h2 id="formTitle">Nouvelle comparaison</h2>
     <div class="extra imgrow">
@@ -381,6 +415,10 @@
     </div>
   </section>
 
+  </div>
+
+  <div id="viewList" class="hidden">
+    <a class="back" href="#">← Accueil</a>
   <section class="card">
     <h2>Mes comparaisons enregistrées</h2>
     <ul id="list" class="list"></ul>
@@ -396,6 +434,7 @@
     </div>
     <div id="ioMsg" class="msg"></div>
   </section>
+  </div>
 </div>
 
 <!-- ===================== VUE PARTAGÉE / INTÉGRÉE ===================== -->
@@ -1090,6 +1129,7 @@
   $("newBtn").addEventListener("click", resetForm);
 
   function edit(item) {
+    if (location.hash !== "#nouvelle") location.hash = "#nouvelle";
     editingId = item.id;
     $("formTitle").textContent = "Modifier la comparaison";
     $("urlA").value = item.a; $("urlB").value = item.b;
@@ -1158,6 +1198,7 @@
       render();
     }
     $("ideas").close();
+    location.hash = "#nouvelle";
     $("urlA").focus();
   });
   $("ideasBtn").addEventListener("click", () => $("ideas").showModal());
@@ -1169,6 +1210,7 @@
     $("formTitle").textContent = "Nouvelle comparaison (exemple)";
     $("shareCard").classList.add("hidden");
     $("examples").close();
+    location.hash = "#nouvelle";
   });
   $("exBtn").addEventListener("click", () => $("examples").showModal());
   if (new URLSearchParams(location.search).has("exemples")) {
@@ -1223,6 +1265,32 @@
       setMsg($("ioMsg"), "Ce fichier n'est pas une sauvegarde valide du comparateur.", "err");
     }
   });
+
+  /* ---------- Accueil et navigation ---------- */
+  const HOME_EX = Math.max(0, EXAMPLES.findIndex(x => x.x && x.x.length));
+  let homeDone = false;
+  function showView() {
+    const h = location.hash;
+    const v = h === "#nouvelle" ? "Create" : h === "#mes-comparaisons" ? "List" : "Home";
+    for (const n of ["Home", "Create", "List"]) $("view" + n).classList.toggle("hidden", n !== v);
+    if (v === "Home") {
+      if (!homeDone) {
+        const ex = EXAMPLES[HOME_EX], c = exComparison(ex);
+        makeSlider($("homeSlider"), c);
+        const cap = $("homeCaption"); cap.textContent = "";
+        const b = document.createElement("b"); b.textContent = ex.t;
+        const tip = document.createTextNode(" " + (ex.x && ex.x.length ? "Faites glisser la barre et changez d'image avec les menus des étiquettes." : "Faites glisser la barre."));
+        const cr = document.createElement("small"); cr.textContent = ex.credit; cr.style.cssText = "display:block;color:var(--muted);font-size:12px;margin-top:4px";
+        cap.append(b, tip, cr);
+        homeDone = true;
+      }
+      const n = load().length;
+      $("homeCount").textContent = n ? `${n} comparaison${n > 1 ? "s" : ""} dans ce navigateur` : "Retrouvez, modifiez ou partagez vos comparaisons";
+    }
+    if (v === "Create") growDesc();
+  }
+  window.addEventListener("hashchange", () => { showView(); window.scrollTo(0, 0); });
+  showView();
 
   render();
   renderList();
