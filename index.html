@@ -497,7 +497,9 @@
   <div id="vBtns" class="vbtns">
     <button id="vFs" type="button">⛶ Plein écran</button>
     <button id="vQr" type="button">QR code</button>
+    <button id="vSave" type="button" class="primary">＋ Ajouter à mes comparaisons</button>
   </div>
+  <p id="vSaveMsg" class="msg hidden" style="text-align:center"></p>
   <footer id="vFooter"><a id="vMake" href="./">Créer ma propre comparaison avec Comparo</a></footer>
 </div>
 
@@ -941,6 +943,28 @@
       $("vNext").href = exLink((exi + 1) % n);
       $("vCount").textContent = `Exemple ${exi + 1} / ${n}`;
     }
+    const orig = fromQuery().c;
+    $("vSave").onclick = () => {
+      const KEY = "ba-comparaisons-v1";
+      let list; try { list = JSON.parse(localStorage.getItem(KEY)) || []; } catch { list = []; }
+      const pair = x => x.a + "|" + x.b + "|" + (x.t || "");
+      const m = $("vSaveMsg"); m.classList.remove("hidden"); m.className = "msg ok";
+      m.textContent = "";
+      if (list.some(x => pair(x) === pair(orig))) {
+        m.append("Cette comparaison est déjà dans vos comparaisons. ");
+      } else {
+        const item = { id: Math.random().toString(36).slice(2, 10) };
+        for (const k of ["a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "x", "q"]) if (orig[k] !== undefined && orig[k] !== "") item[k] = orig[k];
+        if (item.p !== undefined) item.p = +item.p;
+        item.created = new Date().toISOString();
+        list.unshift(item);
+        try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { m.className = "msg err"; m.textContent = "Enregistrement impossible dans ce navigateur."; return; }
+        m.append("Ajoutée à vos comparaisons. ");
+        $("vSave").disabled = true;
+      }
+      const a = document.createElement("a"); a.href = baseUrl() + "#mes-comparaisons"; a.textContent = "Voir mes comparaisons";
+      m.append(a);
+    };
     $("vFs").onclick = () => toggleFullscreen(vbox);
     $("vQr").onclick = () => showQrOverlay(c);
     return;
