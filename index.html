@@ -218,7 +218,7 @@
   .hd h1 .tagline { display: block; font-weight: 500; color: var(--muted); font-size: .58em; margin-top: 2px; }
   .hd-btns { display: flex; flex-wrap: wrap; gap: 8px; }
   @media (max-width: 620px) {
-    .hd-btns { width: 100%; }
+    .hd-btns { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
     .hd-btns .idea-btn { flex: 1; justify-content: center; padding: 8px 6px; font-size: 14px; gap: 4px; }
     .hd-btns .idea-btn svg { width: 16px; height: 16px; }
   }
@@ -253,6 +253,9 @@
   .ex-card .credit { font-size: 11.5px; color: var(--muted); }
   .ex-card .btns { margin-top: auto; padding-top: 8px; }
   .ex-card .btns button { padding: 6px 10px; font-size: 13px; }
+  .cat-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+  .cat-filters button { padding: 5px 12px; font-size: 13px; border-radius: 999px; }
+  .cat-filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
   footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 30px; }
 </style>
 </head>
@@ -266,6 +269,10 @@
     <button id="exBtn" class="idea-btn" type="button" title="Exemples prêts à présenter">
       <svg viewBox="0 0 24 24" fill="none" stroke="#1b7f3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M7 9l-2 3 2 3M17 9l2 3-2 3"/></svg>
       Exemples
+    </button>
+    <button id="catBtn" class="idea-btn" type="button" title="Catalogue de comparaisons à réutiliser">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8a3ffc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Catalogue
     </button>
     <button id="tutoBtn" class="idea-btn" type="button" title="Comment obtenir deux images de même taille">
       <svg viewBox="0 0 24 24" fill="none" stroke="#1f6feb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
@@ -287,6 +294,19 @@
     <div class="dlg-b">
       <p style="margin-top:12px">Des comparaisons réelles, avec des images libres de droits hébergées avec l'outil (elles ne risquent donc pas d'expirer). « Présenter » ouvre la comparaison en grand (avec Précédent / Suivant) ; « Charger » la met dans l'éditeur pour la modifier, l'enregistrer ou récupérer son code d'intégration.</p>
       <ul id="exList" class="ex-grid"></ul>
+    </div>
+  </dialog>
+
+  <dialog id="catalogue" class="dlg" aria-labelledby="catTitle">
+    <div class="dlg-h">
+      <h2 id="catTitle">Catalogue de comparaisons</h2>
+      <button type="button" data-close="catalogue" aria-label="Fermer">✕</button>
+    </div>
+    <div class="dlg-b">
+      <p style="margin-top:12px">Une banque de comparaisons prêtes à l'emploi. « Présenter » l'ouvre en grand, « Ajouter » la range dans vos comparaisons pour la retrouver, la partager ou l'intégrer. Certaines images viennent en direct des serveurs de l'IGN et peuvent mettre quelques secondes à s'afficher.</p>
+      <div id="catFilters" class="cat-filters" role="group" aria-label="Filtrer par matière"></div>
+      <p id="catMsg" class="msg"></p>
+      <ul id="catList" class="ex-grid"></ul>
     </div>
   </dialog>
 
@@ -484,6 +504,7 @@
 <div id="viewer" class="wrap hidden">
   <nav id="vNav" class="vnav">
     <a id="vHome" href="./">← Accueil</a>
+    <a id="vCat" class="hidden" href="./?catalogue=1">Tout le catalogue</a>
     <span id="vExNav" class="hidden">
       <a id="vAllEx" href="./?exemples=1">Tous les exemples</a>
       <a id="vPrev" href="#">‹ Précédent</a>
@@ -943,6 +964,9 @@
       $("vNext").href = exLink((exi + 1) % n);
       $("vCount").textContent = `Exemple ${exi + 1} / ${n}`;
     }
+    if (!embed && new URLSearchParams(location.search).get("cat") === "1") {
+      $("vCat").classList.remove("hidden"); $("vCat").href = baseUrl() + "?catalogue=1";
+    }
     const orig = fromQuery().c;
     $("vSave").onclick = () => {
       const KEY = "ba-comparaisons-v1";
@@ -1338,6 +1362,75 @@
     location.hash = "#nouvelle";
   });
   $("exBtn").addEventListener("click", () => $("examples").showModal());
+
+  /* ---------- Catalogue ---------- */
+  let CAT = null, catFilter = "";
+  const thumbUrl = u => /[?&]REQUEST=GetMap/i.test(u) ? u.replace(/WIDTH=\d+/i, "WIDTH=400").replace(/HEIGHT=\d+/i, m => "HEIGHT=" + Math.round(400 * (+m.split("=")[1]) / (+(u.match(/WIDTH=(\d+)/i) || [0, 1600])[1]))) : u;
+  const catComparison = x => ({ ...exComparison({ ...x, credit: x.credit || "" }), d: [x.d, x.credit].filter(Boolean).join(" ") });
+  function addToList(c, msgEl) {
+    const list = load();
+    const pair = y => y.a + "|" + y.b + "|" + (y.t || "");
+    if (list.some(y => pair(y) === pair(c))) { setMsg(msgEl, `« ${c.t} » est déjà dans vos comparaisons.`, "ok"); return; }
+    const item = { id: Math.random().toString(36).slice(2, 10) };
+    for (const k of ["a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "x", "q"]) if (c[k] !== undefined && c[k] !== "" && !(Array.isArray(c[k]) && !c[k].length)) item[k] = c[k];
+    item.created = new Date().toISOString();
+    list.unshift(item); saveAll(list); renderList();
+    setMsg(msgEl, `« ${c.t} » a été ajoutée à vos comparaisons.`, "ok");
+  }
+  function renderCatalogue() {
+    const fl = $("catFilters"); fl.innerHTML = "";
+    const subjects = [...new Set(CAT.flatMap(x => x.m || []))].sort((u, v) => u.localeCompare(v, "fr"));
+    for (const s of ["", ...subjects]) {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = s || "Toutes les matières";
+      b.setAttribute("aria-pressed", String(s === catFilter));
+      b.onclick = () => { catFilter = s; renderCatalogue(); };
+      fl.appendChild(b);
+    }
+    const ul = $("catList"); ul.innerHTML = "";
+    const shown = CAT.filter(x => !catFilter || (x.m || []).includes(catFilter));
+    const cats = [...new Set(shown.map(x => x.cat))];
+    for (const cat of cats) {
+      const h = document.createElement("li"); h.className = "ex-cat"; h.textContent = cat; ul.appendChild(h);
+      for (const x of shown.filter(y => y.cat === cat)) {
+        const c = catComparison(x);
+        const li = document.createElement("li"); li.className = "ex-card";
+        const th = document.createElement("div"); th.className = "thumb";
+        const ia = new Image(); ia.src = thumbUrl(c.a); ia.alt = ""; ia.loading = "lazy";
+        const ib = new Image(); ib.src = thumbUrl(c.b); ib.alt = ""; ib.loading = "lazy"; ib.className = "b";
+        th.append(ia, ib);
+        const body = document.createElement("div"); body.className = "body";
+        const sub = document.createElement("span"); sub.textContent = (x.m || []).join(" / ");
+        sub.style.cssText = "font-size:11px;font-weight:700;text-transform:uppercase;color:var(--accent)";
+        const t = document.createElement("b"); t.textContent = x.t;
+        const d = document.createElement("small"); d.textContent = x.d || "";
+        const cr = document.createElement("span"); cr.className = "credit"; cr.textContent = x.credit || "";
+        const btns = document.createElement("div"); btns.className = "btns";
+        const pres = document.createElement("button"); pres.type = "button"; pres.className = "primary"; pres.textContent = "Présenter";
+        pres.onclick = () => { location.href = shareLink(c) + "&cat=1"; };
+        const add = document.createElement("button"); add.type = "button"; add.textContent = "＋ Ajouter à mes comparaisons";
+        add.onclick = () => addToList(c, $("catMsg"));
+        btns.append(pres, add);
+        body.append(sub, t, d, cr, btns);
+        li.append(th, body); ul.appendChild(li);
+      }
+    }
+  }
+  async function openCatalogue() {
+    $("catalogue").showModal();
+    if (CAT) return;
+    setMsg($("catMsg"), "Chargement du catalogue…");
+    try {
+      const r = await fetch(new URL("catalogue.json", baseUrl()).href, { cache: "no-cache" });
+      CAT = (await r.json()).items || [];
+      setMsg($("catMsg"), "");
+      renderCatalogue();
+    } catch { setMsg($("catMsg"), "Impossible de charger le catalogue pour le moment.", "err"); }
+  }
+  $("catBtn").addEventListener("click", openCatalogue);
+  if (new URLSearchParams(location.search).has("catalogue")) {
+    history.replaceState(null, "", baseUrl());
+    openCatalogue();
+  }
   if (new URLSearchParams(location.search).has("exemples")) {
     history.replaceState(null, "", baseUrl());
     $("examples").showModal();

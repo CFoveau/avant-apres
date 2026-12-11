@@ -37,6 +37,8 @@ Conséquences :
 - **Accessibilité** : la barre se déplace aussi au clavier (flèches, Maj + flèches pour aller plus vite, Début / Fin), et la description sert de texte alternatif aux images.
 - **Bouton « Idées »** : une trentaine d'exemples pédagogiques (SVT, géographie, histoire, physique-chimie, arts…) qui pré-remplissent le titre et les étiquettes.
 - **Bouton « Exemples »** : quatre comparaisons réelles prêtes à présenter, classées par type (lecture d'un graphique brut / annoté, quiz sur le fond d'œil, coupe de côlon au microscope, et le puy de Dôme vu à travers six couches : vue aérienne, carte géologique, plan IGN, photo des années 1950, carte d'état-major, carte de Cassini), avec des images libres hébergées dans le dossier `exemples/`.
+- **Bouton « Catalogue »** : une banque de comparaisons à réutiliser, classées par type et filtrables par matière (Mer de Glace, Serre-Ponçon, dune du Pilat, baie du Mont-Saint-Michel, gorges du Verdon…). Chaque fiche peut être présentée ou ajoutée à « Mes comparaisons ». Le catalogue est rangé dans le fichier `catalogue.json` : pour ajouter une comparaison, il suffit d'y ajouter une fiche.
+- **Bouton « Ajouter à mes comparaisons »** sous une comparaison ouverte par un lien partagé.
 - **Bouton « Tutoriel »** : comment trouver deux images au même cadrage, les mettre à la même taille et les partager.
 
 ## Hébergeurs d'images compatibles
