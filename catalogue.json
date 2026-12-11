@@ -194,6 +194,67 @@
    "h": 1000
   },
   {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "Géographie"
+   ],
+   "t": "Roissy : des champs à l'aéroport",
+   "d": "La plaine agricole au nord de Paris dans les années 1950, puis l'aéroport Charles-de-Gaulle (ouvert en 1974).",
+   "credit": "Images : IGN / Géoplateforme (photos aériennes), Licence Ouverte Etalab.",
+   "la": "Années 1950",
+   "lb": "Aujourd'hui",
+   "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=276865,6272132,290865,6280882&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
+   "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=276865,6272132,290865,6280882&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "Géographie",
+    "Histoire"
+   ],
+   "t": "La Défense : naissance d'un quartier d'affaires",
+   "d": "Les quartiers de Puteaux et Courbevoie dans les années 1950, puis les tours de La Défense aujourd'hui.",
+   "credit": "Images : IGN / Géoplateforme (photos aériennes), Licence Ouverte Etalab.",
+   "la": "Années 1950",
+   "lb": "Aujourd'hui",
+   "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=246133,6254681,252133,6258431&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
+   "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=246133,6254681,252133,6258431&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "Géographie"
+   ],
+   "t": "L'île de Ré reliée au continent",
+   "d": "Le pertuis Breton sans pont dans les années 1950, puis le pont de l'île de Ré (1988).",
+   "credit": "Images : IGN / Géoplateforme (photos aériennes), Licence Ouverte Etalab.",
+   "la": "Années 1950",
+   "lb": "Aujourd'hui",
+   "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=-140977,5804509,-130977,5810759&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
+   "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=-140977,5804509,-130977,5810759&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "Géographie"
+   ],
+   "t": "Le port du Havre gagne sur la mer",
+   "d": "L'estuaire de la Seine dans les années 1950, puis les installations portuaires actuelles, dont Port 2000 construit sur la mer.",
+   "credit": "Images : IGN / Géoplateforme (photos aériennes), Licence Ouverte Etalab.",
+   "la": "Années 1950",
+   "lb": "Aujourd'hui",
+   "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=11924,6349759,25924,6358509&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
+   "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=11924,6349759,25924,6358509&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
+   "w": 1600,
+   "h": 1000
+  },
+  {
    "cat": "Deux regards sur la même image",
    "a": "histologie-brute.jpg",
    "b": "histologie-noyaux.jpg",
