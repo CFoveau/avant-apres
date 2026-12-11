@@ -115,6 +115,69 @@
    "h": 1000
   },
   {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "SVT",
+    "Géographie"
+   ],
+   "t": "Les méandres de l'Allier qui se déplacent",
+   "d": "L'Allier près de Moulins dans les années 1950 puis aujourd'hui : la rivière a changé de lit, d'anciens méandres sont abandonnés.",
+   "credit": "Images : IGN / Géoplateforme (photos aériennes), Licence Ouverte Etalab.",
+   "la": "Années 1950",
+   "lb": "Aujourd'hui",
+   "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=363968,5843485,372968,5849110&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
+   "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=363968,5843485,372968,5849110&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "SVT",
+    "Géographie"
+   ],
+   "t": "Remembrement : le bocage breton",
+   "d": "La même campagne d'Ille-et-Vilaine dans les années 1950 puis aujourd'hui : petites parcelles et haies avant le remembrement, grandes parcelles ensuite.",
+   "credit": "Images : IGN / Géoplateforme (photos aériennes), Licence Ouverte Etalab.",
+   "la": "Années 1950",
+   "lb": "Aujourd'hui",
+   "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=-218210,6155504,-213710,6158316&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
+   "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=-218210,6155504,-213710,6158316&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "Géographie"
+   ],
+   "t": "Étalement urbain à l'est de Montpellier",
+   "d": "Des champs et des vignes dans les années 1950, des quartiers, des routes et des zones commerciales aujourd'hui.",
+   "credit": "Images : IGN / Géoplateforme (photos aériennes), Licence Ouverte Etalab.",
+   "la": "Années 1950",
+   "lb": "Aujourd'hui",
+   "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=431872,5401705,440872,5407330&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
+   "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=431872,5401705,440872,5407330&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "Géographie",
+    "Technologie"
+   ],
+   "t": "La vallée du Tarn avant le viaduc de Millau",
+   "d": "La vallée dans les années 1950, puis aujourd'hui avec le viaduc et l'autoroute A75.",
+   "credit": "Images : IGN / Géoplateforme (photos aériennes), Licence Ouverte Etalab.",
+   "la": "Années 1950",
+   "lb": "Aujourd'hui",
+   "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=333408,5475491,339408,5479241&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
+   "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=333408,5475491,339408,5479241&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
+   "w": 1600,
+   "h": 1000
+  },
+  {
    "cat": "Deux regards sur la même image",
    "a": "histologie-brute.jpg",
    "b": "histologie-noyaux.jpg",
