@@ -67,6 +67,19 @@ Rien à installer, aucun compte, aucune donnée personnelle collectée.
 
 Pas d'image sous la main ? Ouvrez le **Catalogue** ou les **Exemples**, puis « Présenter » ou « Ajouter à mes comparaisons ».
 
+### Garder Comparo sous la main
+
+L'adresse à retenir : **https://cfoveau.github.io/avant-apres/**
+
+| Où | Comment |
+|---|---|
+| Ordinateur, favori | **Ctrl + D** (Windows, Linux) ou **Cmd + D** (Mac), ou l'étoile au bout de la barre d'adresse. |
+| Ordinateur, raccourci sur le bureau | Faites glisser le petit cadenas, à gauche de l'adresse, jusqu'au bureau. |
+| Android (Chrome) | Menu **⋮** > **Ajouter à l'écran d'accueil**. |
+| iPhone, iPad (Safari) | Bouton **Partager** > **Sur l'écran d'accueil**. |
+
+Vos comparaisons enregistrées sont gardées dans le navigateur : ouvrez Comparo toujours avec le même navigateur, ou exportez votre liste pour la retrouver ailleurs.
+
 ## Fonctionnalités
 
 **Comparer**
