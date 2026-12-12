@@ -220,9 +220,6 @@
   .dlg-b h3 { font-size: 15px; margin: 18px 0 4px; }
   .dlg-b p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
 
-  .mapline { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin: 0 0 6px; padding: 10px 14px; background: #eef4ff; border: 1px solid #cfe0ff; border-radius: 10px; font-size: 14px; color: #1e3a8a; }
-  .mapline button { border-color: var(--accent); color: var(--accent); background: #fff; padding: 7px 14px; }
-  .mapline button:hover { background: var(--accent); color: #fff; }
   .mapsearch { display: flex; gap: 8px; }
   .mapsearch input { flex: 1; min-width: 0; }
   .mapres { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
@@ -234,6 +231,8 @@
   .mapbox .zm button { width: 34px; height: 34px; padding: 0; font-size: 18px; line-height: 1; }
   .mapbox .sc { position: absolute; left: 8px; bottom: 8px; background: rgba(255,255,255,.85); border-radius: 6px; padding: 2px 8px; font-size: 12px; }
   .mapbox .ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; text-align: center; padding: 10px; }
+  .mode-choice p { margin-top: 14px; }
+  .mode-choice .big-btn { margin-top: 10px; color: inherit; text-decoration: none; }
   .maplayers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 8px; }
   .maplayers label { display: block; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; cursor: pointer; background: #fff; }
   .maplayers label:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 2px #cfe0ff; }
@@ -360,7 +359,7 @@
       <div class="tip"><b>Garder Comparo sous la main :</b> l'adresse à retenir est <b>cfoveau.github.io/avant-apres</b>. Ajoutez-la à vos favoris avec <b>Ctrl + D</b> (Windows) ou <b>Cmd + D</b> (Mac). Pour un raccourci sur le bureau, faites glisser le petit cadenas à gauche de l'adresse vers le bureau. Sur téléphone ou tablette : Android (Chrome), menu <b>⋮</b> &gt; « Ajouter à l'écran d'accueil » ; iPhone et iPad (Safari), bouton <b>Partager</b> &gt; « Sur l'écran d'accueil ». Vos comparaisons enregistrées restent liées au navigateur utilisé : ouvrez toujours Comparo avec le même.</div>
 
       <h3>1. Trouver les deux images</h3>
-      <p><b>Pour un lieu en France, le plus simple :</b> dans le formulaire, cliquez sur « Créer à partir d'une carte (IGN, BRGM) ». Tapez le lieu, ajustez le cadrage, cochez de 2 à 6 couches en vous aidant des vignettes (carte de Cassini, carte d'état-major, photos aériennes de 1950-1965 à aujourd'hui en huit périodes, plan IGN, carte géologique) : les liens, étiquettes et crédits se remplissent tout seuls. Pour vos propres images, suivez les sources ci-dessous.</p>
+      <p><b>Pour un lieu en France, le plus simple :</b> sur l'accueil, cliquez sur « Créer une nouvelle comparaison » puis sur « Automatique, à partir d'une carte ». Tapez le lieu, ajustez le cadrage, cochez de 2 à 6 couches en vous aidant des vignettes (carte de Cassini, carte d'état-major, photos aériennes de 1950-1965 à aujourd'hui en huit périodes, plan IGN, carte géologique) : les liens, étiquettes et crédits se remplissent tout seuls. Pour vos propres images, suivez les sources ci-dessous.</p>
       <table>
         <tr><td>IGN « Remonter le temps »</td><td><a href="https://remonterletemps.ign.fr" target="_blank" rel="noopener">remonterletemps.ign.fr</a> : photos aériennes de la France depuis les années 1950, avec un mode comparaison côte à côte. Cadrez, capturez l'année ancienne, changez de date, capturez à nouveau.</td></tr>
         <tr><td>Géoportail</td><td><a href="https://geoportail.gouv.fr" target="_blank" rel="noopener">geoportail.gouv.fr</a> : même zone en photo aérienne, carte IGN, carte de Cassini ou d'état-major, carte géologique. Changez seulement de couche entre les deux captures.</td></tr>
@@ -400,6 +399,23 @@
     </div>
   </dialog>
 
+  <dialog id="modeDlg" class="dlg" aria-labelledby="modeTitle" style="width:min(560px,94vw)">
+    <div class="dlg-h">
+      <h2 id="modeTitle">Nouvelle comparaison</h2>
+      <button type="button" data-close="modeDlg" aria-label="Fermer">✕</button>
+    </div>
+    <div class="dlg-b mode-choice">
+      <p>Comment voulez-vous créer votre comparaison ?</p>
+      <a class="big-btn" href="#nouvelle" id="modeManual">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>
+        <span><b>Manuelle</b><small>Avec mes propres images : je colle leurs liens (Nextcloud, Dropbox, Drive, lien direct)</small></span>
+      </a>
+      <a class="big-btn" href="#nouvelle" id="modeMap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+        <span><b>Automatique, à partir d'une carte</b><small>Un lieu en France : je choisis le cadrage et les couches IGN ou BRGM (photos aériennes de plusieurs époques, cartes anciennes, géologie)</small></span>
+      </a>
+    </div>
+  </dialog>
   <dialog id="mapDlg" class="dlg" aria-labelledby="mapTitle">
     <div class="dlg-h">
       <h2 id="mapTitle">Créer à partir d'une carte</h2>
@@ -437,9 +453,9 @@
       <p id="homeCaption" class="desc" style="margin-top:10px"></p>
     </section>
     <div class="home-actions">
-      <a class="big-btn primary" href="#nouvelle">
+      <a class="big-btn primary" href="#nouvelle" id="newChoice">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        <span><b>Créer une nouvelle comparaison</b><small>Collez vos liens d'images, réglez la barre, voyez l'aperçu</small></span>
+        <span><b>Créer une nouvelle comparaison</b><small>Avec vos propres images, ou automatiquement à partir d'une carte</small></span>
       </a>
       <a class="big-btn" href="#mes-comparaisons">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
@@ -452,7 +468,6 @@
     <a class="back" href="#">← Accueil</a>
   <section class="card">
     <h2 id="formTitle">Nouvelle comparaison</h2>
-    <p class="mapline"><span>🗺️ Cartes ou photos aériennes d'un lieu en France ?</span> <button type="button" id="mapOpen">Créer à partir d'une carte (IGN, BRGM)</button></p>
     <div class="extra imgrow">
       <div><label for="urlA">Lien de l'image 1</label><input id="urlA" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive"></div>
       <div class="xl"><label for="labA">Étiquette de l'image 1</label><input id="labA" type="text" maxlength="30" placeholder="Ex. : Avant, Brute, 1950…"></div>
@@ -1510,7 +1525,11 @@
     if ($("mapLayers").querySelectorAll("input:checked").length > 6) e.target.checked = false;
     mapRender();
   });
-  $("mapOpen").addEventListener("click", () => { $("mapDlg").showModal(); mapRender(); if (map.x === null) $("mapQ").focus(); });
+  function openMap() { $("mapDlg").showModal(); mapRender(); if (map.x === null) $("mapQ").focus(); }
+  $("newChoice").addEventListener("click", e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); $("modeDlg").showModal(); });
+  // Nouvelle comparaison : si le formulaire contenait une comparaison en cours de modification, on repart d'un formulaire vide
+  $("modeManual").addEventListener("click", () => { $("modeDlg").close(); if (editingId) resetForm(); });
+  $("modeMap").addEventListener("click", e => { e.preventDefault(); $("modeDlg").close(); if (editingId) resetForm(); location.hash = "#nouvelle"; openMap(); });
   $("mapForm").addEventListener("submit", async e => {
     e.preventDefault();
     const q = $("mapQ").value.trim();

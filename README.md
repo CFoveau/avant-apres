@@ -60,12 +60,12 @@ Rien à installer, aucun compte, aucune donnée personnelle collectée.
 
 📘 **Tutoriel complet de A à Z** : [PDF](https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.pdf) · [Word](https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.docx)
 
-1. Ouvrez **[Comparo](https://cfoveau.github.io/avant-apres/)** et cliquez sur **Créer une nouvelle comparaison**.
+1. Ouvrez **[Comparo](https://cfoveau.github.io/avant-apres/)** cliquez sur **Créer une nouvelle comparaison**, puis choisissez **Manuelle** (vos propres images).
 2. Collez le **lien de l'image 1** et celui de l'**image 2** (lien direct, Nextcloud, Dropbox ou Google Drive), puis donnez-leur une étiquette.
 3. Ajoutez un titre et une description, choisissez une barre verticale ou horizontale.
 4. Cliquez sur **Enregistrer** : vous obtenez le lien à partager, le QR code et les codes d'intégration.
 
-Une comparaison de cartes ou de photos aériennes d'un lieu en France ? Cliquez sur **Créer à partir d'une carte (IGN, BRGM)** en haut du formulaire : pas besoin de captures ni de liens.
+Une comparaison de cartes ou de photos aériennes d'un lieu en France ? Après **Créer une nouvelle comparaison**, choisissez **Automatique, à partir d'une carte** : pas besoin de captures ni de liens.
 
 Pas d'image sous la main ? Ouvrez le **Catalogue** ou les **Exemples**, puis « Présenter » ou « Ajouter à mes comparaisons ».
 
@@ -86,7 +86,7 @@ Vos comparaisons enregistrées sont gardées dans le navigateur : ouvrez Comparo
 
 **Comparer**
 - Barre **verticale ou horizontale**, position de départ réglable de 0 à 100 %.
-- **Créer à partir d'une carte** : tapez un lieu en France, cadrez, choisissez de 2 à 6 couches IGN ou BRGM grâce à leurs vignettes (Cassini, état-major, photos aériennes de 1950-1965 à aujourd'hui en huit périodes, plan IGN, carte géologique). Liens, étiquettes et crédits se remplissent tout seuls.
+- **Deux modes de création** : *manuelle* avec vos propres images, ou *automatique à partir d'une carte* : tapez un lieu en France, cadrez, choisissez de 2 à 6 couches IGN ou BRGM grâce à leurs vignettes (Cassini, état-major, photos aériennes de 1950-1965 à aujourd'hui en huit périodes, plan IGN, carte géologique). Liens, étiquettes et crédits se remplissent tout seuls.
 - **Jusqu'à 6 images** : un menu sur chaque étiquette choisit les deux images comparées (photo aérienne, carte géologique, carte de Cassini…).
 - **Étiquettes** libres collées au-dessus de l'image, et **crédit facultatif** par image, affiché en petit dans un coin.
 - **Vérification des tailles** : l'outil signale si les images n'ont pas les mêmes dimensions.
@@ -135,7 +135,7 @@ Les photos HEIC de l'iPhone ne s'affichent pas dans la plupart des navigateurs :
 
 ## Obtenir deux images de même taille
 
-Pour un lieu en France, le bouton **Créer à partir d'une carte** fournit directement des images IGN ou BRGM de même taille et de même cadrage. Pour vos propres images, l'astuce la plus simple : faire les deux captures d'écran **sans toucher à la fenêtre ni au zoom** entre les deux (Windows : `Win + Maj + S` ; Mac : `Cmd + Maj + 4`). Elles ont alors la même taille et le même cadrage.
+Pour un lieu en France, le mode **Automatique, à partir d'une carte** fournit directement des images IGN ou BRGM de même taille et de même cadrage. Pour vos propres images, l'astuce la plus simple : faire les deux captures d'écran **sans toucher à la fenêtre ni au zoom** entre les deux (Windows : `Win + Maj + S` ; Mac : `Cmd + Maj + 4`). Elles ont alors la même taille et le même cadrage.
 
 Sources utiles : [IGN Remonter le temps](https://remonterletemps.ign.fr), [Géoportail](https://geoportail.gouv.fr), Google Earth Pro (images historiques), [Copernicus Browser](https://browser.dataspace.copernicus.eu), [NASA Earth Observatory](https://earthobservatory.nasa.gov).
 
