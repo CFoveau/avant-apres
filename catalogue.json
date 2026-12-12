@@ -73,6 +73,23 @@
    "cb": "Photo : Kilbad, domaine public · annotations Comparo"
   },
   {
+   "cat": "Brute / annotée",
+   "m": [
+    "SVT"
+   ],
+   "t": "Observer le poumon au microscope : les alvéoles pulmonaires",
+   "d": "Coupe de poumon observée au microscope, brute puis annotée : l'air des alvéoles pulmonaires, leur paroi très fine et les vaisseaux sanguins (globules rouges en rouge) tout contre l'air, là où se font les échanges gazeux.",
+   "credit": "Photo et annotations : Christophe Foveau.",
+   "la": "Observation brute",
+   "lb": "Observation annotée",
+   "a": "poumon-brut.jpg",
+   "b": "poumon-annote.jpg",
+   "w": 640,
+   "h": 480,
+   "ca": "Photo : Christophe Foveau",
+   "cb": "Photo et annotations : Christophe Foveau"
+  },
+  {
    "cat": "Mode quiz",
    "a": "fond-oeil-brut.jpg",
    "b": "fond-oeil-annote.jpg",
