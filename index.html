@@ -68,15 +68,27 @@
   .ba .knob svg { width: 22px; height: 22px; }
   /* Étiquettes : au-dessus de l'image, jamais dessus */
   .bawrap { position: relative; }
-  .ba-labels { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; height: 28px; padding: 0; box-sizing: border-box; }
+  /* Bande d'étiquettes intégrée au cadre : chaque étiquette se tient du côté de son image et suit la barre */
+  .ba-labels { position: relative; height: 28px; background: #1d1d1d; border-radius: 10px 10px 0 0; overflow: hidden; box-sizing: border-box; flex: none; }
   .ba-labels:not(.hidden) + .ba { border-top-left-radius: 0; border-top-right-radius: 0; }
-  .ba-labels .lab { display: flex; align-items: flex-end; gap: 5px; min-width: 0; max-width: 49%; font-size: 12px; font-weight: 700; color: #555; }
-  .ba-labels.horiz .lab.l::after { content: "▲"; font-size: 10px; align-self: center; }
-  .ba-labels.horiz .lab.r::before { content: "▼"; font-size: 10px; align-self: center; }
-  .ba-labels .tag { display: inline-block; padding: 6px 10px 5px; font-size: 12px; font-weight: 700; letter-spacing: .03em; line-height: 1.2;
-             color: #fff; background: #333; border-radius: 6px 6px 0 0; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .ba-labels .bbar { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+  .ba-labels.horiz .bbar { display: none; }
+  .ba-labels .lab { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 11px; font-weight: 700; color: #fff;
+                    transition: opacity .15s; white-space: nowrap; }
+  .ba-labels .lab { left: 8px; }   /* position calculée en JS (squeeze) en barre verticale */
+  .ba-labels.horiz .lab.l { right: auto; left: 8px; max-width: calc(50% - 12px); }
+  .ba-labels.horiz .lab.r { left: auto; right: 8px; max-width: calc(50% - 12px); }
+  .ba-labels .lab.edge .tag { background-color: #4a4a4a; }
+  .ba-labels:not(.horiz) .lab.l::before { content: "◀"; font-size: 10px; }
+  .ba-labels:not(.horiz) .lab.r::after { content: "▶"; font-size: 10px; }
+  .ba-labels.horiz .lab.l::after { content: "▲"; font-size: 10px; }
+  .ba-labels.horiz .lab.r::before { content: "▼"; font-size: 10px; }
+  .ba-labels .tag { display: inline-block; padding: 4px 9px; font-size: 12px; font-weight: 700; letter-spacing: .03em; line-height: 1.2; min-width: 0;
+             color: #fff; background: rgba(255,255,255,.16); border-radius: 5px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .ba-labels span.tag { cursor: pointer; }
+  .ba-labels span.tag:hover, .ba-labels span.tag:focus-visible { background: rgba(255,255,255,.3); outline: none; }
   .ba-labels select.tag { pointer-events: auto; border: 0; font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
-                   color: #fff; background-color: #333; border-radius: 6px 6px 0 0; padding: 6px 24px 5px 10px; cursor: pointer; max-width: 100%;
+                   color: #fff; background-color: rgba(255,255,255,.16); border-radius: 5px; padding: 4px 24px 4px 9px; min-width: 0; cursor: pointer; max-width: 100%;
                    appearance: none; -webkit-appearance: none;
                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
                    background-repeat: no-repeat; background-position: right 7px center; background-size: 9px; }
@@ -123,15 +135,14 @@
   .ba .fsbtn svg { width: 20px; height: 20px; }
   .bawrap.isfs { display: flex; flex-direction: column; background: #111; width: 100%; height: 100%; }
   .bawrap.fs { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 1000; }
-  .bawrap.isfs .ba-labels { height: auto; padding: max(8px, env(safe-area-inset-top)) 0 0; }
-  .bawrap.isfs .ba-labels .lab { color: #ccc; }
-  .bawrap.isfs .ba-labels .tag { background-color: #444; }
+  .bawrap.isfs .ba-labels { height: calc(30px + max(8px, env(safe-area-inset-top))); border-radius: 0; background: #111; }
+  .bawrap.isfs .ba-labels .lab { top: max(8px, env(safe-area-inset-top)); }
   .bawrap.isfs .ba { flex: 1; min-height: 0; width: 100%; aspect-ratio: auto !important; border-radius: 0; }
   .bawrap.isfs .ba img { object-fit: contain; }
   /* ---------- Mode quiz ---------- */
   .ba.locked { cursor: default; }
   .ba.locked .bar { display: none; }
-  .bawrap.locked .lab.r { visibility: hidden; }
+  .bawrap.locked .lab.r, .bawrap.locked .bbar { visibility: hidden; }
   .quiz { display: flex; gap: 12px; align-items: center; margin-top: 8px; padding: 10px 12px; border-radius: 10px;
           background: #fff8e1; border: 1px solid #f3d98b; color: var(--ink); }
   .quiz .qtext { flex: 1; font-size: 15px; font-weight: 600; line-height: 1.35; }
@@ -142,7 +153,8 @@
   @media (max-width: 520px) { .quiz { flex-direction: column; align-items: stretch; text-align: center; } .quiz .qtext { font-size: 14px; } }
   /* En plein écran, la question passe en haut : le bas de l'écran est souvent couvert par un message du téléphone */
   .bawrap.isfs .quiz { order: -1; margin: 0; border-radius: 0; padding-top: max(10px, env(safe-area-inset-top)); }
-  .bawrap.isfs:has(.quiz) .ba-labels { padding-top: 8px; }
+  .bawrap.isfs:has(.quiz) .ba-labels { height: 36px; }
+  .bawrap.isfs:has(.quiz) .ba-labels .lab { top: 4px; }
   body.embed .quiz { margin: 0; border-radius: 0; padding: 6px 10px; height: 52px; box-sizing: border-box; }
   body.embed .quiz .qtext { font-size: 13.5px; }
   body.embed .quiz button { padding: 7px 11px; font-size: 13px; }
@@ -201,7 +213,7 @@
   body.embed { background: transparent; overflow: hidden; }
   body.embed .wrap { max-width: none; padding: 0; }
   body.embed .bawrap { height: 100vh; display: flex; flex-direction: column; }
-  body.embed .ba-labels { padding: 0; height: 28px; }
+  body.embed .ba-labels { height: 28px; border-radius: 0; }
   body.embed .ba { flex: 1; min-height: 0; aspect-ratio: auto !important; }
   body.embed .ba { border-radius: 0; }
   body.embed .caption { margin: 0; padding: 6px 10px; font-size: 13px; color: var(--muted); background: #fff; }
@@ -708,7 +720,7 @@
     imgAfter.alt = (c.lb || "Après") + (alt ? " : " + alt : "");
     const wrap = document.createElement("div"); wrap.className = "bawrap";
     const labels = document.createElement("div"); labels.className = "ba-labels" + (horiz ? " horiz" : "");
-    labels.innerHTML = '<span class="lab l"><span class="tag l"></span></span><span class="lab r"><span class="tag r"></span></span>';
+    labels.innerHTML = '<span class="bbar"></span><span class="lab l"><span class="tag l"></span></span><span class="lab r"><span class="tag r"></span></span>';
     wrap.append(labels, box);
     const tl = labels.querySelector(".tag.l"), tr = labels.querySelector(".tag.r");
     tl.textContent = c.la ?? "Avant"; tr.textContent = c.lb ?? "Après";
@@ -735,10 +747,33 @@
     }
 
     let pos = 50;
+    // Étiquette masquée quand son côté devient trop étroit pour qu'elle reste lisible
+    const [labL, labR] = labels.querySelectorAll(".lab");
+    // Chaque étiquette se place contre la barre, du côté de son image ; trop près d'un bord, elle reste calée au bord
+    const squeeze = () => {
+      if (horiz) return;
+      const W = labels.clientWidth; if (!W) return;
+      const x = W * pos / 100, M = 6, G = 8;
+      const cap = Math.max(40, (W - 3 * M) / 2) + "px";
+      labL.style.maxWidth = labR.style.maxWidth = cap;
+      const wl = labL.offsetWidth, wr = labR.offsetWidth;
+      let l = x - G - wl, r = x + G;
+      const eL = l < M, eR = r + wr > W - M;
+      if (eL) l = M;
+      if (eR) r = W - M - wr;
+      if (l + wl + G > r) { if (eL) r = l + wl + G; else l = r - G - wl; }   // les deux étiquettes ne se chevauchent jamais
+      labL.style.left = l + "px"; labR.style.left = r + "px";
+      labL.classList.toggle("edge", eL); labR.classList.toggle("edge", eR);
+    };
+    if (window.ResizeObserver) new ResizeObserver(() => squeeze()).observe(labels);   // plein écran, rotation, fenêtre redimensionnée
+    else window.addEventListener("resize", () => squeeze());
+    requestAnimationFrame(() => squeeze());
     const set = p => {
       pos = Math.max(0, Math.min(100, p));
       box.style.setProperty("--pos", pos + "%");
+      labels.style.setProperty("--pos", pos + "%");
       box.setAttribute("aria-valuenow", Math.round(pos));
+      squeeze();
     };
     const start = Number.isFinite(+c.p) && c.p !== "" && c.p !== undefined ? +c.p : 50;
     set(start);
@@ -864,6 +899,15 @@
       else if (mode === "pinch" && pts.size === 1) mode = "none";   // évite un saut de la barre en relâchant un doigt
     };
     box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
+    // Clic sur une étiquette : son image s'affiche en entier (la barre glisse jusqu'au bord opposé)
+    [[labels.querySelector("span.tag.l"), 100], [labels.querySelector("span.tag.r"), 0]].forEach(([t, to]) => {
+      if (!t) return;
+      t.tabIndex = 0; t.setAttribute("role", "button");
+      t.title = "Afficher cette image en entier";
+      const go = () => { if (!locked) glide(to); };
+      t.addEventListener("click", go);
+      t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
     box.addEventListener("keydown", e => {
       if (locked) return;
       const step = e.shiftKey ? 10 : 2;
