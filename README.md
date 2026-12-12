@@ -1,46 +1,104 @@
-# Comparo – Comparateur d'images
+<h1 align="center">Comparo – Comparateur d'images</h1>
 
-Comparateur d'images en ligne avec barre coulissante, pensé pour la classe et pour les sites web.
+<p align="center">
+  <b>Faites glisser une barre pour passer d'une image à l'autre.</b><br>
+  Un outil gratuit, sans compte et sans installation, pensé pour la classe.
+</p>
 
-👉 **Utiliser l'outil : https://cfoveau.github.io/avant-apres/**
+<p align="center">
+  <a href="https://cfoveau.github.io/avant-apres/"><b>👉 Ouvrir Comparo</b></a> ·
+  <a href="https://cfoveau.github.io/avant-apres/?catalogue=1">Catalogue</a> ·
+  <a href="https://cfoveau.github.io/avant-apres/?exemples=1">Exemples</a>
+</p>
 
-On colle les liens de deux images de même taille, on ajoute un titre et une description, et on obtient une comparaison interactive : en faisant glisser la barre, on passe d'une image à l'autre. La comparaison peut être partagée par un simple lien ou intégrée dans un site, un blog, un ENT ou un média grâce à un code iframe.
+<p align="center">
+  <img src="docs/demo.gif" alt="Démonstration : la barre glisse entre l'image satellite brute du bassin d'Arcachon et sa version annotée" width="800">
+</p>
 
-## Le principe : tout est dans le lien
+## En bref
 
-L'outil n'a **ni serveur, ni base de données, ni compte**. C'est une seule page web.
+- **Comparer** deux images de même taille (avant / après, brute / annotée, 1950 / aujourd'hui, visible / infrarouge…) ou jusqu'à **six couches** d'un même lieu.
+- **Présenter** en classe : plein écran pour le vidéoprojecteur ou le TNI, zoom, **mode quiz**, QR code à scanner par les élèves.
+- **Partager** par un simple lien ou **intégrer** dans un ENT, Moodle, WordPress, Genially, Padlet… grâce à un code iframe.
+- **Réutiliser** les comparaisons du **catalogue**, classées par matière.
 
-Quand vous enregistrez une comparaison, toutes ses informations (adresses des deux images, titre, description, étiquettes, orientation et position de la barre, taille des images) sont écrites **dans le lien partageable lui-même**. Quiconque ouvre ce lien voit donc exactement la même comparaison, sur n'importe quel appareil, sans rien installer.
+Rien à installer, aucun compte, aucune donnée personnelle collectée.
 
-Conséquences :
+## Ce que l'on peut faire avec
 
-- **Les images ne sont pas copiées.** Elles restent chez votre hébergeur (Nextcloud, Dropbox, Google Drive, votre site…) et sont affichées directement depuis là.
-- **Le lien fonctionne tant que les images restent en ligne.** Si le partage expire (Nextcloud apps.education.fr impose souvent une date d'expiration), s'il est retiré, ou si le fichier est déplacé, renommé ou supprimé, la comparaison ne s'affiche plus, y compris dans les sites où elle est intégrée. Remplacer un fichier par une nouvelle version au même endroit garde en général le lien valide.
-- **Aucune donnée personnelle n'est collectée.** Rien n'est envoyé à un serveur de l'outil.
+| Matière | Exemples |
+|---|---|
+| **SVT** | fond d'œil brut / annoté, coupe au microscope, recul d'un glacier, falaises de craie, méandres d'une rivière, carte géologique et vue aérienne |
+| **Géographie** | étalement urbain, aménagements (aéroport, port, pont, viaduc), lecture d'un paysage annoté, cartes anciennes et actuelles |
+| **Histoire** | carte de Cassini, carte d'état-major, photos aériennes des années 1950 |
+| **Physique-chimie** | début et fin d'une expérience, lecture d'un graphique |
+| **Maths** | figure brute puis démonstration (théorème de Pythagore), graphique annoté |
+| **SNT** | une image faite de pixels, traitement d'image (canal vert) |
+| **Technologie** | grands ouvrages avant et après leur construction |
+
+## Aperçu
+
+<table>
+  <tr>
+    <td width="60%"><img src="docs/editeur.jpg" alt="Le formulaire de création : deux liens d'image, leurs étiquettes, un titre, puis l'aperçu"></td>
+    <td width="40%"><img src="docs/quiz-telephone.jpg" alt="Le mode quiz sur téléphone : l'image, la question et le bouton Voir la réponse"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Créer une comparaison : deux liens, deux étiquettes, l'aperçu s'affiche</sub></td>
+    <td align="center"><sub>Le mode quiz sur téléphone</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/catalogue.jpg" alt="Le catalogue, filtré sur la matière SVT"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><sub>Le catalogue, filtrable par matière</sub></td>
+  </tr>
+</table>
+
+## Démarrer en une minute
+
+1. Ouvrez **[Comparo](https://cfoveau.github.io/avant-apres/)** et cliquez sur **Créer une nouvelle comparaison**.
+2. Collez le **lien de l'image 1** et celui de l'**image 2** (lien direct, Nextcloud, Dropbox ou Google Drive), puis donnez-leur une étiquette.
+3. Ajoutez un titre et une description, choisissez une barre verticale ou horizontale.
+4. Cliquez sur **Enregistrer** : vous obtenez le lien à partager, le QR code et les codes d'intégration.
+
+Pas d'image sous la main ? Ouvrez le **Catalogue** ou les **Exemples**, puis « Présenter » ou « Ajouter à mes comparaisons ».
 
 ## Fonctionnalités
 
-- **Page d'accueil** : un exemple interactif s'affiche d'entrée, avec deux accès directs : « Créer une nouvelle comparaison » et « Mes comparaisons enregistrées ».
+**Comparer**
+- Barre **verticale ou horizontale**, position de départ réglable de 0 à 100 %.
+- **Jusqu'à 6 images** : un menu sur chaque étiquette choisit les deux images comparées (photo aérienne, carte géologique, carte de Cassini…).
+- **Étiquettes** libres collées au-dessus de l'image, et **crédit facultatif** par image, affiché en petit dans un coin.
+- **Vérification des tailles** : l'outil signale si les images n'ont pas les mêmes dimensions.
 
-- **Jusqu'à 6 images** d'un même lieu ou d'un même objet (carte IGN, carte de Cassini, carte géologique, vue aérienne, années différentes…) : un menu sur chaque étiquette permet de choisir les deux images comparées, y compris en plein écran et dans les iframes.
-- **Barre verticale ou horizontale** : comparaison gauche / droite ou haut / bas.
-- **Position de départ réglable** de 0 à 100 %.
-- **Étiquettes personnalisables** (« Avant / Après », « Brute / Annotée », « 1950 / Aujourd'hui », « Visible / Infrarouge »…).
-- **Vérification des tailles** : l'outil indique si les deux images ont les mêmes dimensions en pixels.
-- **Lien partageable** et **deux codes d'intégration** :
-  - une iframe *responsive* qui s'adapte à la largeur de la page, avec la description en légende ;
-  - une iframe à taille fixe, pour les éditeurs qui n'acceptent pas le CSS.
-- **Mode quiz** (option) : l'élève voit d'abord l'image 1 et une question ; un clic sur « Voir la réponse » fait apparaître l'image 2 et débloque la barre (« Cacher la réponse » pour recommencer). Idéal pour une paire brute / annotée.
-- **Zoom** : pincement à deux doigts sur tablette et téléphone, Ctrl + molette (ou pincement du pavé tactile) et boutons + / − sur ordinateur. Une fois zoomé, on déplace l'image en la faisant glisser loin de la barre ; « Vue entière » revient à l'image complète. Les deux images restent toujours alignées.
-- **Plein écran** : bouton en bas à droite de chaque comparaison (ou double-clic), idéal pour le vidéoprojecteur ou le TNI. Sur iPhone, un plein écran simulé est utilisé.
-- **QR code** : généré automatiquement pour chaque comparaison, téléchargeable en PNG ou affichable en grand pour que les élèves le scannent. Si le lien est très long, le QR code ouvre la comparaison sans la description pour rester lisible.
-- **Accessibilité** : la barre se déplace aussi au clavier (flèches, Maj + flèches pour aller plus vite, Début / Fin), et la description sert de texte alternatif aux images.
-- **Bouton « Idées »** : une trentaine d'exemples pédagogiques (SVT, géographie, histoire, physique-chimie, arts…) qui pré-remplissent le titre et les étiquettes.
-- **Bouton « Exemples »** : quatre comparaisons réelles prêtes à présenter, classées par type (lecture d'un graphique brut / annoté, quiz sur le fond d'œil, coupe de côlon au microscope, et le puy de Dôme vu à travers six couches : vue aérienne, carte géologique, plan IGN, photo des années 1950, carte d'état-major, carte de Cassini), avec des images libres hébergées dans le dossier `exemples/`.
-- **Crédit par image (facultatif)** : une case « Indiquer la source de chaque image » ajoute un champ crédit sous chaque lien ; le crédit s'affiche en petit dans un coin de l'image et suit l'image choisie dans les menus.
-- **Bouton « Catalogue »** : une banque de comparaisons à réutiliser, classées par type et filtrables par matière (Mer de Glace, Serre-Ponçon, dune du Pilat, baie du Mont-Saint-Michel, gorges du Verdon…). Chaque fiche peut être présentée ou ajoutée à « Mes comparaisons ». Le catalogue est rangé dans le fichier `catalogue.json` : pour ajouter une comparaison, il suffit d'y ajouter une fiche.
-- **Bouton « Ajouter à mes comparaisons »** sous une comparaison ouverte par un lien partagé.
-- **Bouton « Tutoriel »** : comment trouver deux images au même cadrage, les mettre à la même taille et les partager.
+**Présenter**
+- **Clic ou tap** sur l'image : la barre y glisse en douceur. Le glisser fonctionne aussi.
+- **Zoom** : pincement à deux doigts, Ctrl + molette ou boutons + / −. Les deux images restent alignées.
+- **Plein écran** pour le vidéoprojecteur ou le TNI, avec un bouton de sortie bien visible.
+- **Mode quiz** : l'élève voit l'image 1 et une question, puis clique sur « Voir la réponse ».
+- **Accessible au clavier** (flèches, Maj + flèches, Début / Fin). La description sert de texte alternatif.
+
+**Partager**
+- **Lien partageable** qui contient toute la comparaison.
+- **QR code** à projeter ou à télécharger.
+- **Deux codes iframe** : responsive, ou à taille fixe pour les éditeurs qui refusent le CSS.
+
+**Organiser**
+- **Mes comparaisons** : la liste de vos comparaisons, à renommer, modifier ou supprimer.
+- **Export / import** d'un fichier de sauvegarde, pour changer d'appareil ou partager une série avec un collègue.
+- **Catalogue** (23 comparaisons) et **Exemples** (un exemple type par usage).
+- **Idées** de comparaisons par matière et **Tutoriel** pour obtenir deux images de même taille.
+
+## Le principe : tout est dans le lien
+
+Comparo n'a **ni serveur, ni base de données, ni compte**. C'est une seule page web.
+
+Toutes les informations d'une comparaison (adresses des images, titre, description, étiquettes, crédits, réglages de la barre…) sont écrites **dans le lien lui-même**. Quiconque ouvre ce lien voit la même comparaison, sur n'importe quel appareil.
+
+- **Les images ne sont pas copiées.** Elles restent chez votre hébergeur et sont affichées depuis là.
+- **Le lien fonctionne tant que les images restent en ligne.** Attention aux partages qui expirent (Nextcloud apps.education.fr impose souvent une date d'expiration), aux fichiers déplacés, renommés ou supprimés.
+- **Aucune donnée personnelle n'est collectée.**
 
 ## Hébergeurs d'images compatibles
 
@@ -89,7 +147,10 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 </figure>
 ```
 
-## Paramètres du lien (pour les curieux)
+## Paramètres du lien
+
+<details>
+<summary>Pour les curieux : la liste des paramètres</summary>
 
 | Paramètre | Rôle |
 |---|---|
@@ -105,14 +166,20 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 | `cc` | crédit facultatif de chaque image supplémentaire (répété, dans le même ordre que `c`) |
 | `embed=1` | affichage épuré pour l'intégration en iframe |
 
-## Crédits des images d'exemple
+</details>
 
-- Fond d'œil : Mikael Häggström, domaine public (CC0), via Wikimedia Commons.
-- Coupe de côlon (immunohistochimie) : Center for Microscopy And Molecular Imaging (CMMI), sans restriction de droits connue, via scikit-image.
-- Puy de Dôme : IGN / Géoplateforme (orthophotos, plan IGN, photos 1950-1965, carte d'état-major, carte de Cassini BnF / IGN) et BRGM (carte géologique), Licence Ouverte Etalab, affichés en direct depuis les serveurs WMS publics.
-- Graphique de l'activité enzymatique : réalisé pour Comparo (données illustratives), libre de droits.
-- Annotations et traitements (séparation des colorations) réalisés avec scikit-image.
+## Enrichir le catalogue
+
+Le catalogue est rangé dans le fichier [`catalogue.json`](catalogue.json). Chaque fiche décrit une comparaison : type (`cat`), matières (`m`), titre, description, crédits, étiquettes, adresses et taille des images. Pour proposer une comparaison, il suffit d'envoyer son lien de partage et ses matières.
+
+## Crédits des images
+
+- **Fond d'œil** : Mikael Häggström, domaine public (CC0), via Wikimedia Commons. Canal vert : traitement scikit-image.
+- **Coupe de côlon** (immunohistochimie) : Center for Microscopy And Molecular Imaging (CMMI), sans restriction de droits connue, via scikit-image.
+- **Cartes et photos aériennes** : IGN / Géoplateforme (orthophotos actuelles et 1950-1965, plan IGN, carte d'état-major, carte de Cassini BnF / IGN) et BRGM (carte géologique), Licence Ouverte Etalab, affichées en direct depuis les serveurs WMS publics.
+- **Bassin d'Arcachon** (paysage annoté et pixels) : Copernicus Sentinel-2 (ESA), 10 août 2024, données libres modifiées.
+- **Graphique, figure de Pythagore et expérience de chimie** : illustrations réalisées pour Comparo, libres de droits.
 
 ## Technique
 
-Un fichier `index.html` (HTML, CSS et JavaScript) et la bibliothèque `qrcode.js` (qrcode-generator de Kazuhiko Arase, licence MIT), publié avec GitHub Pages depuis la branche `main`.
+Un fichier `index.html` (HTML, CSS et JavaScript, sans framework), un fichier `catalogue.json` et la bibliothèque `qrcode.js` (qrcode-generator de Kazuhiko Arase, licence MIT). Le site est publié avec GitHub Pages depuis la branche `main`.
