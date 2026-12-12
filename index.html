@@ -387,7 +387,7 @@
       <ol>
         <li><b>Nextcloud (apps.education.fr)</b> : clic sur le fichier &gt; Partager &gt; « Lien de partage », sans mot de passe. Copiez le lien.</li>
         <li><b>Dropbox</b> : Partager &gt; Copier le lien (accès : « Toute personne disposant du lien »).</li>
-        <li><b>Google Drive</b> : Partager &gt; « Tous les utilisateurs disposant du lien » &gt; Copier le lien. Le partage doit bien être réglé sur « Tous les utilisateurs disposant du lien », sinon l'image ne s'affichera pas pour les autres.</li>
+        <li><b>Google Drive, en dépannage seulement</b> : Partager &gt; « Tous les utilisateurs disposant du lien » &gt; Copier le lien. Google Drive fonctionne souvent, mais Google peut bloquer l'affichage de ses images sur d'autres sites (navigateurs qui bloquent les cookies tiers, comme Safari, images très consultées, comptes d'établissement qui interdisent le partage public). Préférez Nextcloud ou Dropbox pour une comparaison destinée aux élèves.</li>
         <li><b>Attention à la durée de vie des liens :</b> sur Nextcloud, ouvrez les options du partage et vérifiez la date d'expiration (souvent imposée sur apps.education.fr). Si le partage expire, ou si le fichier est déplacé ou supprimé, la comparaison ne s'affichera plus nulle part, y compris dans les sites où vous l'avez intégrée.</li>
         <li>Collez les deux liens ici : le comparateur les transforme tout seul en liens directs et vérifie que les tailles correspondent.</li>
       </ol>
@@ -411,7 +411,7 @@
       <p>Comment voulez-vous créer votre comparaison ?</p>
       <a class="big-btn" href="#nouvelle" id="modeManual">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>
-        <span><b>Manuelle</b><small>Avec mes propres images : je colle leurs liens (Nextcloud, Dropbox, Drive, lien direct)</small></span>
+        <span><b>Manuelle</b><small>Avec mes propres images : je colle leurs liens (Nextcloud, Dropbox ou lien direct)</small></span>
       </a>
       <a class="big-btn" href="#nouvelle" id="modeMap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
@@ -472,13 +472,13 @@
   <section class="card">
     <h2 id="formTitle">Nouvelle comparaison</h2>
     <div class="extra imgrow">
-      <div><label for="urlA">Lien de l'image 1</label><input id="urlA" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive"></div>
+      <div><label for="urlA">Lien de l'image 1</label><input id="urlA" type="url" placeholder="Lien Nextcloud, Dropbox ou lien direct vers l'image"></div>
       <div class="xl"><label for="labA">Étiquette de l'image 1</label><input id="labA" type="text" maxlength="30" placeholder="Ex. : Avant, Brute, 1950…"></div>
       <span></span>
       <div class="xc"><input id="crA" class="xcr" type="text" maxlength="120" aria-label="Crédit de l'image 1" placeholder="Crédit de l'image 1 (facultatif). Ex. : © IGN, Photo : C. Martin, Wikimedia Commons"></div>
     </div>
     <div class="extra imgrow">
-      <div><label for="urlB">Lien de l'image 2</label><input id="urlB" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive"></div>
+      <div><label for="urlB">Lien de l'image 2</label><input id="urlB" type="url" placeholder="Lien Nextcloud, Dropbox ou lien direct vers l'image"></div>
       <div class="xl"><label for="labB">Étiquette de l'image 2</label><input id="labB" type="text" maxlength="30" placeholder="Ex. : Après, Annotée, 2020…"></div>
       <span></span>
       <div class="xc"><input id="crB" class="xcr" type="text" maxlength="120" aria-label="Crédit de l'image 2" placeholder="Crédit de l'image 2 (facultatif). Ex. : © IGN, Photo : C. Martin, Wikimedia Commons"></div>
@@ -1234,7 +1234,7 @@
     const n = box.children.length;
     if (n >= 4) return;
     const row = document.createElement("div"); row.className = "extra";
-    row.innerHTML = `<div><label>Lien de l'image ${n + 3}</label><input class="xu" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive"></div>
+    row.innerHTML = `<div><label>Lien de l'image ${n + 3}</label><input class="xu" type="url" placeholder="Lien Nextcloud, Dropbox ou lien direct vers l'image"></div>
       <div class="xl"><label class="xlab">Étiquette de l'image ${n + 3}</label><input type="text" maxlength="30" placeholder="Ex. : Carte géologique"></div>
       <button type="button" class="danger" title="Retirer cette image" aria-label="Retirer cette image">✕</button>
       <div class="xc"><input class="xcr" type="text" maxlength="120" aria-label="Crédit de l'image ${n + 3}" placeholder="Crédit de l'image ${n + 3} (facultatif)"></div>`;
@@ -1286,7 +1286,7 @@
     setMsg($("checkMsg"), "Chargement des images…");
     makeSlider($("preview"), c, (ra, rb) => {
       if (!ra.ok || !rb.ok) {
-        setMsg($("checkMsg"), "Une image ne se charge pas." + convNote() + " Vérifiez que le lien de partage est public (sans mot de passe ni date d'expiration dépassée) et qu'il s'agit bien d'une image (JPG, PNG, WebP…). Les photos HEIC de l'iPhone ne s'affichent pas dans la plupart des navigateurs.", "err");
+        setMsg($("checkMsg"), "Une image ne se charge pas." + convNote() + " Vérifiez que le lien de partage est public (sans mot de passe ni date d'expiration dépassée) et qu'il s'agit bien d'une image (JPG, PNG, WebP…). Les photos HEIC de l'iPhone ne s'affichent pas dans la plupart des navigateurs." + (/Google Drive/.test(convNote()) ? " Google bloque parfois l'affichage de ses images sur d'autres sites : essayez plutôt Nextcloud ou Dropbox." : ""), "err");
         for (const [r, lab] of [[ra, "1"], [rb, "2"]]) if (!r.ok && r.tried) {
           const a = document.createElement("a"); a.href = r.tried; a.target = "_blank"; a.rel = "noopener noreferrer";
           a.textContent = `Tester le lien direct de l'image ${lab}`;

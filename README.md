@@ -61,7 +61,7 @@ Rien à installer, aucun compte, aucune donnée personnelle collectée.
 📘 **Tutoriel complet de A à Z** : [PDF](https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.pdf) · [Word](https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.docx)
 
 1. Ouvrez **[Comparo](https://cfoveau.github.io/avant-apres/)** cliquez sur **Créer une nouvelle comparaison**, puis choisissez **Manuelle** (vos propres images).
-2. Collez le **lien de l'image 1** et celui de l'**image 2** (lien direct, Nextcloud, Dropbox ou Google Drive), puis donnez-leur une étiquette.
+2. Collez le **lien de l'image 1** et celui de l'**image 2** (Nextcloud, Dropbox ou lien direct vers l'image), puis donnez-leur une étiquette.
 3. Ajoutez un titre et une description, choisissez une barre verticale ou horizontale.
 4. Cliquez sur **Enregistrer** : vous obtenez le lien à partager, le QR code et les codes d'intégration.
 
@@ -128,7 +128,7 @@ Collez simplement le lien de partage, l'outil le convertit tout seul en lien dir
 |---|---|
 | **Nextcloud** (dont apps.education.fr) | Partager › Lien de partage, sans mot de passe. Vérifiez la date d'expiration. |
 | **Dropbox** | Partager › Copier le lien (« Toute personne disposant du lien »). |
-| **Google Drive** | Partager › « Tous les utilisateurs disposant du lien » › Copier le lien. |
+| **Google Drive** (en dépannage) | Partager › « Tous les utilisateurs disposant du lien » › Copier le lien. Google peut bloquer l'affichage sur d'autres sites (Safari, images très consultées, comptes d'établissement) : préférez Nextcloud ou Dropbox. |
 | **Tout autre site** | Un lien qui mène directement à l'image (JPG, PNG, WebP…). |
 
 Les photos HEIC de l'iPhone ne s'affichent pas dans la plupart des navigateurs : convertissez-les en JPG.
