@@ -8,7 +8,8 @@
 <p align="center">
   <a href="https://cfoveau.github.io/avant-apres/"><b>👉 Ouvrir Comparo</b></a> ·
   <a href="https://cfoveau.github.io/avant-apres/?catalogue=1">Catalogue</a> ·
-  <a href="https://cfoveau.github.io/avant-apres/?exemples=1">Exemples</a>
+  <a href="https://cfoveau.github.io/avant-apres/?exemples=1">Exemples</a> ·
+  <a href="https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.pdf">Tutoriel (PDF)</a>
 </p>
 
 <p align="center">
@@ -56,6 +57,8 @@ Rien à installer, aucun compte, aucune donnée personnelle collectée.
 </table>
 
 ## Démarrer en une minute
+
+📘 **Tutoriel complet de A à Z** : [PDF](https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.pdf) · [Word](https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.docx)
 
 1. Ouvrez **[Comparo](https://cfoveau.github.io/avant-apres/)** et cliquez sur **Créer une nouvelle comparaison**.
 2. Collez le **lien de l'image 1** et celui de l'**image 2** (lien direct, Nextcloud, Dropbox ou Google Drive), puis donnez-leur une étiquette.
