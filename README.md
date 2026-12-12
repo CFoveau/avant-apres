@@ -99,6 +99,7 @@ Toutes les informations d'une comparaison (adresses des images, titre, descripti
 - **Les images ne sont pas copiées.** Elles restent chez votre hébergeur et sont affichées depuis là.
 - **Le lien fonctionne tant que les images restent en ligne.** Attention aux partages qui expirent (Nextcloud apps.education.fr impose souvent une date d'expiration), aux fichiers déplacés, renommés ou supprimés.
 - **Aucune donnée personnelle n'est collectée.**
+- **Vos propres comparaisons se conservent avec un fichier de sauvegarde.** La liste « Mes comparaisons » est gardée dans le navigateur de l'appareil utilisé. Pour ne pas la perdre (nettoyage du navigateur, changement d'ordinateur, de navigateur ou de téléphone), cliquez sur **Exporter ma liste** : vous obtenez un fichier `.json` à garder où vous voulez (clé USB, cloud, ENT). Plus tard, ou sur un autre appareil, **Importer une sauvegarde** recharge toutes vos comparaisons. Ce fichier peut aussi être donné à un collègue pour partager une série de comparaisons.
 
 ## Hébergeurs d'images compatibles
 
@@ -167,10 +168,6 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 | `embed=1` | affichage épuré pour l'intégration en iframe |
 
 </details>
-
-## Enrichir le catalogue
-
-Le catalogue est rangé dans le fichier [`catalogue.json`](catalogue.json). Chaque fiche décrit une comparaison : type (`cat`), matières (`m`), titre, description, crédits, étiquettes, adresses et taille des images. Pour proposer une comparaison, il suffit d'envoyer son lien de partage et ses matières.
 
 ## Crédits des images
 
