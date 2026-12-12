@@ -301,7 +301,8 @@
       <button type="button" data-close="examples" aria-label="Fermer">✕</button>
     </div>
     <div class="dlg-b">
-      <p style="margin-top:12px">Des comparaisons réelles, avec des images libres de droits hébergées avec l'outil (elles ne risquent donc pas d'expirer). « Présenter » ouvre la comparaison en grand (avec Précédent / Suivant) ; « Charger » la met dans l'éditeur pour la modifier, l'enregistrer ou récupérer son code d'intégration.</p>
+      <p style="margin-top:12px">Voici quatre <b>exemples types</b>, un par usage de Comparo : comparer une image <b>brute et annotée</b>, poser une question en <b>mode quiz</b>, montrer <b>deux regards sur la même image</b>, et faire défiler <b>plusieurs couches d'un même lieu</b>. Ils servent à repérer ce que l'outil permet de faire avant de créer vos propres comparaisons. « Présenter » ouvre l'exemple en grand (avec Précédent / Suivant) ; « Charger » le met dans l'éditeur pour le modifier, l'enregistrer ou récupérer son code d'intégration.</p>
+      <p style="margin-top:6px">Pour trouver d'autres comparaisons prêtes à l'emploi, classées par matière, <a href="#" id="exToCat">ouvrez le Catalogue</a>.</p>
       <ul id="exList" class="ex-grid"></ul>
     </div>
   </dialog>
@@ -1477,6 +1478,7 @@
     } catch { setMsg($("catMsg"), "Impossible de charger le catalogue pour le moment.", "err"); }
   }
   $("catBtn").addEventListener("click", openCatalogue);
+  $("exToCat").addEventListener("click", e => { e.preventDefault(); $("examples").close(); openCatalogue(); });
   if (new URLSearchParams(location.search).has("catalogue")) {
     history.replaceState(null, "", baseUrl());
     openCatalogue();
