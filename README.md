@@ -37,6 +37,7 @@ Conséquences :
 - **Accessibilité** : la barre se déplace aussi au clavier (flèches, Maj + flèches pour aller plus vite, Début / Fin), et la description sert de texte alternatif aux images.
 - **Bouton « Idées »** : une trentaine d'exemples pédagogiques (SVT, géographie, histoire, physique-chimie, arts…) qui pré-remplissent le titre et les étiquettes.
 - **Bouton « Exemples »** : quatre comparaisons réelles prêtes à présenter, classées par type (lecture d'un graphique brut / annoté, quiz sur le fond d'œil, coupe de côlon au microscope, et le puy de Dôme vu à travers six couches : vue aérienne, carte géologique, plan IGN, photo des années 1950, carte d'état-major, carte de Cassini), avec des images libres hébergées dans le dossier `exemples/`.
+- **Crédit par image (facultatif)** : une case « Indiquer la source de chaque image » ajoute un champ crédit sous chaque lien ; le crédit s'affiche en petit dans un coin de l'image et suit l'image choisie dans les menus.
 - **Bouton « Catalogue »** : une banque de comparaisons à réutiliser, classées par type et filtrables par matière (Mer de Glace, Serre-Ponçon, dune du Pilat, baie du Mont-Saint-Michel, gorges du Verdon…). Chaque fiche peut être présentée ou ajoutée à « Mes comparaisons ». Le catalogue est rangé dans le fichier `catalogue.json` : pour ajouter une comparaison, il suffit d'y ajouter une fiche.
 - **Bouton « Ajouter à mes comparaisons »** sous une comparaison ouverte par un lien partagé.
 - **Bouton « Tutoriel »** : comment trouver deux images au même cadrage, les mettre à la même taille et les partager.
@@ -100,6 +101,8 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 | `p` | position de départ de la barre, en % (50 par défaut) |
 | `w`, `h` | taille des images en pixels, pour réserver la bonne proportion |
 | `q` | question du mode quiz (active le mode quiz) |
+| `ca`, `cb` | crédit (source) facultatif de l'image 1 et de l'image 2, affiché en petit dans un coin de l'image |
+| `cc` | crédit facultatif de chaque image supplémentaire (répété, dans le même ordre que `c`) |
 | `embed=1` | affichage épuré pour l'intégration en iframe |
 
 ## Crédits des images d'exemple

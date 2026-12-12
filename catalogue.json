@@ -16,7 +16,9 @@
     "SVT",
     "Maths",
     "Physique-chimie"
-   ]
+   ],
+   "ca": "Graphique : Comparo",
+   "cb": "Graphique : Comparo"
   },
   {
    "cat": "Brute / annotée",
@@ -32,7 +34,9 @@
    "a": "arcachon-brut.jpg",
    "b": "arcachon-annote.jpg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "Copernicus Sentinel-2 (ESA), 2024",
+   "cb": "Copernicus Sentinel-2 (ESA), 2024 · annotations Comparo"
   },
   {
    "cat": "Brute / annotée",
@@ -47,7 +51,9 @@
    "a": "pythagore-brut.jpg",
    "b": "pythagore-annote.jpg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "Illustration : Comparo",
+   "cb": "Illustration : Comparo"
   },
   {
    "cat": "Mode quiz",
@@ -63,7 +69,9 @@
    "credit": "Photo : Mikael Häggström, domaine public (CC0), via Wikimedia Commons.",
    "m": [
     "SVT"
-   ]
+   ],
+   "ca": "Photo : M. Häggström (CC0)",
+   "cb": "Photo : M. Häggström (CC0) · annotations Comparo"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -79,7 +87,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=766387,5762326,775387,5767951&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=766387,5762326,775387,5767951&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -96,7 +106,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=696652,5541269,712652,5551269&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=696652,5541269,712652,5551269&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -112,7 +124,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=-138031,5555330,-132031,5559080&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=-138031,5555330,-132031,5559080&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -128,7 +142,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=-172704,6210510,-163704,6216135&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=-172704,6210510,-163704,6216135&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -144,7 +160,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=159935,6463643,162335,6465143&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=159935,6463643,162335,6465143&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -160,7 +178,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=363968,5843485,372968,5849110&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=363968,5843485,372968,5849110&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -176,7 +196,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=-218210,6155504,-213710,6158316&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=-218210,6155504,-213710,6158316&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -191,7 +213,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=431872,5401705,440872,5407330&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=431872,5401705,440872,5407330&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -207,7 +231,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=333408,5475491,339408,5479241&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=333408,5475491,339408,5479241&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -223,7 +249,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=276865,6272132,290865,6280882&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=276865,6272132,290865,6280882&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -239,7 +267,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=246133,6254681,252133,6258431&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=246133,6254681,252133,6258431&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -255,7 +285,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=-140977,5804509,-130977,5810759&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=-140977,5804509,-130977,5810759&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -270,7 +302,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=11924,6349759,25924,6358509&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "b": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=11924,6349759,25924,6358509&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© IGN – Géoplateforme"
   },
   {
    "cat": "Avant / après : la même vue à deux moments",
@@ -285,7 +319,9 @@
    "a": "chimie-debut.jpg",
    "b": "chimie-fin.jpg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "Illustration : Comparo",
+   "cb": "Illustration : Comparo"
   },
   {
    "cat": "Deux regards sur la même image",
@@ -300,7 +336,9 @@
    "credit": "Image : Center for Microscopy And Molecular Imaging (CMMI), sans restriction de droits connue, via scikit-image.",
    "m": [
     "SVT"
-   ]
+   ],
+   "ca": "Image : CMMI, via scikit-image",
+   "cb": "Image : CMMI · traitement scikit-image"
   },
   {
    "a": "fond-oeil-brut.jpg",
@@ -318,7 +356,9 @@
     "SVT",
     "SNT"
    ],
-   "cat": "Deux regards sur la même image"
+   "cat": "Deux regards sur la même image",
+   "ca": "Photo : M. Häggström (CC0)",
+   "cb": "Photo : M. Häggström (CC0) · traitement scikit-image"
   },
   {
    "cat": "Deux regards sur la même image",
@@ -334,7 +374,9 @@
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=699992,5423376,715992,5433376&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "b": "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOLOGIE&STYLES=&CRS=EPSG:3857&BBOX=699992,5423376,715992,5433376&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© BRGM"
   },
   {
    "cat": "Deux regards sur la même image",
@@ -349,7 +391,9 @@
    "a": "pixels-photo.jpg",
    "b": "pixels-grille.jpg",
    "w": 1600,
-   "h": 1000
+   "h": 1000,
+   "ca": "Copernicus Sentinel-2 (ESA), 2024",
+   "cb": "Copernicus Sentinel-2 (ESA), 2024 · pixellisation Comparo"
   },
   {
    "cat": "Plusieurs couches d'un même lieu",
@@ -362,19 +406,23 @@
    "x": [
     {
      "u": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
-     "l": "Plan IGN"
+     "l": "Plan IGN",
+     "c": "© IGN – Géoplateforme"
     },
     {
      "u": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
-     "l": "Photo aérienne 1950-1965"
+     "l": "Photo aérienne 1950-1965",
+     "c": "© IGN – Géoplateforme"
     },
     {
      "u": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
-     "l": "Carte d'état-major (1820-1866)"
+     "l": "Carte d'état-major (1820-1866)",
+     "c": "© IGN – Géoplateforme"
     },
     {
      "u": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=BNF-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
-     "l": "Carte de Cassini (XVIIIe s.)"
+     "l": "Carte de Cassini (XVIIIe s.)",
+     "c": "Carte de Cassini : BnF / IGN"
     }
    ],
    "t": "Le puy de Dôme et la Chaîne des Puys : six regards sur un même lieu",
@@ -384,7 +432,9 @@
     "SVT",
     "Géographie",
     "Histoire"
-   ]
+   ],
+   "ca": "© IGN – Géoplateforme",
+   "cb": "© BRGM"
   }
  ]
 }

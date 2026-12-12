@@ -90,6 +90,15 @@
     .extra > button, .extra > span { grid-column: 2; grid-row: 1; }
   }
   .extra label { margin-top: 0; }
+  .extra .xc { grid-column: 1 / -1; margin-top: -2px; }
+  .extra .xc input { font-size: 13px; padding: 7px 10px; }
+  #viewCreate:not(.credits-on) .extra .xc { display: none; }
+  .ba .credit-tag { position: absolute; top: 8px; max-width: 45%; padding: 2px 7px; border-radius: 5px; background: rgba(0,0,0,.5); color: #fff;
+    font-size: 11px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; z-index: 1; }
+  .ba .credit-tag:empty { display: none; }
+  .ba .before .credit-tag { left: 8px; }
+  .ba .after .credit-tag { right: 8px; }
+  .ba.horiz .after .credit-tag { right: auto; left: 8px; top: auto; bottom: 8px; }
   .extra button { padding: 9px 12px; }
   .ba .fsbtn { position: absolute; right: 10px; bottom: 10px; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 8px;
                background: rgba(0,0,0,.55); color: #fff; display: grid; place-items: center; cursor: pointer; z-index: 3; }
@@ -395,16 +404,19 @@
       <div><label for="urlA">Lien de l'image 1</label><input id="urlA" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive"></div>
       <div class="xl"><label for="labA">Étiquette de l'image 1</label><input id="labA" type="text" maxlength="30" placeholder="Ex. : Avant, Brute, 1950…"></div>
       <span></span>
+      <div class="xc"><input id="crA" class="xcr" type="text" maxlength="120" aria-label="Crédit de l'image 1" placeholder="Crédit de l'image 1 (facultatif). Ex. : © IGN, Photo : C. Martin, Wikimedia Commons"></div>
     </div>
     <div class="extra imgrow">
       <div><label for="urlB">Lien de l'image 2</label><input id="urlB" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive"></div>
       <div class="xl"><label for="labB">Étiquette de l'image 2</label><input id="labB" type="text" maxlength="30" placeholder="Ex. : Après, Annotée, 2020…"></div>
       <span></span>
+      <div class="xc"><input id="crB" class="xcr" type="text" maxlength="120" aria-label="Crédit de l'image 2" placeholder="Crédit de l'image 2 (facultatif). Ex. : © IGN, Photo : C. Martin, Wikimedia Commons"></div>
     </div>
     <div id="extras"></div>
     <div class="btns" style="margin-top:10px">
       <button id="addImg" type="button">+ Ajouter une image (jusqu'à 6)</button>
     </div>
+    <label class="quizopt"><input type="checkbox" id="creditsOn"> Indiquer la source de chaque image (crédit, facultatif) : elle s'affiche en petit dans un coin de l'image</label>
     <p id="extrasHelp" class="empty" style="font-size:13px;margin:6px 0 0">Plusieurs images d'un même lieu (carte IGN, carte de Cassini, carte géologique, vue aérienne…) : un menu sur chaque étiquette permet de choisir les deux images comparées.</p>
     <label for="title">Titre</label>
     <input id="title" type="text" maxlength="140" placeholder="Ex. : Recul du glacier de la Mer de Glace, 1900 et aujourd'hui">
@@ -609,8 +621,8 @@
     box.classList.toggle("horiz", horiz);
     box.setAttribute("aria-orientation", horiz ? "vertical" : "horizontal");
     box.innerHTML = `
-      <div class="after"><img alt=""></div>
-      <div class="before"><img alt=""></div>
+      <div class="after"><img alt=""><span class="credit-tag"></span></div>
+      <div class="before"><img alt=""><span class="credit-tag"></span></div>
       <div class="bar"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div></div>
       <div class="zoombar"><button type="button" class="zr" title="Revenir à la vue entière">Vue entière</button><button type="button" class="zo" title="Dézoomer" aria-label="Dézoomer">−</button><button type="button" class="zi" title="Zoomer" aria-label="Zoomer">+</button></div>
       <button type="button" class="fsbtn" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="fslabel">✕ Quitter le plein écran</span></button>`;
@@ -618,6 +630,9 @@
     fsb.addEventListener("pointerdown", e => e.stopPropagation());
     fsb.addEventListener("click", e => { e.stopPropagation(); toggleFullscreen(box); });
     const [imgAfter, imgBefore] = box.querySelectorAll("img");
+    const [crAfter, crBefore] = box.querySelectorAll(".credit-tag");
+    crBefore.textContent = c.ca || ""; crAfter.textContent = c.cb || "";
+    crBefore.title = crBefore.textContent; crAfter.title = crAfter.textContent;
     imgBefore.alt = (c.la || "Avant") + (alt ? " : " + alt : "");
     imgAfter.alt = (c.lb || "Après") + (alt ? " : " + alt : "");
     const wrap = document.createElement("div"); wrap.className = "bawrap";
@@ -628,7 +643,7 @@
     tl.textContent = c.la ?? "Avant"; tr.textContent = c.lb ?? "Après";
     tl.classList.toggle("hidden", !tl.textContent); tr.classList.toggle("hidden", !tr.textContent);
     if (!tl.textContent && !tr.textContent && !(c.x && c.x.length)) labels.classList.add("hidden");
-    const layers = [{ u: c.a, l: c.la ?? "Avant" }, { u: c.b, l: c.lb ?? "Après" }, ...((c.x || []).filter(z => z && z.u))];
+    const layers = [{ u: c.a, l: c.la ?? "Avant", c: c.ca || "" }, { u: c.b, l: c.lb ?? "Après", c: c.cb || "" }, ...((c.x || []).filter(z => z && z.u))];
     if (layers.length > 2) {
       const mkSel = (tag, idx, img, side) => {
         const sel = document.createElement("select");
@@ -640,6 +655,7 @@
         sel.addEventListener("change", () => {
           const L = layers[+sel.value];
           img.alt = (L.l || "") + (alt ? " : " + alt : "");
+          const ct = img.parentNode.querySelector(".credit-tag"); ct.textContent = L.c || ""; ct.title = ct.textContent;
           load(img, L.u);
         });
         tag.replaceWith(sel);
@@ -801,7 +817,7 @@
   }
 
   /* ---------- Encodage dans l'URL ---------- */
-  const FIELDS = ["a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "q"];
+  const FIELDS = ["a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "q", "ca", "cb"];
   function baseUrl() {
     const u = new URL(location.href);
     u.search = ""; u.hash = "";
@@ -820,7 +836,8 @@
     }
     if (c.la === "") p.set("la", "");
     if (c.lb === "") p.set("lb", "");
-    for (const z of (c.x || [])) { if (!z || !z.u) continue; p.append("c", z.u); p.append("lc", z.l || ""); }
+    const xs = (c.x || []).filter(z => z && z.u), anyCc = xs.some(z => z.c);
+    for (const z of xs) { p.append("c", z.u); p.append("lc", z.l || ""); if (anyCc) p.append("cc", z.c || ""); }
     if (embed) p.set("embed", "1");
     return p.toString();
   }
@@ -850,7 +867,8 @@
     const c = {};
     for (const k of FIELDS) if (p.has(k)) c[k] = p.get(k);
     const cs = p.getAll("c"), lcs = p.getAll("lc");
-    if (cs.length) c.x = cs.slice(0, 4).map((u, i) => ({ u, l: lcs[i] || "" }));
+    const ccs = p.getAll("cc");
+    if (cs.length) c.x = cs.slice(0, 4).map((u, i) => ccs[i] ? { u, l: lcs[i] || "", c: ccs[i] } : { u, l: lcs[i] || "" });
     c.w = +c.w || 0; c.h = +c.h || 0;
     return { c, embed: p.get("embed") === "1" };
   }
@@ -908,33 +926,33 @@
   /* ---------- Exemples ---------- */
   const EXAMPLES = [
     { cat: "Brute / annotée", a: "graphique-brut.jpg", b: "graphique-annote.jpg", w: 1600, h: 1000, sub: "SVT / Maths / Physique",
-      t: "Lire un graphique : activité d'une enzyme selon la température", la: "Graphique brut", lb: "Graphique annoté",
+      ca: "Graphique : Comparo", cb: "Graphique : Comparo", t: "Lire un graphique : activité d'une enzyme selon la température", la: "Graphique brut", lb: "Graphique annoté",
       d: "Le même graphique, brut puis annoté : axes et unités mis en évidence, lecture de l'optimum (37 °C) et d'un point (20 °C) avec les pointillés de lecture, interprétation de la chute au-delà de 50 °C.",
       credit: "Graphique réalisé pour Comparo (données illustratives), libre de droits." },
     { cat: "Mode quiz", a: "fond-oeil-brut.jpg", b: "fond-oeil-annote.jpg", w: 1000, h: 1000, sub: "Quiz · SVT",
-      t: "Quiz : repérer les structures du fond d'œil", la: "À toi de chercher", lb: "Correction",
+      ca: "Photo : M. Häggström (CC0)", cb: "Photo : M. Häggström (CC0) · annotations Comparo", t: "Quiz : repérer les structures du fond d'œil", la: "À toi de chercher", lb: "Correction",
       q: "Repère la papille optique (tache aveugle) et la macula. Laquelle permet la vision la plus nette ?",
       d: "Mode quiz : l'élève observe d'abord la photographie seule et cherche les structures demandées, puis clique sur « Voir la réponse » pour faire apparaître l'image annotée.",
       credit: "Photo : Mikael Häggström, domaine public (CC0), via Wikimedia Commons." },
     { cat: "Deux regards sur la même image", a: "histologie-brute.jpg", b: "histologie-noyaux.jpg", w: 1024, h: 1024, sub: "SVT",
-      t: "Coupe de côlon au microscope : coloration complète et noyaux seuls", la: "Coloration complète", lb: "Noyaux seuls",
+      ca: "Image : CMMI, via scikit-image", cb: "Image : CMMI · traitement scikit-image", t: "Coupe de côlon au microscope : coloration complète et noyaux seuls", la: "Coloration complète", lb: "Noyaux seuls",
       d: "Coupe de glandes du côlon. En brun, une protéine révélée par immunohistochimie ; en bleu, les noyaux colorés à l'hématoxyline. À droite, la couleur brune a été retirée par traitement numérique pour ne garder que les noyaux.",
       credit: "Image : Center for Microscopy And Molecular Imaging (CMMI), sans restriction de droits connue, via scikit-image." },
     { cat: "Plusieurs couches d'un même lieu", a: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg", b: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOLOGIE&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", w: 1600, h: 1000, sub: "SVT / Géographie / Histoire",
       la: "Vue aérienne", lb: "Carte géologique",
       x: [
-        { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", l: "Plan IGN" },
-        { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", l: "Photo aérienne 1950-1965" },
-        { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg", l: "Carte d'état-major (1820-1866)" },
-        { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=BNF-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", l: "Carte de Cassini (XVIIIe s.)" },
+        { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", c: "© IGN – Géoplateforme", l: "Plan IGN" },
+        { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", c: "© IGN – Géoplateforme", l: "Photo aérienne 1950-1965" },
+        { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg", c: "© IGN – Géoplateforme", l: "Carte d'état-major (1820-1866)" },
+        { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=BNF-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", c: "Carte de Cassini : BnF / IGN", l: "Carte de Cassini (XVIIIe s.)" },
       ],
-      t: "Le puy de Dôme et la Chaîne des Puys : six regards sur un même lieu",
+      ca: "© IGN – Géoplateforme", cb: "© BRGM", t: "Le puy de Dôme et la Chaîne des Puys : six regards sur un même lieu",
       d: "Les volcans de la Chaîne des Puys (Auvergne) vus en photo aérienne actuelle, sur la carte géologique, sur le plan IGN, en photo aérienne des années 1950, sur la carte d'état-major et sur la carte de Cassini. Choisissez les deux couches à comparer avec les menus sur les étiquettes.",
       credit: "Cartes et photos : IGN / Géoplateforme, carte de Cassini (BnF / IGN), carte géologique : BRGM. Données publiques sous Licence Ouverte Etalab, affichées en direct depuis leurs serveurs." }
   ];
   const exUrl = f => /^https?:/.test(f) ? f : new URL("exemples/" + f, baseUrl()).href;
   function exComparison(x) {
-    return { a: exUrl(x.a), b: exUrl(x.b), t: x.t, d: x.d + " " + x.credit, la: x.la, lb: x.lb, o: x.o || "v", p: x.p ?? 50, w: x.w, h: x.h, x: (x.x || []).map(z => ({ u: exUrl(z.u), l: z.l })), q: x.q || "" };
+    return { a: exUrl(x.a), b: exUrl(x.b), t: x.t, d: x.d + " " + x.credit, la: x.la, lb: x.lb, o: x.o || "v", p: x.p ?? 50, w: x.w, h: x.h, x: (x.x || []).map(z => z.c ? { u: exUrl(z.u), l: z.l, c: z.c } : { u: exUrl(z.u), l: z.l }), q: x.q || "", ca: x.ca || "", cb: x.cb || "" };
   }
   const exLink = i => shareLink(exComparison(EXAMPLES[i])) + "&ex=" + i;
   /* ---------- Vue partagée / intégrée ---------- */
@@ -951,7 +969,7 @@
     $("vFooter").classList.toggle("hidden", embed);
     $("vMake").href = baseUrl();
     c.a = directImageUrl(c.a).url; c.b = directImageUrl(c.b).url;
-    if (c.x) c.x = c.x.map(z => ({ u: directImageUrl(z.u).url, l: z.l }));
+    if (c.x) c.x = c.x.map(z => ({ ...z, u: directImageUrl(z.u).url }));
     const vbox = makeSlider($("vSlider"), c);
     $("vBtns").classList.toggle("hidden", embed);
     $("vNav").classList.toggle("hidden", embed);
@@ -979,7 +997,7 @@
         m.append("Cette comparaison est déjà dans vos comparaisons. ");
       } else {
         const item = { id: Math.random().toString(36).slice(2, 10) };
-        for (const k of ["a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "x", "q"]) if (orig[k] !== undefined && orig[k] !== "") item[k] = orig[k];
+        for (const k of ["a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "x", "q", "ca", "cb"]) if (orig[k] !== undefined && orig[k] !== "") item[k] = orig[k];
         if (item.p !== undefined) item.p = +item.p;
         item.created = new Date().toISOString();
         list.unshift(item);
@@ -1110,23 +1128,30 @@
       o: document.querySelector('input[name=orient]:checked').value,
       p: clampPos($("startPos").value),
       q: $("quizOn").checked ? ($("quizQ").value.trim() || "Que remarques-tu ? Réfléchis avant de voir la réponse.") : "",
-      x: readExtras()
+      x: readExtras(),
+      ca: creditsOn() ? $("crA").value.trim() : "", cb: creditsOn() ? $("crB").value.trim() : ""
     };
   }
   function readExtras() {
-    return [...document.querySelectorAll("#extras .extra")].map((row, i) => ({
-      u: directImageUrl(row.querySelector(".xu").value).url,
-      l: row.querySelector(".xl input").value.trim() || `Image ${i + 3}`
-    })).filter(z => z.u);
+    return [...document.querySelectorAll("#extras .extra")].map((row, i) => {
+      const z = { u: directImageUrl(row.querySelector(".xu").value).url, l: row.querySelector(".xl input").value.trim() || `Image ${i + 3}` };
+      const cr = creditsOn() ? row.querySelector(".xcr").value.trim() : "";
+      if (cr) z.c = cr;
+      return z;
+    }).filter(z => z.u);
   }
-  function addExtra(u, l) {
+  const creditsOn = () => $("creditsOn").checked;
+  function setCreditsOn(on) { $("creditsOn").checked = on; $("viewCreate").classList.toggle("credits-on", on); }
+  function addExtra(u, l, cr) {
     const box = $("extras");
     const n = box.children.length;
     if (n >= 4) return;
     const row = document.createElement("div"); row.className = "extra";
     row.innerHTML = `<div><label>Lien de l'image ${n + 3}</label><input class="xu" type="url" placeholder="Lien direct, Dropbox, Nextcloud ou Google Drive"></div>
       <div class="xl"><label class="xlab">Étiquette de l'image ${n + 3}</label><input type="text" maxlength="30" placeholder="Ex. : Carte géologique"></div>
-      <button type="button" class="danger" title="Retirer cette image" aria-label="Retirer cette image">✕</button>`;
+      <button type="button" class="danger" title="Retirer cette image" aria-label="Retirer cette image">✕</button>
+      <div class="xc"><input class="xcr" type="text" maxlength="120" aria-label="Crédit de l'image ${n + 3}" placeholder="Crédit de l'image ${n + 3} (facultatif)"></div>`;
+    row.querySelector(".xcr").value = cr || "";
     row.querySelector(".xu").value = u || "";
     row.querySelector(".xl input").value = l || "";
     row.querySelectorAll("input").forEach(i => i.addEventListener("input", refresh));
@@ -1138,11 +1163,13 @@
     [...document.querySelectorAll("#extras .extra")].forEach((row, i) => {
       row.querySelector("label").textContent = `Lien de l'image ${i + 3}`;
       row.querySelector(".xlab").textContent = `Étiquette de l'image ${i + 3}`;
+      const xc = row.querySelector(".xcr"); xc.setAttribute("aria-label", `Crédit de l'image ${i + 3}`);
+      xc.placeholder = `Crédit de l'image ${i + 3} (facultatif)`;
     });
     $("addImg").disabled = $("extras").children.length >= 4;
   }
   function setQuiz(q) { $("quizOn").checked = !!q; $("quizQ").value = q || ""; $("quizBox").classList.toggle("hidden", !q); }
-  function setExtras(list) { $("extras").innerHTML = ""; (list || []).forEach(z => addExtra(z.u, z.l)); renumberExtras(); }
+  function setExtras(list) { $("extras").innerHTML = ""; (list || []).forEach(z => addExtra(z.u, z.l, z.c)); renumberExtras(); }
   function convNote() {
     const src = [directImageUrl($("urlA").value).source, directImageUrl($("urlB").value).source].filter(Boolean);
     return src.length ? ` Lien${src.length > 1 ? "s" : ""} ${[...new Set(src)].join(" et ")} converti${src.length > 1 ? "s" : ""} automatiquement en lien direct.` : "";
@@ -1209,7 +1236,8 @@
       });
     });
   }
-  ["urlA", "urlB", "title", "desc", "labA", "labB"].forEach(id => $(id).addEventListener("input", refresh));
+  ["urlA", "urlB", "title", "desc", "labA", "labB", "crA", "crB"].forEach(id => $(id).addEventListener("input", refresh));
+  $("creditsOn").addEventListener("change", () => { setCreditsOn(creditsOn()); refresh(); });
   // La description s'agrandit toute seule quand le texte dépasse
   const growDesc = () => {   // hauteur = juste le texte (ou l'exemple en grisé si le champ est vide)
     const t = $("desc"), empty = !t.value;
@@ -1270,7 +1298,7 @@
     editingId = null;
     $("formTitle").textContent = "Nouvelle comparaison";
     ["urlA", "urlB", "title", "desc"].forEach(id => $(id).value = "");
-    $("labA").value = ""; $("labB").value = "";
+    $("labA").value = ""; $("labB").value = ""; $("crA").value = ""; $("crB").value = ""; setCreditsOn(false);
     setOrient("v"); setPos(50); setExtras([]); setQuiz("");
     $("shareCard").classList.add("hidden");
     setMsg($("saveMsg"), "");
@@ -1287,6 +1315,8 @@
     $("labA").value = item.la ?? "Avant"; $("labB").value = item.lb ?? "Après";
     if ($("labA").value === "Image 1") $("labA").value = "";
     if ($("labB").value === "Image 2") $("labB").value = "";
+    $("crA").value = item.ca || ""; $("crB").value = item.cb || "";
+    setCreditsOn(!!(item.ca || item.cb || (item.x || []).some(z => z && z.c)));
     setOrient(item.o || "v"); setPos(item.p ?? 50); setExtras(item.x); setQuiz(item.q);
     setMsg($("saveMsg"), "");
     render();
@@ -1373,7 +1403,7 @@
     const pair = y => y.a + "|" + y.b + "|" + (y.t || "");
     if (list.some(y => pair(y) === pair(c))) { setMsg(msgEl, `« ${c.t} » est déjà dans vos comparaisons.`, "ok"); return; }
     const item = { id: Math.random().toString(36).slice(2, 10) };
-    for (const k of ["a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "x", "q"]) if (c[k] !== undefined && c[k] !== "" && !(Array.isArray(c[k]) && !c[k].length)) item[k] = c[k];
+    for (const k of ["a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "x", "q", "ca", "cb"]) if (c[k] !== undefined && c[k] !== "" && !(Array.isArray(c[k]) && !c[k].length)) item[k] = c[k];
     item.created = new Date().toISOString();
     list.unshift(item); saveAll(list); renderList();
     setMsg(msgEl, `« ${c.t} » a été ajoutée à vos comparaisons.`, "ok");
