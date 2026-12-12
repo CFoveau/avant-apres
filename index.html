@@ -233,6 +233,9 @@
   .mapbox .ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; text-align: center; padding: 10px; }
   .mode-choice p { margin-top: 14px; }
   .mode-choice .big-btn { margin-top: 10px; color: inherit; text-decoration: none; }
+  .mapfam details { border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; margin: 8px 0; }
+  .mapfam summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 10px 2px; }
+  .mapfam .nb { color: var(--accent); font-weight: 600; font-size: 13px; }
   .maplayers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 8px; }
   .maplayers label { display: block; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; cursor: pointer; background: #fff; }
   .maplayers label:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 2px #cfe0ff; }
@@ -359,7 +362,7 @@
       <div class="tip"><b>Garder Comparo sous la main :</b> l'adresse à retenir est <b>cfoveau.github.io/avant-apres</b>. Ajoutez-la à vos favoris avec <b>Ctrl + D</b> (Windows) ou <b>Cmd + D</b> (Mac). Pour un raccourci sur le bureau, faites glisser le petit cadenas à gauche de l'adresse vers le bureau. Sur téléphone ou tablette : Android (Chrome), menu <b>⋮</b> &gt; « Ajouter à l'écran d'accueil » ; iPhone et iPad (Safari), bouton <b>Partager</b> &gt; « Sur l'écran d'accueil ». Vos comparaisons enregistrées restent liées au navigateur utilisé : ouvrez toujours Comparo avec le même.</div>
 
       <h3>1. Trouver les deux images</h3>
-      <p><b>Pour un lieu en France, le plus simple :</b> sur l'accueil, cliquez sur « Créer une nouvelle comparaison » puis sur « Automatique, à partir d'une carte ». Tapez le lieu, ajustez le cadrage, cochez de 2 à 6 couches en vous aidant des vignettes (carte de Cassini, carte d'état-major, photos aériennes de 1950-1965 à aujourd'hui en huit périodes, plan IGN, carte géologique) : les liens, étiquettes et crédits se remplissent tout seuls. Pour vos propres images, suivez les sources ci-dessous.</p>
+      <p><b>Pour un lieu en France, le plus simple :</b> sur l'accueil, cliquez sur « Créer une nouvelle comparaison » puis sur « Automatique, à partir d'une carte ». Tapez le lieu, ajustez le cadrage, cochez de 2 à 6 couches en vous aidant des vignettes, rangées en trois familles : photos aériennes (huit périodes de 1950-1965 à aujourd'hui, et infrarouge), cartes (Cassini, état-major, carte IGN des années 1950, plan IGN), relief et géologie (cartes géologiques au 1/50 000, 1/250 000 et 1/1 000 000, relief ombré, LiDAR HD) : les liens, étiquettes et crédits se remplissent tout seuls. Pour vos propres images, suivez les sources ci-dessous.</p>
       <table>
         <tr><td>IGN « Remonter le temps »</td><td><a href="https://remonterletemps.ign.fr" target="_blank" rel="noopener">remonterletemps.ign.fr</a> : photos aériennes de la France depuis les années 1950, avec un mode comparaison côte à côte. Cadrez, capturez l'année ancienne, changez de date, capturez à nouveau.</td></tr>
         <tr><td>Géoportail</td><td><a href="https://geoportail.gouv.fr" target="_blank" rel="noopener">geoportail.gouv.fr</a> : même zone en photo aérienne, carte IGN, carte de Cassini ou d'état-major, carte géologique. Changez seulement de couche entre les deux captures.</td></tr>
@@ -429,8 +432,8 @@
       <p>Faites glisser la vue pour la déplacer. Pour zoomer : la molette de la souris, deux doigts sur un écran tactile, ou les boutons + et −.</p>
       <div class="mapbox" id="mapBox"><div class="ph">Cherchez d'abord un lieu.</div><img id="mapImg" alt="" hidden><div class="sc" id="mapScale" hidden></div><div class="zm"><button type="button" id="mapIn" aria-label="Zoomer">+</button><button type="button" id="mapOut" aria-label="Dézoomer">−</button></div></div>
       <h3>3. Les couches à comparer (2 à 6)</h3>
-      <p>Chaque vignette montre la couche avec votre cadrage : cochez celles qui vous intéressent. La première cochée devient l'image 1. Si une vignette reste vide, la couche n'est probablement pas disponible à cet endroit.</p>
-      <div class="maplayers" id="mapLayers"></div>
+      <p>Chaque vignette montre la couche avec votre cadrage : cochez celles qui vous intéressent, dans une ou plusieurs familles. L'image 1 sera la plus ancienne des couches cochées. Si une vignette reste vide, la couche n'est probablement pas disponible à cet endroit.</p>
+      <div class="mapfam" id="mapLayers"></div>
       <p style="font-size:12px">Couches publiques de l'IGN et du BRGM, pour la France uniquement. Les photos aériennes anciennes ne couvrent pas tout le territoire et mettent plus de temps à s'afficher ; la carte de Cassini est un document ancien au tracé approximatif.</p>
       <div class="btns" style="margin-top:10px"><button type="button" class="primary" id="mapGo" disabled>Remplir la comparaison</button></div>
       <p class="msg" id="mapMsg" style="margin-top:8px"></p>
@@ -1470,20 +1473,27 @@
   $("tutoBtn").addEventListener("click", () => $("tuto").showModal());
 
   /* ---------- Créer à partir d'une carte (IGN, BRGM) ---------- */
-  const MAP_LAYERS = [
-    { k: "cassini", n: "Carte de Cassini", h: "XVIIIe siècle", l: "Carte de Cassini", c: "Carte de Cassini : BnF / IGN", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=BNF-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI&FORMAT=image/png" },
-    { k: "em", n: "Carte d'état-major", h: "1820-1866", l: "Carte d'état-major", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40&FORMAT=image/jpeg" },
-    { k: "o50", n: "Photo aérienne", h: "1950-1965", l: "Années 1950", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&FORMAT=image/png", on: true },
-    { k: "o65", n: "Photo aérienne", h: "1965-1980", l: "1965-1980", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1965-1980&FORMAT=image/png" },
-    { k: "o80", n: "Photo aérienne", h: "1980-1995", l: "1980-1995", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1980-1995&FORMAT=image/png" },
-    { k: "o00", n: "Photo aérienne", h: "2000-2005", l: "2000-2005", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS2000-2005&FORMAT=image/png" },
-    { k: "o06", n: "Photo aérienne", h: "2006-2010", l: "2006-2010", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS2006-2010&FORMAT=image/png" },
-    { k: "o11", n: "Photo aérienne", h: "2011-2015", l: "2011-2015", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS2011-2015&FORMAT=image/png" },
-    { k: "o16", n: "Photo aérienne", h: "2016-2020", l: "2016-2020", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS2016-2020&FORMAT=image/png" },
-    { k: "o", n: "Photo aérienne", h: "aujourd'hui", l: "Aujourd'hui", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg", on: true },
-    { k: "plan", n: "Plan IGN", h: "carte actuelle", l: "Plan IGN", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&FORMAT=image/png" },
-    { k: "geol", n: "Carte géologique", h: "BRGM, 1/50 000", l: "Carte géologique", c: "© BRGM", u: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEOLOGIE&FORMAT=image/png" },
+  const MAP_LAYERS = [   // dans l'ordre : la première couche cochée devient l'image 1
+{ g: "c", k: "cassini", n: "Carte de Cassini", h: "XVIIIe siècle", l: "Carte de Cassini", c: "Carte de Cassini : BnF / IGN", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=BNF-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI&FORMAT=image/png" },
+{ g: "c", k: "em", n: "Carte d'état-major", h: "1820-1866", l: "Carte d'état-major", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40&FORMAT=image/jpeg" },
+    { g: "c", k: "scan50", n: "Carte IGN", h: "années 1950", l: "Carte des années 1950", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEOGRAPHICALGRIDSYSTEMS.MAPS.SCAN50.1950&FORMAT=image/png" },
+{ g: "p", k: "o50", n: "Photo aérienne", h: "1950-1965", l: "Années 1950", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1950-1965&FORMAT=image/png", on: true },
+{ g: "p", k: "o65", n: "Photo aérienne", h: "1965-1980", l: "1965-1980", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1965-1980&FORMAT=image/png" },
+{ g: "p", k: "o80", n: "Photo aérienne", h: "1980-1995", l: "1980-1995", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.1980-1995&FORMAT=image/png" },
+{ g: "p", k: "o00", n: "Photo aérienne", h: "2000-2005", l: "2000-2005", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS2000-2005&FORMAT=image/png" },
+{ g: "p", k: "o06", n: "Photo aérienne", h: "2006-2010", l: "2006-2010", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS2006-2010&FORMAT=image/png" },
+{ g: "p", k: "o11", n: "Photo aérienne", h: "2011-2015", l: "2011-2015", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS2011-2015&FORMAT=image/png" },
+{ g: "p", k: "o16", n: "Photo aérienne", h: "2016-2020", l: "2016-2020", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS2016-2020&FORMAT=image/png" },
+{ g: "p", k: "o", n: "Photo aérienne", h: "aujourd'hui", l: "Aujourd'hui", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg", on: true },
+    { g: "p", k: "irc", n: "Photo infrarouge", h: "végétation en rouge", l: "Infrarouge", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.IRC&FORMAT=image/png" },
+{ g: "c", k: "plan", n: "Plan IGN", h: "carte actuelle", l: "Plan IGN", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&FORMAT=image/png" },
+{ g: "r", k: "geol", n: "Carte géologique", h: "BRGM, 1/50 000", l: "Géologie 1/50 000", c: "© BRGM", u: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEOLOGIE&FORMAT=image/png" },
+    { g: "r", k: "geol250", n: "Carte géologique", h: "BRGM, 1/250 000", l: "Géologie 1/250 000", c: "© BRGM", u: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=SCAN_F_GEOL250&FORMAT=image/png" },
+    { g: "r", k: "geol1m", n: "Carte géologique", h: "BRGM, 1/1 000 000", l: "Géologie 1/1 000 000", c: "© BRGM", u: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=SCAN_F_GEOL1M&FORMAT=image/png" },
+    { g: "r", k: "relief", n: "Relief ombré", h: "toute la France", l: "Relief ombré", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW&FORMAT=image/png" },
+    { g: "r", k: "lidar", n: "Relief LiDAR HD", h: "très précis, pas encore partout", l: "Relief LiDAR HD", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW&FORMAT=image/png" },
   ];
+  const MAP_GROUPS = [["p", "Photos aériennes"], ["c", "Cartes"], ["r", "Relief et géologie"]];
   const MAP_W = [500, 1000, 2000, 5000, 10000, 20000, 50000];   // largeur au sol, en mètres
   const map = { x: null, y: null, z: 3, name: "" };
   const R_EARTH = 6378137;
@@ -1520,9 +1530,18 @@
       im.src = mapUrl(L, 320, 200);
     });
   }
-  $("mapLayers").innerHTML = MAP_LAYERS.map(L => `<label data-k="${L.k}"><div class="th"></div><div class="cap"><input type="checkbox" value="${L.k}"${L.on ? " checked" : ""}><span>${L.n}<small>${L.h}</small></span></div></label>`).join("");
+  const mapCard = L => `<label data-k="${L.k}"><div class="th"></div><div class="cap"><input type="checkbox" value="${L.k}"${L.on ? " checked" : ""}><span>${L.n}<small>${L.h}</small></span></div></label>`;
+  $("mapLayers").innerHTML = MAP_GROUPS.map(([g, t], i) => {
+    const Ls = MAP_LAYERS.filter(L => L.g === g);
+    return `<details${i === 0 ? " open" : ""}><summary>${t} <span class="nb"></span></summary><div class="maplayers">${Ls.map(mapCard).join("")}</div></details>`;
+  }).join("");
+  function mapCounts() {   // nombre de couches cochées dans chaque famille, visible même famille repliée
+    $("mapLayers").querySelectorAll("details").forEach(d => { const n = d.querySelectorAll("input:checked").length; d.querySelector(".nb").textContent = n ? `· ${n} cochée${n > 1 ? "s" : ""}` : ""; });
+  }
+  mapCounts();
   $("mapLayers").addEventListener("change", e => {
     if ($("mapLayers").querySelectorAll("input:checked").length > 6) e.target.checked = false;
+    mapCounts();
     mapRender();
   });
   function openMap() { $("mapDlg").showModal(); mapRender(); if (map.x === null) $("mapQ").focus(); }
@@ -1639,7 +1658,8 @@
     box.addEventListener("pointercancel", end);
   }
   $("mapGo").addEventListener("click", () => {
-    const chosen = [...$("mapLayers").querySelectorAll("input:checked")].map(i => MAP_LAYERS.find(L => L.k === i.value));
+    const on = new Set([...$("mapLayers").querySelectorAll("input:checked")].map(i => i.value));
+    const chosen = MAP_LAYERS.filter(L => on.has(L.k));   // ordre chronologique, quelle que soit la famille
     if (chosen.length < 2 || map.x === null) return;
     const [A, B, ...rest] = chosen;
     $("urlA").value = mapUrl(A, 1600, 1000); $("labA").value = A.l; $("crA").value = A.c;
