@@ -56,6 +56,23 @@
    "cb": "Illustration : Comparo"
   },
   {
+   "cat": "Brute / annotée",
+   "m": [
+    "SVT"
+   ],
+   "t": "Observer la peau au microscope : épiderme et derme",
+   "d": "Coupe de peau humaine colorée à l'hématoxyline-éosine, observée au microscope (×10), brute puis annotée : couche cornée, épiderme et couche basale, papille dermique, derme et ses fibres de collagène, vaisseau sanguin, amas de cellules d'un grain de beauté.",
+   "credit": "Photo : Kilbad, domaine public, via Wikimedia Commons (« Normal Epidermis and Dermis with Intradermal Nevus 10x »). Annotations réalisées pour Comparo.",
+   "la": "Observation brute",
+   "lb": "Observation annotée",
+   "a": "peau-brute.jpg",
+   "b": "peau-annotee.jpg",
+   "w": 1280,
+   "h": 960,
+   "ca": "Photo : Kilbad, domaine public (Wikimedia Commons)",
+   "cb": "Photo : Kilbad, domaine public · annotations Comparo"
+  },
+  {
    "cat": "Mode quiz",
    "a": "fond-oeil-brut.jpg",
    "b": "fond-oeil-annote.jpg",

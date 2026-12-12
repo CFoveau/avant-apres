@@ -106,7 +106,7 @@ Vos comparaisons enregistrées sont gardées dans le navigateur : ouvrez Comparo
 **Organiser**
 - **Mes comparaisons** : la liste de vos comparaisons, à renommer, modifier ou supprimer.
 - **Export / import** d'un fichier de sauvegarde, pour changer d'appareil ou partager une série avec un collègue.
-- **Catalogue** (23 comparaisons) et **Exemples** (un exemple type par usage).
+- **Catalogue** (24 comparaisons) et **Exemples** (un exemple type par usage).
 - **Idées** de comparaisons par matière et **Tutoriel** pour obtenir deux images de même taille.
 
 ## Le principe : tout est dans le lien
