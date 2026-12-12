@@ -35,6 +35,21 @@
    "h": 1000
   },
   {
+   "cat": "Brute / annotée",
+   "m": [
+    "Maths"
+   ],
+   "t": "Théorème de Pythagore : de la question à la preuve",
+   "d": "Un triangle rectangle dont on cherche l'hypoténuse, puis la même figure avec les carrés construits sur chaque côté : 9 + 16 = 25 carreaux, donc BC = 5 cm.",
+   "credit": "Illustration réalisée pour Comparo, libre de droits.",
+   "la": "Question",
+   "lb": "Explication",
+   "a": "pythagore-brut.jpg",
+   "b": "pythagore-annote.jpg",
+   "w": 1600,
+   "h": 1000
+  },
+  {
    "cat": "Mode quiz",
    "a": "fond-oeil-brut.jpg",
    "b": "fond-oeil-annote.jpg",
@@ -257,6 +272,21 @@
    "h": 1000
   },
   {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "Physique-chimie"
+   ],
+   "t": "Un clou de fer dans du sulfate de cuivre",
+   "d": "Début et fin de l'expérience : la solution bleue se décolore et le clou se couvre de cuivre rouge-brun. Équation de la réaction : Fe + Cu²⁺ → Fe²⁺ + Cu.",
+   "credit": "Illustration réalisée pour Comparo, libre de droits.",
+   "la": "Début",
+   "lb": "Fin (30 min)",
+   "a": "chimie-debut.jpg",
+   "b": "chimie-fin.jpg",
+   "w": 1600,
+   "h": 1000
+  },
+  {
    "cat": "Deux regards sur la même image",
    "a": "histologie-brute.jpg",
    "b": "histologie-noyaux.jpg",
@@ -302,6 +332,21 @@
    "lb": "Carte géologique",
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=699992,5423376,715992,5433376&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "b": "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOLOGIE&STYLES=&CRS=EPSG:3857&BBOX=699992,5423376,715992,5433376&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "cat": "Deux regards sur la même image",
+   "m": [
+    "SNT"
+   ],
+   "t": "Une image numérique est faite de pixels",
+   "d": "Une photo satellite d'Arcachon, puis la même image réduite à 32 × 20 pixels : chaque carré est un pixel codé par trois nombres (rouge, vert, bleu) entre 0 et 255.",
+   "credit": "Image : Copernicus Sentinel-2 (ESA), 2024, données libres modifiées. Pixellisation réalisée pour Comparo.",
+   "la": "Photo",
+   "lb": "Pixels",
+   "a": "pixels-photo.jpg",
+   "b": "pixels-grille.jpg",
    "w": 1600,
    "h": 1000
   },
