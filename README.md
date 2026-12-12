@@ -86,7 +86,7 @@ Vos comparaisons enregistrées sont gardées dans le navigateur : ouvrez Comparo
 
 **Comparer**
 - Barre **verticale ou horizontale**, position de départ réglable de 0 à 100 %.
-- **Créer à partir d'une carte** : tapez un lieu en France, cadrez, cochez de 2 à 6 couches IGN ou BRGM (Cassini, état-major, photo aérienne 1950-1965 ou actuelle, plan IGN, carte géologique). Liens, étiquettes et crédits se remplissent tout seuls.
+- **Créer à partir d'une carte** : tapez un lieu en France, cadrez, choisissez de 2 à 6 couches IGN ou BRGM grâce à leurs vignettes (Cassini, état-major, photos aériennes de 1950-1965 à aujourd'hui en huit périodes, plan IGN, carte géologique). Liens, étiquettes et crédits se remplissent tout seuls.
 - **Jusqu'à 6 images** : un menu sur chaque étiquette choisit les deux images comparées (photo aérienne, carte géologique, carte de Cassini…).
 - **Étiquettes** libres collées au-dessus de l'image, et **crédit facultatif** par image, affiché en petit dans un coin.
 - **Vérification des tailles** : l'outil signale si les images n'ont pas les mêmes dimensions.
