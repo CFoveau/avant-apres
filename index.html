@@ -735,7 +735,15 @@
     window.addEventListener("resize", () => applyTf());
 
     const pts = new Map();
-    let mode = null, g = null, pos0 = null;
+    let mode = null, g = null, pos0 = null, glideId = 0;
+    // Clic sur l'image : la barre glisse en douceur jusqu'au point cliqué
+    const target = e => { const r = box.getBoundingClientRect(); return Math.max(0, Math.min(100, horiz ? (e.clientY - r.top) / r.height * 100 : (e.clientX - r.left) / r.width * 100)); };
+    const glide = to => {
+      const id = ++glideId, from = pos, t0 = performance.now();
+      const step = now => { if (id !== glideId) return; const k = Math.min(1, (now - t0) / 280); set(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+      setTimeout(() => { if (id === glideId) set(to); }, 320);
+    };
     const barDist = (lx, ly, r) => horiz ? Math.abs(ly - r.height * pos / 100) : Math.abs(lx - r.width * pos / 100);
     box.addEventListener("pointerdown", e => {
       try { box.setPointerCapture(e.pointerId); } catch {}
@@ -746,6 +754,7 @@
         g = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z, tx, ty,
               mx: (a.x + b.x) / 2 - r.left, my: (a.y + b.y) / 2 - r.top };
         mode = "pinch";
+        glideId++;
         if (pos0 !== null && !locked) set(pos0);   // annule le petit déplacement causé par le premier doigt
         return;
       }
@@ -754,7 +763,11 @@
       pos0 = pos;
       const [lx, ly, r] = local(e);
       if (z > 1 && barDist(lx, ly, r) > 28) { mode = "pan"; g = { x: e.clientX, y: e.clientY, tx, ty }; box.style.cursor = "grabbing"; }
-      else { mode = "bar"; fromEvent(e); }
+      else {
+        mode = "bar"; g = { x: e.clientX, y: e.clientY, moved: false };
+        const to = target(e);
+        if (Math.abs(to - pos) > 3) glide(to); else set(to);
+      }
     });
     box.addEventListener("pointermove", e => {
       if (!pts.has(e.pointerId)) return;
@@ -769,7 +782,10 @@
         applyTf();
       } else if (mode === "pan") {
         tx = g.tx + e.clientX - g.x; ty = g.ty + e.clientY - g.y; applyTf();
-      } else if (mode === "bar") fromEvent(e);
+      } else if (mode === "bar") {
+        if (!g.moved && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 4) return;   // simple clic : on laisse glisser
+        g.moved = true; glideId++; fromEvent(e);
+      }
     });
     const end = e => {
       pts.delete(e.pointerId);
