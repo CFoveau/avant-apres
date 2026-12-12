@@ -426,10 +426,10 @@
       <form class="mapsearch" id="mapForm"><input id="mapQ" type="search" placeholder="Ex. : puy de Dôme, Ault, Chamonix, 12 rue de la Paix Paris" aria-label="Lieu à chercher"><button type="submit">Chercher</button></form>
       <div class="mapres" id="mapRes"></div>
       <h3>2. Le cadrage</h3>
-      <p>Faites glisser la vue pour la déplacer, et utilisez + et − pour zoomer.</p>
+      <p>Faites glisser la vue pour la déplacer. Pour zoomer : la molette de la souris, deux doigts sur un écran tactile, ou les boutons + et −.</p>
       <div class="mapbox" id="mapBox"><div class="ph">Cherchez d'abord un lieu.</div><img id="mapImg" alt="" hidden><div class="sc" id="mapScale" hidden></div><div class="zm"><button type="button" id="mapIn" aria-label="Zoomer">+</button><button type="button" id="mapOut" aria-label="Dézoomer">−</button></div></div>
       <h3>3. Les couches à comparer (2 à 6)</h3>
-      <p>Chaque vignette montre la couche avec votre cadrage : cochez celles qui vous intéressent. La première cochée devient l'image 1.</p>
+      <p>Chaque vignette montre la couche avec votre cadrage : cochez celles qui vous intéressent. La première cochée devient l'image 1. Si une vignette reste vide, la couche n'est probablement pas disponible à cet endroit.</p>
       <div class="maplayers" id="mapLayers"></div>
       <p style="font-size:12px">Couches publiques de l'IGN et du BRGM, pour la France uniquement. Les photos aériennes anciennes ne couvrent pas tout le territoire et mettent plus de temps à s'afficher ; la carte de Cassini est un document ancien au tracé approximatif.</p>
       <div class="btns" style="margin-top:10px"><button type="button" class="primary" id="mapGo" disabled>Remplir la comparaison</button></div>
@@ -1498,7 +1498,7 @@
     $("mapBox").querySelector(".ph").hidden = ok;
     if (ok) {
       const img = $("mapImg");
-      img.onload = () => { img.style.transform = ""; };
+      img.onload = () => { img.style.transform = ""; img.style.transformOrigin = ""; };
       img.src = mapUrl(MAP_LAYERS.find(L => L.k === "o"), 800, 500);
       clearTimeout(mapThumbT); mapThumbT = setTimeout(mapThumbs, 500);
       $("mapScale").textContent = `Largeur : ${fmtW(MAP_W[map.z])}`;
@@ -1559,23 +1559,76 @@
   $("mapIn").addEventListener("click", () => { if (map.z > 0) { map.z--; mapRender(); } });
   $("mapOut").addEventListener("click", () => { if (map.z < MAP_W.length - 1) { map.z++; mapRender(); } });
   {
-    let drag = null;
-    const box = $("mapBox");
+    let drag = null, pinch = null, wheelAt = 0;
+    const box = $("mapBox"), img = $("mapImg");
+    const pts = new Map();
+    // Zoom d'un ou plusieurs crans en gardant fixe le point (ox, oy) de la vue (en pixels depuis le centre)
+    function zoomAt(z, ox, oy) {
+      z = Math.max(0, Math.min(MAP_W.length - 1, z));
+      if (z === map.z) return false;
+      const k = mapMercW() / box.clientWidth, f = MAP_W[z] / MAP_W[map.z];
+      map.x += ox * k * (1 - f); map.y -= oy * k * (1 - f);
+      map.z = z; mapRender(); return true;
+    }
+    const rel = (cx, cy) => { const r = box.getBoundingClientRect(); return [cx - r.left - r.width / 2, cy - r.top - r.height / 2, cx - r.left, cy - r.top]; };
+    box.addEventListener("wheel", e => {
+      if (map.x === null) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now - wheelAt < 220 || Math.abs(e.deltaY) < 1) return;   // un cran à la fois
+      wheelAt = now;
+      const [ox, oy, px, py] = rel(e.clientX, e.clientY);
+      const z = map.z + (e.deltaY > 0 ? 1 : -1);
+      const before = map.z;
+      if (zoomAt(z, ox, oy)) {
+        img.style.transformOrigin = `${px}px ${py}px`;
+        img.style.transform = `scale(${MAP_W[before] / MAP_W[map.z]})`;
+      }
+    }, { passive: false });
     box.addEventListener("pointerdown", e => {
       if (map.x === null || e.target.closest("button")) return;
-      drag = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
-      box.setPointerCapture(e.pointerId); box.style.cursor = "grabbing";
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      try { box.setPointerCapture(e.pointerId); } catch {}
+      if (pts.size === 2) {   // pincement
+        const [a, b] = [...pts.values()];
+        pinch = { d0: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2, s: 1 };
+        drag = null;
+        const [, , px, py] = rel(pinch.mx, pinch.my);
+        img.style.transformOrigin = `${px}px ${py}px`;
+      } else if (pts.size === 1) {
+        drag = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
+        box.style.cursor = "grabbing";
+      }
     });
     box.addEventListener("pointermove", e => {
-      if (!drag) return;
-      drag.dx = e.clientX - drag.x; drag.dy = e.clientY - drag.y;
-      $("mapImg").style.transform = `translate(${drag.dx}px,${drag.dy}px)`;
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pinch && pts.size >= 2) {
+        const [a, b] = [...pts.values()];
+        pinch.s = Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d0;
+        img.style.transform = `scale(${pinch.s})`;
+      } else if (drag) {
+        drag.dx = e.clientX - drag.x; drag.dy = e.clientY - drag.y;
+        img.style.transform = `translate(${drag.dx}px,${drag.dy}px)`;
+      }
     });
-    const end = () => {
-      if (!drag) return;
-      const k = mapMercW() / box.clientWidth;
-      if (Math.abs(drag.dx) + Math.abs(drag.dy) > 2) { map.x -= drag.dx * k; map.y += drag.dy * k; mapRender(); }
-      drag = null; box.style.cursor = "";
+    const end = e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.delete(e.pointerId);
+      if (pinch) {
+        if (pts.size < 2) {
+          const steps = Math.round(Math.log(pinch.s) / Math.log(2.2));   // environ un cran par doublement
+          const [ox, oy] = rel(pinch.mx, pinch.my);
+          if (!steps || !zoomAt(map.z - steps, ox, oy)) { img.style.transform = ""; img.style.transformOrigin = ""; }
+          pinch = null; drag = null; pts.clear();
+        }
+        return;
+      }
+      if (drag) {
+        const k = mapMercW() / box.clientWidth;
+        if (Math.abs(drag.dx) + Math.abs(drag.dy) > 2) { map.x -= drag.dx * k; map.y += drag.dy * k; mapRender(); }
+        drag = null; box.style.cursor = "";
+      }
     };
     box.addEventListener("pointerup", end);
     box.addEventListener("pointercancel", end);
