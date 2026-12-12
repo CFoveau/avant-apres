@@ -140,7 +140,9 @@
   .quiz.done { background: #eef4ff; border-color: #c9dafc; }
   .quiz.done button { background: #fff; color: var(--ink); border: 1px solid var(--line); font-weight: 600; }
   @media (max-width: 520px) { .quiz { flex-direction: column; align-items: stretch; text-align: center; } .quiz .qtext { font-size: 14px; } }
-  .bawrap.isfs .quiz { margin: 0; border-radius: 0; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  /* En plein écran, la question passe en haut : le bas de l'écran est souvent couvert par un message du téléphone */
+  .bawrap.isfs .quiz { order: -1; margin: 0; border-radius: 0; padding-top: max(10px, env(safe-area-inset-top)); }
+  .bawrap.isfs:has(.quiz) .ba-labels { padding-top: 8px; }
   body.embed .quiz { margin: 0; border-radius: 0; padding: 6px 10px; height: 52px; box-sizing: border-box; }
   body.embed .quiz .qtext { font-size: 13.5px; }
   body.embed .quiz button { padding: 7px 11px; font-size: 13px; }
