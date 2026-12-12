@@ -1571,12 +1571,17 @@
       map.z = z; mapRender(); return true;
     }
     const rel = (cx, cy) => { const r = box.getBoundingClientRect(); return [cx - r.left - r.width / 2, cy - r.top - r.height / 2, cx - r.left, cy - r.top]; };
+    let wheelAcc = 0;
     box.addEventListener("wheel", e => {
-      if (map.x === null) return;
+      // Molette, Ctrl + molette ou pincement du pavé tactile : on zoome la carte, jamais la page
       e.preventDefault();
+      if (map.x === null) return;
+      wheelAcc += e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
       const now = Date.now();
-      if (now - wheelAt < 220 || Math.abs(e.deltaY) < 1) return;   // un cran à la fois
+      if (now - wheelAt < 220 || Math.abs(wheelAcc) < 30) return;   // un cran à la fois
       wheelAt = now;
+      e = { clientX: e.clientX, clientY: e.clientY, deltaY: wheelAcc };
+      wheelAcc = 0;
       const [ox, oy, px, py] = rel(e.clientX, e.clientY);
       const z = map.z + (e.deltaY > 0 ? 1 : -1);
       const before = map.z;
