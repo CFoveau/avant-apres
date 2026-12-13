@@ -749,6 +749,8 @@
     let pos = 50;
     // Étiquette masquée quand son côté devient trop étroit pour qu'elle reste lisible
     const [labL, labR] = labels.querySelectorAll(".lab");
+    const swap = layers.length <= 2;
+    labels.classList.toggle("swap", swap);
     // Chaque étiquette se place contre la barre, du côté de son image ; trop près d'un bord, elle reste calée au bord
     const squeeze = () => {
       if (horiz) return;
@@ -756,14 +758,20 @@
       const x = W * pos / 100, M = 6, G = 8;
       const cap = Math.max(40, (W - 3 * M) / 2) + "px";
       labL.style.maxWidth = labR.style.maxWidth = cap;
-      const wl = labL.offsetWidth, wr = labR.offsetWidth;
+      // Deux images : l'étiquette de chaque image se place du côté vers lequel on tire la barre pour la découvrir
+      // (image 1 à droite de la barre « ◀ », image 2 à gauche « ▶ »), flèche collée à la barre. Avec des menus de couches : ordre normal.
+      const A = swap ? labR : labL, B = swap ? labL : labR;
+      // Place qui manque d'un côté : l'étiquette se raccourcit (…) avant de se caler au bord
+      const room = [x - G - M, W - M - x - G];
+      [A, B].forEach((E, i) => { if (E.offsetWidth > room[i] && room[i] >= 70) E.style.maxWidth = room[i] + "px"; });
+      const wl = A.offsetWidth, wr = B.offsetWidth;
       let l = x - G - wl, r = x + G;
       const eL = l < M, eR = r + wr > W - M;
       if (eL) l = M;
       if (eR) r = W - M - wr;
       if (l + wl + G > r) { if (eL) r = l + wl + G; else l = r - G - wl; }   // les deux étiquettes ne se chevauchent jamais
-      labL.style.left = l + "px"; labR.style.left = r + "px";
-      labL.classList.toggle("edge", eL); labR.classList.toggle("edge", eR);
+      A.style.left = l + "px"; B.style.left = r + "px";
+      A.classList.toggle("edge", eL); B.classList.toggle("edge", eR);
     };
     if (window.ResizeObserver) new ResizeObserver(() => squeeze()).observe(labels);   // plein écran, rotation, fenêtre redimensionnée
     else window.addEventListener("resize", () => squeeze());
