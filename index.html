@@ -79,8 +79,9 @@
   .ba-labels.horiz .lab.l { right: auto; left: 8px; max-width: calc(50% - 12px); }
   .ba-labels.horiz .lab.r { left: auto; right: 8px; max-width: calc(50% - 12px); }
   .ba-labels .lab.edge .tag { background-color: #4a4a4a; }
-  .ba-labels:not(.horiz) .lab.l::before { content: "◀"; font-size: 10px; }
-  .ba-labels:not(.horiz) .lab.r::after { content: "▶"; font-size: 10px; }
+  /* Flèches collées à la barre : « Début ▶ | ◀ Fin » = sens dans lequel tirer la barre pour découvrir chaque image */
+  .ba-labels:not(.horiz) .lab.l::after { content: "▶"; font-size: 10px; }
+  .ba-labels:not(.horiz) .lab.r::before { content: "◀"; font-size: 10px; }
   .ba-labels.horiz .lab.l::after { content: "▲"; font-size: 10px; }
   .ba-labels.horiz .lab.r::before { content: "▼"; font-size: 10px; }
   .ba-labels .tag { display: inline-block; padding: 4px 9px; font-size: 12px; font-weight: 700; letter-spacing: .03em; line-height: 1.2; min-width: 0;
@@ -749,8 +750,7 @@
     let pos = 50;
     // Étiquette masquée quand son côté devient trop étroit pour qu'elle reste lisible
     const [labL, labR] = labels.querySelectorAll(".lab");
-    const swap = layers.length <= 2;
-    labels.classList.toggle("swap", swap);
+    const swap = false;   // image 1 à gauche de la barre, image 2 à droite ; les flèches, collées à la barre, indiquent le sens à tirer
     // Chaque étiquette se place contre la barre, du côté de son image ; trop près d'un bord, elle reste calée au bord
     const squeeze = () => {
       if (horiz) return;
@@ -758,8 +758,6 @@
       const x = W * pos / 100, M = 6, G = 8;
       const cap = Math.max(40, (W - 3 * M) / 2) + "px";
       labL.style.maxWidth = labR.style.maxWidth = cap;
-      // Deux images : l'étiquette de chaque image se place du côté vers lequel on tire la barre pour la découvrir
-      // (image 1 à droite de la barre « ◀ », image 2 à gauche « ▶ »), flèche collée à la barre. Avec des menus de couches : ordre normal.
       const A = swap ? labR : labL, B = swap ? labL : labR;
       // Place qui manque d'un côté : l'étiquette se raccourcit (…) avant de se caler au bord
       const room = [x - G - M, W - M - x - G];
