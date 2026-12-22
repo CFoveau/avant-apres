@@ -596,7 +596,6 @@
     <p id="previewDesc" class="desc"></p>
     <div class="btns">
       <button id="saveBtn" class="primary" disabled>Enregistrer la comparaison</button>
-      <button id="newBtn">Nouvelle</button>
     </div>
     <div id="saveMsg" class="msg"></div>
   </section>
@@ -1681,7 +1680,6 @@
     setMsg($("saveMsg"), "");
     render();
   }
-  $("newBtn").addEventListener("click", resetForm);
 
   function edit(item) {
     if (location.hash !== "#nouvelle") location.hash = "#nouvelle";
@@ -1787,10 +1785,11 @@
   const TOUR = 40075017;   // largeur du monde entier dans la projection des cartes
   const MAP_WM = [10000, 20000, 50000, 100000, 200000, 500000, 1e6, 2e6, 5e6, 1e7, 2e7, 4e7];
   let MAP_W = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000];   // largeur au sol, en mètres
-  const map = { x: null, y: null, z: 3, name: "" };
+  const map = { x: null, y: null, z: 3, w: 0, name: "" };
   const R_EARTH = 6378137;
   const merc = (lon, lat) => [R_EARTH * lon * Math.PI / 180, R_EARTH * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
-  const mapMercW = () => { const w = MAP_W[map.z] / Math.cos(2 * Math.atan(Math.exp(map.y / R_EARTH)) - Math.PI / 2); return monde ? (map.z === MAP_W.length - 1 ? TOUR : Math.min(w, TOUR)) : w; };
+  const largeur = () => map.w || MAP_W[map.z];   // map.w : largeur particulière d'une comparaison rouverte (catalogue, exemples), gardée jusqu'au prochain zoom
+  const mapMercW = () => { const w = largeur() / Math.cos(2 * Math.atan(Math.exp(map.y / R_EARTH)) - Math.PI / 2); return monde ? (!map.w && map.z === MAP_W.length - 1 ? TOUR : Math.min(w, TOUR)) : w; };
   function mapEntier() { if (monde && map.z === MAP_W.length - 1) { map.x = 0; map.y = 2.5e6; } }   // au dernier cran, tous les continents sont visibles
   function mapClamp() {   // la vue ne sort pas de la carte du monde
     if (!monde || map.x === null) return;
@@ -1801,7 +1800,7 @@
   }
   function mapBbox() { const hw = mapMercW() / 2, hh = hw / 1.6; return [map.x - hw, map.y - hh, map.x + hw, map.y + hh].map(v => Math.max(-20037508, Math.min(20037508, Math.round(v)))).join(","); }
   const mapUrl = (L, w, h) => `${L.u}&BBOX=${mapBbox()}&WIDTH=${w}&HEIGHT=${h}${/\/export\?/.test(L.u) ? `&size=${w},${h}` : ""}`;   // size : serveurs ArcGIS (NOAA)
-  const fmtW = m => m >= 4e7 ? "monde entier" : m >= 1000 ? `${(m / 1000).toLocaleString("fr-FR")} km` : `${m} m`;
+  const fmtW = m => m >= 4e7 ? "monde entier" : m >= 1000 ? `${(m / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km` : `${Math.round(m)} m`;
   function mapRender() {
     mapClamp();
     const ok = map.x !== null;
@@ -1812,7 +1811,7 @@
       img.onload = () => { img.style.transform = ""; img.style.transformOrigin = ""; };
       img.src = mapUrl(MAP_LAYERS.find(L => L.k === (monde ? "ws16" : "o")), 800, 500);
       clearTimeout(mapThumbT); mapThumbT = setTimeout(mapThumbs, 500);
-      $("mapScale").textContent = `Largeur : ${fmtW(MAP_W[map.z])}`;
+      $("mapScale").textContent = `Largeur : ${fmtW(largeur())}`;
     }
     $("mapIn").disabled = !ok || map.z === 0;
     $("mapOut").disabled = !ok || map.z === MAP_W.length - 1;
@@ -1823,7 +1822,7 @@
   }
   let mapThumbT;
   function mapRange() {   // une couche illisible à cette largeur est mise de côté, et retrouve sa coche au bon cadrage
-    const w = MAP_W[map.z];
+    const w = largeur();
     $("mapLayers").querySelectorAll("input").forEach(i => { const L = MAP_LAYERS.find(z => z.k === i.value); i.disabled = !deZone(L) || map.x !== null && (w < (L.mn || 0) || w > (L.mx || Infinity)); });
     mapCounts();
   }
@@ -1833,7 +1832,7 @@
       const L = MAP_LAYERS.find(z => z.k === lab.dataset.k);
       if (!deZone(L)) return;
       let im = lab.querySelector("img");
-      const w = MAP_W[map.z], msg = w < (L.mn || 0) ? `Dézoomez : visible à partir de ${fmtW(L.mn)} de large` : w > (L.mx || Infinity) ? `Zoomez : visible jusqu'à ${fmtW(L.mx)} de large` : "";
+      const w = largeur(), msg = w < (L.mn || 0) ? `Dézoomez : visible à partir de ${fmtW(L.mn)} de large` : w > (L.mx || Infinity) ? `Zoomez : visible jusqu'à ${fmtW(L.mx)} de large` : "";
       lab.classList.toggle("off", !!msg);
       const th = lab.querySelector(".th"); th.dataset.m = msg; th.classList.remove("ok", "ko");
       if (msg) { if (im) { im.hidden = true; im.removeAttribute("src"); } th.classList.remove("ld"); th.style.background = ""; return; }
@@ -1891,7 +1890,7 @@
     if ($("mapLayers").querySelectorAll("input:checked:not(:disabled)").length > 6) { e.target.checked = false; mapRender(); setMsg($("mapMsg"), "Six couches au maximum : retirez-en une pour en ajouter une autre.", "warn"); return; }
     mapRender();
   });
-  const zones = [null, { x: 0, y: 2.5e6, z: MAP_WM.length - 1, name: "Monde", tab: "wr", q: "", res: [] }];
+  const zones = [null, { x: 0, y: 2.5e6, z: MAP_WM.length - 1, w: 0, name: "Monde", tab: "wr", q: "", res: [] }];
   const MAP_W_FR = MAP_W;
   function mapZone(m) {
     if (m === monde) return;
@@ -1946,13 +1945,11 @@
   function editMap() {
     const c = readForm(), m = fromMap(c); if (!m) return;
     const [x0, y0, x1, y1] = m.box, vue = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
-    const avant = { ...map }, zone = monde;
     mapZone(m.w);
-    const ici = { ...map };
-    Object.assign(map, vue);
+    Object.assign(map, vue, { w: 0 });
     let best = 0, ecart = Infinity;
-    MAP_W.forEach((_, z) => { map.z = z; const d = Math.abs(mapMercW() / (x1 - x0) - 1); if (d <= ecart + 1e-9) { ecart = d; best = z; } });
-    if (ecart > 0.03) { Object.assign(map, ici); mapZone(zone); Object.assign(map, avant); return; }   // cadrage fait à la main : on garde le formulaire
+    MAP_W.forEach((_, z) => { map.z = z; const d = Math.abs(Math.log(mapMercW() / (x1 - x0))); if (d <= ecart + 1e-9) { ecart = d; best = z; } });
+    if (ecart > 0.005) map.w = (x1 - x0) * Math.cos(2 * Math.atan(Math.exp(vue.y / R_EARTH)) - Math.PI / 2);   // cadrage hors des crans habituels : on le garde tel quel
     map.z = best; map.name = c.t || map.name;
     $("mapQ").value = ""; $("mapRes").textContent = "";
     $("mapLayers").querySelectorAll("input").forEach(i => { const L = MAP_LAYERS.find(z => z.k === i.value); if (deZone(L)) i.checked = m.layers.includes(L); });
@@ -1966,9 +1963,9 @@
     $("mapGo").textContent = m ? "Mettre à jour la comparaison" : "Remplir la comparaison";
      $("mapDlg").showModal(); mapRender(); if (map.x === null) $("mapQ").focus(); }
   $("newChoice").addEventListener("click", e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); $("modeDlg").showModal(); });
-  // Nouvelle comparaison : si le formulaire contenait une comparaison en cours de modification, on repart d'un formulaire vide
-  $("modeManual").addEventListener("click", () => { $("modeDlg").close(); if (editingId) resetForm(); });
-  $("modeMap").addEventListener("click", e => { e.preventDefault(); $("modeDlg").close(); if (editingId || fromMap(readForm())) resetForm(); location.hash = "#nouvelle"; openMap(); });
+  // Nouvelle comparaison : on repart toujours d'un formulaire vide
+  $("modeManual").addEventListener("click", () => { $("modeDlg").close(); resetForm(); });
+  $("modeMap").addEventListener("click", e => { e.preventDefault(); $("modeDlg").close(); resetForm(); location.hash = "#nouvelle"; openMap(); });
   $("mapForm").addEventListener("submit", async e => {
     e.preventDefault();
     const q = $("mapQ").value.trim();
@@ -1988,7 +1985,7 @@
           b.onclick = () => {
             [map.x, map.y] = "x" in x ? [x.x, x.y] : merc(x.lon, Math.max(-80, Math.min(80, x.lat)));
             const z = MAP_WM.findIndex(w => w >= Math.max(50000, x.w * 1.05));
-            map.z = z < 0 ? MAP_WM.length - 1 : z; map.name = x.name;
+            map.z = z < 0 ? MAP_WM.length - 1 : z; map.w = 0; map.name = x.name;
             bs.forEach(o => o.classList.toggle("on", o === b));
             mapRender();
           };
@@ -2021,8 +2018,8 @@
       });
     } catch { if (monde) zones[0].res = []; else box.textContent = "La recherche de lieu ne répond pas. Vérifiez la connexion, puis réessayez."; }
   });
-  $("mapIn").addEventListener("click", () => { if (map.z > 0) { map.z--; mapRender(); } });
-  $("mapOut").addEventListener("click", () => { if (map.z < MAP_W.length - 1) { map.z++; mapEntier(); mapRender(); } });
+  $("mapIn").addEventListener("click", () => { if (map.z > 0) { map.z--; map.w = 0; mapRender(); } });
+  $("mapOut").addEventListener("click", () => { if (map.z < MAP_W.length - 1) { map.z++; map.w = 0; mapEntier(); mapRender(); } });
   {
     let drag = null, pinch = null, wheelAt = 0;
     const box = $("mapBox"), img = $("mapImg");
@@ -2031,9 +2028,9 @@
     function zoomAt(z, ox, oy) {
       z = Math.max(0, Math.min(MAP_W.length - 1, z));
       if (z === map.z) return false;
-      const w0 = mapMercW(), z0 = map.z, k = w0 / box.clientWidth;
-      map.z = z;
-      const f = monde ? mapMercW() / w0 : MAP_W[z] / MAP_W[z0];
+      const w0 = mapMercW(), l0 = largeur(), k = w0 / box.clientWidth;
+      map.z = z; map.w = 0;
+      const f = monde ? mapMercW() / w0 : MAP_W[z] / l0;
       map.x += ox * k * (1 - f); map.y -= oy * k * (1 - f);
       mapEntier(); mapRender(); return true;
     }
