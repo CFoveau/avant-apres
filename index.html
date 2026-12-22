@@ -1904,7 +1904,7 @@
       const p = x.display_name.split(",").map(t => t.trim()), lat = +x.lat, lon = +x.lon, [s, n, o, e] = x.boundingbox.map(Number);
       // Cadrage sur toute l'étendue ; mais si des îles lointaines la décentrent (France, Chili, Pays-Bas…), on reste autour du lieu principal
       const [px, py] = merc(lon, lat), [x0, y0] = merc(o, Math.max(-84, s)), [x1, y1] = merc(e, Math.min(84, n));
-      const axe = (c, d, f) => { const t = (c - d) / (f - d); return t > 0.25 && t < 0.75 ? [(d + f) / 2, f - d] : [c, 2.6 * Math.min(c - d, f - c)]; };
+      const axe = (c, d, f) => { const t = (c - d) / (f - d); return t > 0.25 && t < 0.75 ? [(d + f) / 2, f - d] : [c, 2.2 * Math.min(c - d, f - c)]; };
       const [cy, h] = axe(py, y0, y1), [cx, l] = e - o > 180 ? [px, 0] : axe(px, x0, x1);
       const w = Math.max(l, h * 1.6) * Math.cos(lat * Math.PI / 180);
       return { lat, lon, x: cx, y: cy, w, name: p[0], txt: p.length > 1 ? `${p[0]} (${p[p.length - 1]})` : p[0], imp: x.importance };
