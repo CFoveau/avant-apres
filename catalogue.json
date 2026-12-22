@@ -399,6 +399,59 @@
    "cb": "Illustration : Comparo"
   },
   {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "SVT",
+    "Géographie"
+   ],
+   "t": "Le mont Saint Helens avant et après l'éruption de 1980",
+   "d": "Le volcan (État de Washington, États-Unis) vu de la même crête, à environ 10 km au nord-ouest : le 17 mai 1980, veille de l'éruption, puis le 10 septembre 1980. Le flanc nord s'est effondré et l'explosion a ouvert un cratère en fer à cheval. Le sommet est passé de 2 950 m à 2 550 m environ, et la forêt a disparu sous les dépôts.",
+   "credit": "Photos : Harry Glicken, USGS, domaine public. Images recadrées et superposées pour Comparo.",
+   "la": "17 mai 1980",
+   "lb": "10 septembre 1980",
+   "a": "saint-helens-avant.jpg",
+   "b": "saint-helens-apres.jpg",
+   "ca": "Photo : H. Glicken, USGS",
+   "cb": "Photo : H. Glicken, USGS",
+   "h": 1042,
+   "w": 1600
+  },
+  {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "Physique-chimie",
+    "SVT"
+   ],
+   "t": "Mars : la glace qui disparaît sous les yeux de Phoenix",
+   "d": "La tranchée « Dodo-Goldilocks » creusée par la sonde Phoenix, photographiée à quatre jours d'écart, aux jours martiens (« sols ») 20 et 24 de la mission, en juin 2008. Dans l'ombre, en bas à gauche, des morceaux clairs gros comme des dés ont disparu (agrandissement à droite). C'était de la glace d'eau : elle s'est sublimée, passant directement de l'état solide à l'état de gaz. Du sel, lui, serait resté.",
+   "credit": "Images : NASA/JPL-Caltech/University of Arizona/Texas A&M University, domaine public. Montage, échelle et cadres jaunes : Comparo.",
+   "la": "Sol 20",
+   "lb": "Sol 24",
+   "a": "phoenix-glace-sol20.jpg",
+   "b": "phoenix-glace-sol24.jpg",
+   "ca": "NASA/JPL-Caltech/Univ. of Arizona/Texas A&M",
+   "cb": "NASA/JPL-Caltech/Univ. of Arizona/Texas A&M",
+   "h": 992,
+   "w": 1483
+  },
+  {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "Histoire des arts"
+   ],
+   "t": "La Liseuse à la fenêtre de Vermeer : le Cupidon retrouvé",
+   "d": "Le tableau de Johannes Vermeer (vers 1657-1659, Dresde) avant et après sa restauration, achevée en 2021. Une radiographie avait révélé dès 1979 un Cupidon caché sur le mur du fond. Les analyses ont montré qu'il avait été recouvert par une autre main, des décennies après la mort du peintre : les restaurateurs ont donc retiré ce repeint, et les vernis jaunis.",
+   "credit": "Tableau : Johannes Vermeer, Gemäldegalerie Alte Meister, Dresde, domaine public. Reproductions : Google Art Project (avant) ; Wolfgang Kreische, SKD (après), via Wikimedia Commons. Recadrées et superposées pour Comparo.",
+   "la": "Avant restauration",
+   "lb": "Après restauration",
+   "a": "liseuse-avant.jpg",
+   "b": "liseuse-apres.jpg",
+   "ca": "Vermeer, domaine public · Google Art Project",
+   "cb": "Vermeer, domaine public · photo W. Kreische, SKD",
+   "h": 1230,
+   "w": 1845
+  },
+  {
    "cat": "Deux regards sur la même image",
    "a": "histologie-brute.jpg",
    "b": "histologie-noyaux.jpg",
@@ -488,6 +541,23 @@
    "cb": "Copernicus Sentinel-2 (ESA), 2024 · pixellisation Comparo"
   },
   {
+   "cat": "Deux regards sur la même image",
+   "m": [
+    "Physique-chimie"
+   ],
+   "t": "Les Piliers de la Création vus par Hubble et par James Webb",
+   "d": "Des colonnes de gaz et de poussière où naissent des étoiles, dans la nébuleuse de l'Aigle, à environ 6 500 années-lumière. En lumière visible (Hubble, 2014), la poussière est opaque. Dans le proche infrarouge (James Webb, 2022), elle devient en partie transparente et de nombreuses étoiles apparaissent, dont de très jeunes, en rouge. Les couleurs sont attribuées lors du traitement des images ; les coins noirs sont hors du champ de James Webb.",
+   "credit": "Images : NASA, ESA, CSA, STScI ; J. DePasquale, A. Koekemoer, A. Pagan (STScI), licence CC BY 4.0 (ESA/Webb). Recadrées pour Comparo.",
+   "la": "Hubble (visible)",
+   "lb": "James Webb (infrarouge)",
+   "a": "piliers-hubble.jpg",
+   "b": "piliers-webb.jpg",
+   "ca": "NASA, ESA, CSA, STScI · CC BY 4.0",
+   "cb": "NASA, ESA, CSA, STScI · CC BY 4.0",
+   "h": 1547,
+   "w": 1600
+  },
+  {
    "cat": "Plusieurs couches d'un même lieu",
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "b": "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOLOGIE&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
@@ -527,6 +597,35 @@
    ],
    "ca": "© IGN – Géoplateforme",
    "cb": "© BRGM"
+  },
+  {
+   "cat": "Plusieurs couches d'un même lieu",
+   "m": [
+    "Histoire des arts"
+   ],
+   "t": "Monet : la cathédrale de Rouen sous quatre lumières",
+   "d": "Claude Monet a peint près de trente fois la façade de la cathédrale de Rouen, en 1892 et 1893, avant de terminer les toiles dans son atelier de Giverny. Le motif change à peine : le vrai sujet est la lumière, selon l'heure et le temps. Choisissez les deux tableaux à comparer avec les menus sur les étiquettes. Les toiles, de formats un peu différents, ont été recadrées et ajustées pour se superposer.",
+   "credit": "Tableaux : Claude Monet, domaine public. Musée d'Orsay, Paris (soleil matinal, plein soleil, temps gris) et National Gallery of Art, Washington (façade ouest, 1894). Reproductions via Wikimedia Commons.",
+   "la": "Soleil matinal",
+   "lb": "Plein soleil",
+   "a": "monet-rouen-matin.jpg",
+   "b": "monet-rouen-soleil.jpg",
+   "ca": "Monet, musée d'Orsay",
+   "cb": "Monet, musée d'Orsay",
+   "x": [
+    {
+     "u": "monet-rouen-gris.jpg",
+     "l": "Temps gris",
+     "c": "Monet, musée d'Orsay"
+    },
+    {
+     "u": "monet-rouen-facade.jpg",
+     "l": "Façade ouest, 1894",
+     "c": "Monet, National Gallery of Art, Washington"
+    }
+   ],
+   "h": 1319,
+   "w": 1978
   }
  ]
 }
