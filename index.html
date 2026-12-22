@@ -142,6 +142,7 @@
   .ba .carte > img:not(.fond) { position: relative; }
   .ba .fond { position: absolute; inset: 0; }
   .ba .mix > img:not(.fond) { mix-blend-mode: multiply; }
+  .ba .mix > .fond { filter: grayscale(1) brightness(1.08); }   /* plan en gris : les couleurs restent celles de la légende */
   .ba .legbtn { position: absolute; left: 10px; bottom: 10px; height: 38px; padding: 0 12px; border: 0; border-radius: 8px; background: rgba(0,0,0,.55); color: #fff;
                 font: 600 13px system-ui, sans-serif; cursor: pointer; z-index: 4; display: none; }
   .ba .legbtn:hover { background: rgba(0,0,0,.75); }
@@ -289,6 +290,7 @@
   .maplayers .th { position: relative; aspect-ratio: 16 / 10; background: #f1f5f9; }
   .maplayers .th::before { content: "Pas d'image à cet endroit"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; color: #94a3b8; text-align: center; padding: 6px; }
   .maplayers .th.ld::before { content: "Chargement…"; }
+  .maplayers .th.ok::before { content: none; }
   .maplayers label.off { cursor: not-allowed; opacity: .65; }
   .maplayers label.off .th::before { content: attr(data-m); }
   .maplayers .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -1714,9 +1716,9 @@
       let im = lab.querySelector("img");
       const w = MAP_W[map.z], msg = w < (L.mn || 0) ? `Dézoomez : visible à partir de ${fmtW(L.mn)} de large` : w > (L.mx || Infinity) ? `Zoomez : visible jusqu'à ${fmtW(L.mx)} de large` : "";
       lab.classList.toggle("off", !!msg);
-      const th = lab.querySelector(".th"); th.dataset.m = msg;
+      const th = lab.querySelector(".th"); th.dataset.m = msg; th.classList.remove("ok");
       if (msg) { if (im) { im.hidden = true; im.removeAttribute("src"); } th.classList.remove("ld"); th.style.background = ""; return; }
-      if (!im) { im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.onerror = () => { im.hidden = true; im.parentNode.classList.remove("ld"); }; im.onload = () => im.parentNode.classList.remove("ld"); lab.querySelector(".th").appendChild(im); }
+      if (!im) { im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.onerror = () => { im.hidden = true; im.parentNode.classList.remove("ld"); }; im.onload = () => { im.parentNode.classList.remove("ld"); im.parentNode.classList.add("ok"); }; lab.querySelector(".th").appendChild(im); }
       im.hidden = false; im.parentNode.classList.add("ld");
       const u = mapUrl(L, L.tw || 320, L.tw ? L.tw / 1.6 : 200), f = fondUrl(mapUrl(L, 320, 200));
       th.style.background = f ? `#fff url("${f}") center / cover` : "";
