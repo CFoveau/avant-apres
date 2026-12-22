@@ -87,7 +87,7 @@ Vos comparaisons enregistrées sont gardées dans le navigateur : ouvrez Comparo
 **Comparer**
 - Barre **verticale ou horizontale**, position de départ réglable de 0 à 100 %.
 - **Transparence** : un curseur fait apparaître peu à peu une image sur l'autre. À choisir à la création, ou à tout moment avec le bouton aux deux cercles, sur l'image ; le même bouton ramène la barre.
-- **Deux modes de création** : *manuelle* avec vos propres images, ou *automatique à partir d'une carte* : tapez un lieu en France, cadrez, choisissez de 2 à 6 couches IGN ou BRGM grâce à leurs vignettes : photos aériennes (huit périodes de 1950-1965 à aujourd'hui, infrarouge), cartes (Cassini, état-major, carte IGN des années 1950, plan IGN), relief et géologie (cartes géologiques au 1/50 000, 1/250 000 et 1/1 000 000, relief ombré, LiDAR HD). Liens, étiquettes et crédits se remplissent tout seuls.
+- **Deux modes de création** : *manuelle* avec vos propres images, ou *automatique à partir d'une carte* : tapez un lieu en France, cadrez, choisissez de 2 à 6 couches grâce à leurs vignettes, rangées en huit familles (photos aériennes, cartes et histoire, relief et sols, géologie, séismes, risques, forêts et nature, occupation du sol) : photos aériennes (huit périodes de 1950-1965 à aujourd'hui, infrarouge), cartes (Cassini, état-major, carte IGN des années 1950, plan IGN), relief et géologie (cartes géologiques au 1/50 000, 1/250 000 et 1/1 000 000, relief ombré, LiDAR HD, types de roches, sols, patrimoine géologique), séismes et risques (séismes historiques, intensité maximale, zonage sismique, inondations, nappes, argiles, mouvements de terrain, cavités, radon), forêts et milieux naturels (types de forêt, forêts anciennes, zones humides, ZNIEFF, Natura 2000), occupation du sol et population (1990, 2018, couverture détaillée, parcelles agricoles, densité). Les couches thématiques sont posées sur le plan IGN et un bouton **Légende** explique leurs couleurs. Liens, étiquettes et crédits se remplissent tout seuls.
 - **Jusqu'à 6 images** : un menu sur chaque étiquette choisit les deux images comparées (photo aérienne, carte géologique, carte de Cassini…).
 - **Étiquettes** libres dans une bande au-dessus de l'image : chacune suit la barre, du côté de son image, avec une flèche collée à la barre qui indique dans quel sens la tirer pour la découvrir (Début ▶ | ◀ Fin) ; un clic sur une étiquette affiche son image en entier. **Crédit facultatif** par image, affiché en petit dans un coin.
 - **Vérification des tailles** : l'outil signale si les images n'ont pas les mêmes dimensions.
@@ -136,7 +136,7 @@ Les photos HEIC de l'iPhone ne s'affichent pas dans la plupart des navigateurs :
 
 ## Obtenir deux images de même taille
 
-Pour un lieu en France, le mode **Automatique, à partir d'une carte** fournit directement des images IGN ou BRGM de même taille et de même cadrage. Pour vos propres images, l'astuce la plus simple : faire les deux captures d'écran **sans toucher à la fenêtre ni au zoom** entre les deux (Windows : `Win + Maj + S` ; Mac : `Cmd + Maj + 4`). Elles ont alors la même taille et le même cadrage.
+Pour un lieu en France, le mode **Automatique, à partir d'une carte** fournit directement des images de même taille et de même cadrage. Pour vos propres images, l'astuce la plus simple : faire les deux captures d'écran **sans toucher à la fenêtre ni au zoom** entre les deux (Windows : `Win + Maj + S` ; Mac : `Cmd + Maj + 4`). Elles ont alors la même taille et le même cadrage.
 
 Sources utiles : [IGN Remonter le temps](https://remonterletemps.ign.fr), [Géoportail](https://geoportail.gouv.fr), Google Earth Pro (images historiques), [Copernicus Browser](https://browser.dataspace.copernicus.eu), [NASA Earth Observatory](https://earthobservatory.nasa.gov).
 
@@ -194,6 +194,7 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 - **Fond d'œil** : Mikael Häggström, domaine public (CC0), via Wikimedia Commons. Canal vert : traitement scikit-image.
 - **Coupe de côlon** (immunohistochimie) : Center for Microscopy And Molecular Imaging (CMMI), sans restriction de droits connue, via scikit-image.
 - **Cartes et photos aériennes** : IGN / Géoplateforme (orthophotos actuelles et 1950-1965, plan IGN, carte d'état-major, carte de Cassini BnF / IGN) et BRGM (carte géologique), Licence Ouverte Etalab, affichées en direct depuis les serveurs WMS publics.
+- **Couches thématiques** : SisFrance (BRGM, EDF, IRSN), Géorisques, BRGM, Gis Sol / INRAE, INPN / PatriNat, OFB, CORINE Land Cover (SDES / Copernicus), CoSIA et inventaire forestier (IGN), RPG (ministère de l'Agriculture), Insee. Elles sont proposées pour l'étude en classe et ne remplacent pas un document officiel sur les risques.
 - **Bassin d'Arcachon** (paysage annoté et pixels) : Copernicus Sentinel-2 (ESA), 10 août 2024, données libres modifiées.
 - **Graphique, figure de Pythagore et expérience de chimie** : illustrations réalisées pour Comparo, libres de droits.
 
