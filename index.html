@@ -1775,6 +1775,7 @@
   const R_EARTH = 6378137;
   const merc = (lon, lat) => [R_EARTH * lon * Math.PI / 180, R_EARTH * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
   const mapMercW = () => { const w = MAP_W[map.z] / Math.cos(2 * Math.atan(Math.exp(map.y / R_EARTH)) - Math.PI / 2); return monde ? (map.z === MAP_W.length - 1 ? TOUR : Math.min(w, TOUR)) : w; };
+  function mapEntier() { if (monde && map.z === MAP_W.length - 1) { map.x = 0; map.y = 2.5e6; } }   // au dernier cran, tous les continents sont visibles
   function mapClamp() {   // la vue ne sort pas de la carte du monde
     if (!monde || map.x === null) return;
     for (let i = 0; i < 3; i++) {   // la largeur dépend de la latitude : quelques passes suffisent
@@ -1782,7 +1783,7 @@
       map.x = Math.max(-mx, Math.min(mx, map.x)); map.y = Math.max(-my, Math.min(my, map.y));
     }
   }
-  function mapBbox() { const hw = mapMercW() / 2, hh = hw / 1.6; return [map.x - hw, map.y - hh, map.x + hw, map.y + hh].map(Math.round).join(","); }
+  function mapBbox() { const hw = mapMercW() / 2, hh = hw / 1.6; return [map.x - hw, map.y - hh, map.x + hw, map.y + hh].map(v => Math.max(-20037508, Math.min(20037508, Math.round(v)))).join(","); }
   const mapUrl = (L, w, h) => `${L.u}&BBOX=${mapBbox()}&WIDTH=${w}&HEIGHT=${h}${/\/export\?/.test(L.u) ? `&size=${w},${h}` : ""}`;   // size : serveurs ArcGIS (NOAA)
   const fmtW = m => m >= 4e7 ? "monde entier" : m >= 1000 ? `${(m / 1000).toLocaleString("fr-FR")} km` : `${m} m`;
   function mapRender() {
@@ -1904,7 +1905,7 @@
       const p = x.display_name.split(",").map(t => t.trim()), lat = +x.lat, lon = +x.lon, [s, n, o, e] = x.boundingbox.map(Number);
       // Cadrage sur toute l'étendue ; mais si des îles lointaines la décentrent (France, Chili, Pays-Bas…), on reste autour du lieu principal
       const [px, py] = merc(lon, lat), [x0, y0] = merc(o, Math.max(-84, s)), [x1, y1] = merc(e, Math.min(84, n));
-      const axe = (c, d, f) => { const t = (c - d) / (f - d); return t > 0.25 && t < 0.75 ? [(d + f) / 2, f - d] : [c, 2.2 * Math.min(c - d, f - c)]; };
+      const axe = (c, d, f) => { const t = (c - d) / (f - d); return t > 0.25 && t < 0.75 ? [(d + f) / 2, f - d] : [c, 2 * Math.min(c - d, f - c)]; };
       const [cy, h] = axe(py, y0, y1), [cx, l] = e - o > 180 ? [px, 0] : axe(px, x0, x1);
       const w = Math.max(l, h * 1.6) * Math.cos(lat * Math.PI / 180);
       return { lat, lon, x: cx, y: cy, w, name: p[0], txt: p.length > 1 ? `${p[0]} (${p[p.length - 1]})` : p[0], imp: x.importance };
@@ -1976,7 +1977,7 @@
     } catch { if (monde) zones[0].res = []; else box.textContent = "La recherche de lieu ne répond pas. Vérifiez la connexion, puis réessayez."; }
   });
   $("mapIn").addEventListener("click", () => { if (map.z > 0) { map.z--; mapRender(); } });
-  $("mapOut").addEventListener("click", () => { if (map.z < MAP_W.length - 1) { map.z++; mapRender(); } });
+  $("mapOut").addEventListener("click", () => { if (map.z < MAP_W.length - 1) { map.z++; mapEntier(); mapRender(); } });
   {
     let drag = null, pinch = null, wheelAt = 0;
     const box = $("mapBox"), img = $("mapImg");
@@ -1989,7 +1990,7 @@
       map.z = z;
       const f = monde ? mapMercW() / w0 : MAP_W[z] / MAP_W[z0];
       map.x += ox * k * (1 - f); map.y -= oy * k * (1 - f);
-      mapRender(); return true;
+      mapEntier(); mapRender(); return true;
     }
     const rel = (cx, cy) => { const r = box.getBoundingClientRect(); return [cx - r.left - r.width / 2, cy - r.top - r.height / 2, cx - r.left, cy - r.top]; };
     let wheelAcc = 0;
