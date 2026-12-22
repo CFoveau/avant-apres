@@ -397,6 +397,23 @@
   {
    "cat": "Deux regards sur la même image",
    "m": [
+    "SVT"
+   ],
+   "t": "Lame mince de granite au microscope polarisant : LPNA et LPA",
+   "d": "La même lame mince de granite porphyroïde (×100). En lumière polarisée non analysée (LPNA), le quartz est limpide, les feldspaths sont troubles car altérés et la biotite est brune. En lumière polarisée analysée (LPA), chaque minéral prend sa teinte de polarisation : quartz du blanc au noir, feldspaths gris, plagioclases rayés par leurs macles, biotite aux teintes vives. Les très grands cristaux de feldspath alcalin donnent au granite sa structure porphyroïde.",
+   "credit": "Photos : Laurentb64, CC BY-SA 4.0, via Wikimedia Commons.",
+   "la": "LPNA",
+   "lb": "LPA",
+   "a": "lame-granite-lpna.jpg",
+   "b": "lame-granite-lpa.jpg",
+   "w": 1280,
+   "h": 820,
+   "ca": "Photo : Laurentb64 (CC BY-SA 4.0)",
+   "cb": "Photo : Laurentb64 (CC BY-SA 4.0)"
+  },
+  {
+   "cat": "Deux regards sur la même image",
+   "m": [
     "SVT",
     "Géographie"
    ],
