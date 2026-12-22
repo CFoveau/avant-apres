@@ -273,6 +273,11 @@
   .mapedit { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: var(--muted); font-size: 14px; }
   .mapedit.hidden { display: none; }
   .mapzone { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 14px; }
+  .mapastre { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .mapastre.hidden { display: none; }
+  .mapastre button { padding: 8px 14px; font-size: 14px; }
+  .mapastre button[aria-checked=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .entier .mapbox, .entier .maplayers .th { aspect-ratio: 2 / 1; }   /* astre entier : 360° sur 180° */
   .mapzone span { color: var(--muted); font-size: 14px; }
   .mapres small { flex-basis: 100%; color: var(--muted); }
   .mapsearch { display: flex; gap: 8px; }
@@ -493,8 +498,9 @@
       <button type="button" data-close="mapDlg" aria-label="Fermer">✕</button>
     </div>
     <div class="dlg-b">
-      <div class="mapzone"><div class="seg" role="radiogroup" aria-label="Zone géographique"><label><input type="radio" name="mapZone" value="" checked>France</label><label><input type="radio" name="mapZone" value="1">Monde</label></div><span id="mapZoneTxt"></span></div>
+      <div class="mapzone"><div class="seg" role="radiogroup" aria-label="Zone géographique"><label><input type="radio" name="mapZone" value="" checked>France</label><label><input type="radio" name="mapZone" value="1">Monde</label><label><input type="radio" name="mapZone" value="2">Planètes</label></div><span id="mapZoneTxt"></span></div>
       <h3>1. Le lieu</h3>
+      <div class="mapastre hidden" id="mapAstre" role="radiogroup" aria-label="Astre"></div>
       <form class="mapsearch" id="mapForm"><input id="mapQ" type="search" placeholder="Ex. : puy de Dôme, Ault, Chamonix, 12 rue de la Paix Paris" aria-label="Lieu à chercher"><button type="submit">Chercher</button></form>
       <div class="mapres" id="mapRes"></div>
       <h3>2. Le cadrage</h3>
@@ -507,6 +513,7 @@
       <div class="mapfam" id="mapLayers"></div>
       <p style="font-size:12px" data-zone="">Couches publiques de l'IGN, du BRGM, de Géorisques, de l'INPN, du Gis Sol, de l'Insee et de leurs partenaires, pour la France métropolitaine. Les cartes thématiques sont posées sur le plan IGN, avec un bouton Légende dans la comparaison. Elles servent à l'étude en classe et ne remplacent pas un document officiel sur les risques. Les photos aériennes anciennes ne couvrent pas tout le territoire et mettent plus de temps à s'afficher ; la carte de Cassini est un document ancien au tracé approximatif.</p>
       <p style="font-size:12px" data-zone="1" hidden>Couches publiques de la NASA, de la NOAA, de GEBCO, de la CCGM (Commission de la carte géologique du monde) et d'EOX, à partir de données Copernicus et OpenStreetMap. Les cartes thématiques sont posées sur le relief mondial, avec un bouton Légende dans la comparaison. Les séismes et les volcans mettent quelques secondes à s'afficher. Sur une carte du monde entier, les régions proches des pôles paraissent beaucoup plus grandes qu'en réalité ; la largeur indiquée est celle du centre de la vue. L'image satellite 2025 est réservée à un usage non commercial.</p>
+      <p style="font-size:12px" data-zone="2" hidden>Couches publiques d'USGS Astrogeology (service géologique américain), à partir des données de la NASA, de la JAXA et de l'ESA. Seuls les astres qui ont au moins deux vues à comparer sont proposés. Les couleurs des altitudes sont celles des producteurs ; la légende indique seulement le plus bas et le plus haut. Sur une vue de l'astre entier, les régions proches des pôles sont très étirées ; la largeur indiquée est celle du centre de la vue.</p>
       <div class="mapbar"><div class="mapsel"><b id="mapNb"></b><span id="mapSel"></span></div><button type="button" class="primary" id="mapGo" disabled>Remplir la comparaison</button><p class="msg" id="mapMsg"></p></div>
     </div>
   </dialog>
@@ -763,6 +770,9 @@
   const LEG_NEIGE = degrade("f0f081 f0f089 f0f091 f0d285 f0d28d f0b482 f0b48a f0b491 f09686 f0968e f07a80 f08181 f08585 ff0000", ["1 %", "50 %", "100 % du sol enneigé"]);
   const LEG_NDVI = degrade("f1eced ddd5cc d1c0ab b09f8e ac8d74 965a46 96ba20 6eaa01 4e9400 338301 126e01 005a00 001800", ["sol nu", "peu dense", "végétation dense"]);
   const LEG_POP = degrade("fff2d1 ffe9c0 ffe0b0 fed59a fcc677 fab855 fba54a fc933f f97534 f35228 e83220 d21923 bd0026", ["moins de 1", "25", "500", "1 000 hab./km² et plus"]);
+  const LEG_ALTI_MARS = degrade("6a1fa8 2a2fd0 1f7fe8 20d8b0 30d820 e8f020 ffa020 e05030 8a4a40 ffffff", ["plus bas", "moyen", "plus haut"]);
+  const LEG_ALTI_LUNE = degrade("6a40b8 5a6fd0 48b0c8 40c090 70c040 c0c030 e07030 d84030", ["plus bas", "moyen", "plus haut"]);
+  const LEG_ALTI_VENUS = degrade("3a30a0 2a60b0 2f8f50 8a9a40 c06040 e07080 f8d8e8", ["plus bas", "moyen", "plus haut"]);
   const LEG_SOL = [["#218a21", "Forêt de conifères persistante"], ["#31cc31", "Forêt de feuillus persistante (dont tropicale)"], ["#98cc31", "Forêt de conifères caduque"], ["#96fa96", "Forêt de feuillus caduque"], ["#8dba8d", "Forêt mixte"], ["#ba8d8d", "Arbustes denses"], ["#f5deb3", "Arbustes clairsemés"], ["#daeb9d", "Savane boisée"], ["#ffd500", "Savane"], ["#f0b967", "Prairies"], ["#4783b5", "Zones humides"], ["#faef73", "Cultures"], ["#999356", "Cultures et végétation naturelle"], ["#ff0000", "Villes"], ["#ffffff", "Neige et glace"], ["#bfbfbd", "Sol nu, désert"], ["#86cae3", "Eau"]];
   const MAP_LAYERS = [   // dans l'ordre : la première couche cochée devient l'image 1
 { g: "c", k: "cassini", n: "Carte de Cassini", h: "XVIIIe siècle", l: "Carte de Cassini", c: "Carte de Cassini : BnF / IGN", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=BNF-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI&FORMAT=image/png" },
@@ -839,20 +849,43 @@
     { w: 1, g: "wv", k: "wsol2024", n: "Occupation du sol", h: "2024, forêts, savanes, cultures, déserts", l: "Occupation du sol 2024", c: "NASA EOSDIS GIBS / MODIS", mn: 200000, leg: LEG_SOL, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-01-01" },
     { w: 1, g: "wp", k: "wpop2000", n: "Densité de population", h: "2000", l: "Population 2000", c: "NASA EOSDIS GIBS / CIESIN GPWv4", bg: 1, mn: 200000, leg: LEG_POP, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GPW_Population_Density_2000&FORMAT=image/png&TRANSPARENT=TRUE" },
     { w: 1, g: "wp", k: "wpop2020", n: "Densité de population", h: "2020", l: "Population 2020", c: "NASA EOSDIS GIBS / CIESIN GPWv4", bg: 1, mn: 200000, leg: LEG_POP, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GPW_Population_Density_2020&FORMAT=image/png&TRANSPARENT=TRUE" },
+    // Planètes et lunes (w: 2, b : astre) : seulement les astres qui ont au moins deux vues différentes à comparer
+    { w: 2, b: "lune", g: "p-lune", k: "plro", n: "Photo de la Lune", h: "sonde LRO, depuis 2009", l: "Photo (LRO)", c: "USGS Astrogeology / NASA / GSFC / ASU", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/earth/moon_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=LROC_WAC&FORMAT=image/jpeg" },
+    { w: 2, b: "lune", g: "p-lune", k: "plola", n: "Altitudes", h: "du plus bas (violet) au plus haut (rouge)", l: "Altitudes", c: "USGS Astrogeology / NASA / GSFC", leg: LEG_ALTI_LUNE, on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/earth/moon_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=LOLA_color&FORMAT=image/jpeg" },
+    { w: 2, b: "lune", g: "p-lune", k: "pkag", n: "Photo très détaillée", h: "sonde japonaise Kaguya, 2007-2009", l: "Photo (Kaguya)", c: "USGS Astrogeology / JAXA", u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/earth/moon_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=KaguyaTC_Ortho&FORMAT=image/jpeg" },
+    { w: 2, b: "lune", g: "p-lune", k: "pclem", n: "Reflets du sol", h: "sonde Clementine, 1994 : mers sombres, sols clairs", l: "Reflets du sol (Clementine)", c: "USGS Astrogeology / NASA", u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/earth/moon_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=uv_v2&FORMAT=image/jpeg" },
+    { w: 2, b: "mars", g: "p-mars", k: "pviking", n: "Mars en couleurs", h: "sondes Viking, vers 1976-1980", l: "Mars en couleurs (Viking)", c: "USGS Astrogeology / NASA", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mars/mars_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MDIM21_color&FORMAT=image/jpeg" },
+    { w: 2, b: "mars", g: "p-mars", k: "pmola", n: "Altitudes", h: "des plaines du nord aux grands volcans", l: "Altitudes", c: "USGS Astrogeology / NASA / GSFC", leg: LEG_ALTI_MARS, on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mars/mars_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MOLA_color&FORMAT=image/jpeg" },
+    { w: 2, b: "mars", g: "p-mars", k: "pomb", n: "Relief ombré", h: "sans couleur, la forme du terrain", l: "Relief ombré", c: "USGS Astrogeology / ESA / DLR / NASA", u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mars/mars_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=HRSC_MOLA_Blend_Hillshade&FORMAT=image/jpeg" },
+    { w: 2, b: "mars", g: "p-mars", k: "pir", n: "Infrarouge, le jour", h: "sonde Mars Odyssey", l: "Infrarouge, jour", c: "USGS Astrogeology / NASA / ASU", u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mars/mars_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=THEMIS&FORMAT=image/jpeg" },
+    { w: 2, b: "mars", g: "p-mars", k: "pirn", n: "Infrarouge, la nuit", h: "sol rocheux plus clair ; manque aux pôles", l: "Infrarouge, nuit", c: "USGS Astrogeology / NASA / ASU", u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mars/mars_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=THEMIS_night&FORMAT=image/jpeg" },
+    { w: 2, b: "mercure", g: "p-mercure", k: "pmess", n: "Photo de Mercure", h: "sonde MESSENGER, 2011-2015", l: "Photo (MESSENGER)", c: "USGS Astrogeology / NASA / JHUAPL", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mercury/mercury_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MESSENGER&FORMAT=image/jpeg" },
+    { w: 2, b: "mercure", g: "p-mercure", k: "pmessc", n: "Couleurs accentuées", h: "fait ressortir les terrains différents", l: "Couleurs accentuées", c: "USGS Astrogeology / NASA / JHUAPL", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mercury/mercury_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MESSENGER_Color&FORMAT=image/jpeg" },
+    { w: 2, b: "mercure", g: "p-mercure", k: "pmar", n: "Photo ancienne", h: "sonde Mariner 10, 1974-1975, complétée par MESSENGER", l: "Photo (Mariner 10)", c: "USGS Astrogeology / NASA", u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mercury/mercury_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MARINER&FORMAT=image/jpeg" },
+    { w: 2, b: "venus", g: "p-venus", k: "pmagc", n: "Surface au radar, colorisée", h: "sonde Magellan, 1990-1994", l: "Radar colorisé", c: "USGS Astrogeology / NASA / JPL", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MAGELLAN_color&FORMAT=image/jpeg" },
+    { w: 2, b: "venus", g: "p-venus", k: "pmagt", n: "Altitudes", h: "bleu : bas, rose et blanc : haut", l: "Altitudes", c: "USGS Astrogeology / NASA / JPL", leg: LEG_ALTI_VENUS, on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MAGELLAN_topography&FORMAT=image/jpeg" },
+    { w: 2, b: "venus", g: "p-venus", k: "pmag", n: "Surface au radar", h: "plus détaillée ; bandes blanches sans données", l: "Radar", c: "USGS Astrogeology / NASA / JPL", u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MAGELLAN&FORMAT=image/jpeg" },
+    { w: 2, b: "titan", g: "p-titan", k: "ptit", n: "Titan en infrarouge", h: "sonde Cassini, à travers la brume", l: "Infrarouge (Cassini)", c: "USGS Astrogeology / NASA / JPL", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/saturn/titan_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=CASSINI&FORMAT=image/jpeg" },
+    { w: 2, b: "titan", g: "p-titan", k: "ptisar", n: "Titan au radar", h: "lacs d'hydrocarbures en noir ; blanc : pas de données", l: "Radar (Cassini)", c: "USGS Astrogeology / NASA / JPL", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/saturn/titan_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=Titan_HiSAR_Mosaic&FORMAT=image/jpeg" },
+    { w: 2, b: "pluton", g: "p-pluton", k: "pplu", n: "Photo de Pluton", h: "sonde New Horizons, 2015", l: "Photo (New Horizons)", c: "USGS Astrogeology / NASA / JHUAPL / SwRI", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&FORMAT=image/jpeg" },
+    { w: 2, b: "pluton", g: "p-pluton", k: "pplur", n: "Altitudes", h: "en noir : pas de données", l: "Altitudes", c: "USGS Astrogeology / NASA / JHUAPL / SwRI", leg: LEG_ALTI_LUNE, on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_ClrSHADE&FORMAT=image/jpeg" },
+    { w: 2, b: "charon", g: "p-charon", k: "pcha", n: "Photo de Charon", h: "sonde New Horizons, 2015", l: "Photo (New Horizons)", c: "USGS Astrogeology / NASA / JHUAPL / SwRI", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/charon_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=NEWHORIZONS_CHARON_MOSAIC&FORMAT=image/jpeg" },
+    { w: 2, b: "charon", g: "p-charon", k: "pchar", n: "Altitudes", h: "en noir : pas de données", l: "Altitudes", c: "USGS Astrogeology / NASA / JHUAPL / SwRI", leg: LEG_ALTI_LUNE, on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/charon_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=NEWHORIZONS_CHARON_ClrSHADE&FORMAT=image/jpeg" },
   ];
   // Reconnaît une couche thématique à l'adresse de son image : le plan et la légende suivent donc aussi dans les liens partagés
-  const mapKey = u => { try { const p = new URL(u), q = p.searchParams; return p.host + p.pathname + "|" + (q.get("LAYERS") || q.get("layers")) + "|" + (q.get("TIME") || ""); } catch { return ""; } };
+  const mapKey = u => { try { const p = new URL(u), q = p.searchParams; return p.host + p.pathname + "|" + (q.get("LAYERS") || q.get("layers")) + "|" + (q.get("TIME") || "") + "|" + (q.get("map") || ""); } catch { return ""; } };
   const COUCHES = new Map(MAP_LAYERS.map(L => [mapKey(L.u), L]));
   // Images d'une comparaison faite avec la carte : couches (dans l'ordre) et cadrage commun ; null si une image vient d'ailleurs
   function fromMap(c) {
     const imgs = [{ u: c.a, l: c.la, c: c.ca }, { u: c.b, l: c.lb, c: c.cb }, ...(c.x || [])].filter(Boolean);
     const L = imgs.map(i => /REQUEST=GetMap/i.test(i.u || "") ? COUCHES.get(mapKey(i.u)) : undefined);
-    if (L.some(z => !z) || new Set(L).size < L.length || L.some(z => !z.w !== !L[0].w)) return null;
+    if (L.some(z => !z) || new Set(L).size < L.length || L.some(z => z.w !== L[0].w || z.b !== L[0].b)) return null;
     const boxes = imgs.map(i => new URL(i.u).searchParams.get("BBOX"));
     if (!boxes[0] || boxes.some(b => b !== boxes[0])) return null;
     const b = boxes[0].split(",").map(Number);
-    if (b.length !== 4 || !b.every(Number.isFinite) || Math.abs((b[2] - b[0]) / (b[3] - b[1]) - 1.6) > 0.03) return null;
-    return { layers: L, imgs, box: b, w: L[0].w ? 1 : 0 };
+    if (b.length !== 4 || !b.every(Number.isFinite) || b[2] <= b[0] || b[3] <= b[1]) return null;
+    if (L[0].w !== 2 && Math.abs((b[2] - b[0]) / (b[3] - b[1]) - 1.6) > 0.03) return null;
+    return { layers: L, imgs, box: b, w: L[0].w || 0, astre: L[0].b };
   }
   const THEMES = new Map(MAP_LAYERS.filter(L => L.bg || L.leg).map(L => [mapKey(L.u), L]));
   const themeOf = u => /REQUEST=GetMap/i.test(u || "") ? THEMES.get(mapKey(u)) : undefined;
@@ -1778,10 +1811,33 @@
     ["wc", "Climat", "Températures, pluies et neige : comparez janvier et juillet.", 1],
     ["wv", "Végétation et sols", "La végétation selon la saison, et ce qui couvre le sol en 2001 et en 2024.", 1],
     ["wp", "Population", "Le nombre d'habitants au km², en 2000 et en 2020.", 1],
+    ["p-lune", "Lune", "La Lune vue par les sondes. La face visible depuis la Terre est au centre de la carte.", 2],
+    ["p-mars", "Mars", "Volcans géants, canyons et bassins d'impact.", 2],
+    ["p-mercure", "Mercure", "Une surface couverte de cratères.", 2],
+    ["p-venus", "Vénus", "Ses nuages cachent le sol : les cartes viennent du radar.", 2],
+    ["p-titan", "Titan", "La plus grande lune de Saturne, avec ses lacs d'hydrocarbures près des pôles.", 2],
+    ["p-pluton", "Pluton", "Survolée une seule fois, en 2015 : une partie n'a pas été vue.", 2],
+    ["p-charon", "Charon", "La plus grande lune de Pluton, survolée en 2015.", 2],
   ];
+  // Astres : rayon moyen (m) et sites connus [nom, latitude, longitude est, largeur de la vue en m]
+  const ASTRES = {
+    lune: { n: "Lune", r: 1737400, s: [["Mer de la Tranquillité", 8.5, 31.4, 1e6], ["Apollo 11", 0.67, 23.47, 1e5], ["Cratère Tycho", -43.3, -11.2, 2e5], ["Cratère Copernic", 9.6, -20.1, 2e5], ["Mer Orientale", -19.4, -92.8, 1e6], ["Bassin Pôle Sud-Aitken (face cachée)", -45, 191, 5e6]] },
+    mars: { n: "Mars", r: 3389500, s: [["Olympus Mons", 18.65, -133.8, 1e6], ["Valles Marineris", -10, -65, 5e6], ["Bassin Hellas", -42.4, 70.5, 5e6], ["Cratère Jezero (Perseverance)", 18.4, 77.6, 2e5], ["Cratère Gale (Curiosity)", -5.4, 137.8, 5e5]] },
+    mercure: { n: "Mercure", r: 2439400, s: [["Bassin Caloris", 31.5, 162, 2e6], ["Cratère Kuiper", -11.3, -31.2, 5e5], ["Cratère Debussy", -33.9, 12.5, 1e6], ["Bassin Rembrandt", -32.9, 87.9, 1e6]] },
+    venus: { n: "Vénus", r: 6051800, s: [["Monts Maxwell", 65.2, 3.3, 2e6], ["Maat Mons (volcan)", 0.5, 194.6, 2e6], ["Terre d'Aphrodite", -5.8, 104.8, 1e7], ["Cratère Mead", 12.5, 57.2, 1e6]] },
+    titan: { n: "Titan", r: 2574700, s: [["Mer du Kraken", 68, 50, 2e6], ["Mer de Ligeia", 79, 112, 1e6], ["Site de Huygens", -10.2, 167.7, 1e6]] },
+    pluton: { n: "Pluton", r: 1188300, s: [["Plaine Spoutnik (glace d'azote)", 20, 178, 2e6], ["Wright Mons", -22, 173, 5e5]] },
+    charon: { n: "Charon", r: 606000, s: [["Plaines et failles de l'équateur", 20, -10, 1e6]] },
+  };
   // France ou Monde : chaque zone garde son lieu, son cadrage, ses résultats de recherche et son onglet
   let monde = 0;
-  const deZone = L => !!L.w === !!monde;
+  let astre = "lune";
+  const deZone = L => (L.w || 0) === monde && (!L.b || L.b === astre);
+  const zoneId = () => monde === 2 ? astre : monde;
+  const RAD = Math.PI / 180, degM = () => ASTRES[astre].r * RAD;   // longueur d'un degré (m)
+  const cosY = () => Math.max(0.02, Math.cos(map.y * RAD));
+  const entier = () => monde === 2 && !map.w && map.z === MAP_W.length - 1;   // astre entier : 360° sur 180°
+  const mapWA = a => [5e4, 1e5, 2e5, 5e5, 1e6, 2e6, 5e6, 1e7].filter(w => w / 1.6 <= 150 * ASTRES[a].r * RAD).concat(Infinity);
   const TOUR = 40075017;   // largeur du monde entier dans la projection des cartes
   const MAP_WM = [10000, 20000, 50000, 100000, 200000, 500000, 1e6, 2e6, 5e6, 1e7, 2e7, 4e7];
   let MAP_W = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000];   // largeur au sol, en mètres
@@ -1789,27 +1845,44 @@
   const R_EARTH = 6378137;
   const merc = (lon, lat) => [R_EARTH * lon * Math.PI / 180, R_EARTH * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
   const largeur = () => map.w || MAP_W[map.z];   // map.w : largeur particulière d'une comparaison rouverte (catalogue, exemples), gardée jusqu'au prochain zoom
-  const mapMercW = () => { const w = largeur() / Math.cos(2 * Math.atan(Math.exp(map.y / R_EARTH)) - Math.PI / 2); return monde ? (!map.w && map.z === MAP_W.length - 1 ? TOUR : Math.min(w, TOUR)) : w; };
-  function mapEntier() { if (monde && map.z === MAP_W.length - 1) { map.x = 0; map.y = 2.5e6; } }   // au dernier cran, tous les continents sont visibles
+  const mapMercW = () => {   // largeur de la vue, en mètres de la projection ; en degrés pour les planètes
+    if (monde === 2) return entier() ? 360 : Math.min(360, largeur() / degM() / cosY());
+    const w = largeur() / Math.cos(2 * Math.atan(Math.exp(map.y / R_EARTH)) - Math.PI / 2); return monde ? (!map.w && map.z === MAP_W.length - 1 ? TOUR : Math.min(w, TOUR)) : w;
+  };
+  const mapKy = () => monde === 2 && !entier() ? largeur() / degM() / mapMercW() : 1;   // hauteur d'un pixel rapportée à sa largeur : garde les cratères ronds loin de l'équateur
+  function mapEntier() { if (entier()) map.x = map.y = 0; else if (monde === 1 && map.z === MAP_W.length - 1) { map.x = 0; map.y = 2.5e6; } }   // au dernier cran, tous les continents sont visibles
   function mapClamp() {   // la vue ne sort pas de la carte du monde
     if (!monde || map.x === null) return;
+    if (monde === 2) {
+      const h = Math.min(90, largeur() / degM() / 3.2);
+      map.y = entier() ? 0 : Math.max(h - 90, Math.min(90 - h, map.y));
+      const w = mapMercW() / 2;
+      if (map.x - w < -180) map.x += 360; else if (map.x + w > 360) map.x -= 360;   // le serveur couvre de -180° à 360° : on peut passer le méridien 180°
+      map.x = entier() ? 0 : Math.max(w - 180, Math.min(360 - w, map.x));
+      return;
+    }
     for (let i = 0; i < 3; i++) {   // la largeur dépend de la latitude : quelques passes suffisent
       const hw = mapMercW() / 2, mx = Math.max(0, TOUR / 2 - hw), my = Math.max(0, TOUR / 2 - hw / 1.6);
       map.x = Math.max(-mx, Math.min(mx, map.x)); map.y = Math.max(-my, Math.min(my, map.y));
     }
   }
-  function mapBbox() { const hw = mapMercW() / 2, hh = hw / 1.6; return [map.x - hw, map.y - hh, map.x + hw, map.y + hh].map(v => Math.max(-20037508, Math.min(20037508, Math.round(v)))).join(","); }
-  const mapUrl = (L, w, h) => `${L.u}&BBOX=${mapBbox()}&WIDTH=${w}&HEIGHT=${h}${/\/export\?/.test(L.u) ? `&size=${w},${h}` : ""}`;   // size : serveurs ArcGIS (NOAA)
-  const fmtW = m => m >= 4e7 ? "monde entier" : m >= 1000 ? `${(m / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km` : `${Math.round(m)} m`;
+  function mapBbox() {
+    if (entier()) return "-180,-90,180,90";
+    if (monde === 2) { const w = mapMercW() / 2, h = largeur() / degM() / 3.2; return [map.x - w, map.y - h, map.x + w, map.y + h].map(v => +v.toFixed(5)).join(","); }
+    const hw = mapMercW() / 2, hh = hw / 1.6; return [map.x - hw, map.y - hh, map.x + hw, map.y + hh].map(v => Math.max(-20037508, Math.min(20037508, Math.round(v)))).join(",");
+  }
+  const mapUrl = (L, w, h) => `${L.u}&BBOX=${mapBbox()}&WIDTH=${w}&HEIGHT=${entier() ? w / 2 : h}${/\/export\?/.test(L.u) ? `&size=${w},${h}` : ""}`;   // size : serveurs ArcGIS (NOAA)
+  const fmtW = m => m === Infinity ? "astre entier" : m >= 4e7 ? "monde entier" : m >= 1000 ? `${(m / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km` : `${Math.round(m)} m`;
   function mapRender() {
     mapClamp();
+    $("mapDlg").classList.toggle("entier", entier());
     const ok = map.x !== null;
     $("mapImg").hidden = $("mapScale").hidden = !ok;
     $("mapBox").querySelector(".ph").hidden = ok;
     if (ok) {
       const img = $("mapImg");
       img.onload = () => { img.style.transform = ""; img.style.transformOrigin = ""; };
-      img.src = mapUrl(MAP_LAYERS.find(L => L.k === (monde ? "ws16" : "o")), 800, 500);
+      img.src = mapUrl(MAP_LAYERS.find(L => monde === 2 ? deZone(L) : L.k === (monde ? "ws16" : "o")), 800, 500);
       clearTimeout(mapThumbT); mapThumbT = setTimeout(mapThumbs, 500);
       $("mapScale").textContent = `Largeur : ${fmtW(largeur())}`;
     }
@@ -1890,24 +1963,42 @@
     if ($("mapLayers").querySelectorAll("input:checked:not(:disabled)").length > 6) { e.target.checked = false; mapRender(); setMsg($("mapMsg"), "Six couches au maximum : retirez-en une pour en ajouter une autre.", "warn"); return; }
     mapRender();
   });
-  const zones = [null, { x: 0, y: 2.5e6, z: MAP_WM.length - 1, w: 0, name: "Monde", tab: "wr", q: "", res: [] }];
+  const zones = { 1: { x: 0, y: 2.5e6, z: MAP_WM.length - 1, w: 0, name: "Monde", tab: "wr", q: "", res: [] } };
+  for (const a in ASTRES) zones[a] = { x: 0, y: 0, z: mapWA(a).length - 1, w: 0, name: ASTRES[a].n, tab: "p-" + a, q: "", res: sitesDe(a) };
   const MAP_W_FR = MAP_W;
-  function mapZone(m) {
-    if (m === monde) return;
-    zones[monde] = { ...map, tab: $("mapTabs").querySelector("[aria-selected=true]").dataset.g, q: $("mapQ").value, res: [...$("mapRes").childNodes] };
-    const { tab, q, res, ...vue } = zones[m];
-    monde = m; MAP_W = m ? MAP_WM : MAP_W_FR;
+  function sitesDe(a) {   // pas de recherche de lieux sur les planètes : une liste de sites connus
+    const bs = [["Vue entière", 0, 0, Infinity], ...ASTRES[a].s].map(([n, lat, lon, w], i) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = n;
+      b.onclick = () => {
+        Object.assign(map, { x: lon, y: lat, z: MAP_W.indexOf(w), w: 0, name: nomDe(a, i) });
+        bs.forEach(o => o.classList.toggle("on", o === b));
+        mapRender();
+      };
+      return b;
+    });
+    bs[0].className = "on";
+    return bs;
+  }
+  function mapZone(m, a = astre) {
+    if (m === monde && (m !== 2 || a === astre)) return;
+    zones[zoneId()] = { ...map, tab: $("mapTabs").querySelector("[aria-selected=true]").dataset.g, q: $("mapQ").value, res: [...$("mapRes").childNodes] };
+    monde = m; astre = a; MAP_W = m === 2 ? mapWA(a) : m ? MAP_WM : MAP_W_FR;
+    const { tab, q, res, ...vue } = zones[zoneId()];
     $("mapDlg").querySelectorAll("[name=mapZone]").forEach(i => { i.checked = +i.value === m; });
     Object.assign(map, vue);
     $("mapQ").value = q; $("mapRes").replaceChildren(...res);
     zoneTxt(); mapTab(tab); mapRender();
   }
   function zoneTxt() {
-    $("mapZoneTxt").textContent = monde ? "Pays, volcans, océans, villes du monde : jusqu'à la Terre entière." : "Les couches les plus détaillées, pour la France métropolitaine.";
+    $("mapZoneTxt").textContent = ["Les couches les plus détaillées, pour la France métropolitaine.", "Pays, volcans, océans, villes du monde : jusqu'à la Terre entière.", "La Lune, Mars et d'autres astres vus par les sondes spatiales."][monde];
     $("mapQ").placeholder = monde ? "Ex. : Japon, Etna, fosse des Mariannes, Sahara" : "Ex. : puy de Dôme, Ault, Chamonix, 12 rue de la Paix Paris";
-    $("mapTabs").querySelectorAll("button").forEach(b => { b.hidden = !!MAP_GROUPS.find(g => g[0] === b.dataset.g)[3] !== !!monde; });
-    $("mapDlg").querySelectorAll("[data-zone]").forEach(p => { p.hidden = p.dataset.zone !== (monde ? "1" : ""); });
+    $("mapTabs").querySelectorAll("button").forEach(b => { const g = MAP_GROUPS.find(z => z[0] === b.dataset.g); b.hidden = (g[3] || 0) !== monde || monde === 2 && g[0] !== "p-" + astre; });
+    $("mapDlg").querySelectorAll("[data-zone]").forEach(p => { p.hidden = p.dataset.zone !== String(monde || ""); });
+    $("mapForm").classList.toggle("hidden", monde === 2); $("mapAstre").classList.toggle("hidden", monde !== 2);
+    $("mapAstre").querySelectorAll("button").forEach(b => b.setAttribute("aria-checked", b.dataset.a === astre));
   }
+  $("mapAstre").innerHTML = Object.entries(ASTRES).map(([a, z]) => `<button type="button" role="radio" data-a="${a}">${z.n}</button>`).join("");
+  $("mapAstre").addEventListener("click", e => { const b = e.target.closest("button"); if (b) mapZone(2, b.dataset.a); });
   zoneTxt();
   $("mapDlg").querySelectorAll("[name=mapZone]").forEach(i => i.addEventListener("change", () => mapZone(+i.value)));
 
@@ -1945,13 +2036,20 @@
   function editMap() {
     const c = readForm(), m = fromMap(c); if (!m) return;
     const [x0, y0, x1, y1] = m.box, vue = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
-    mapZone(m.w);
-    Object.assign(map, vue, { w: 0 });
-    let best = 0, ecart = Infinity;
-    MAP_W.forEach((_, z) => { map.z = z; const d = Math.abs(Math.log(mapMercW() / (x1 - x0))); if (d <= ecart + 1e-9) { ecart = d; best = z; } });
-    if (ecart > 0.005) map.w = (x1 - x0) * Math.cos(2 * Math.atan(Math.exp(vue.y / R_EARTH)) - Math.PI / 2);   // cadrage hors des crans habituels : on le garde tel quel
-    map.z = best; map.name = c.t || map.name;
-    $("mapQ").value = ""; $("mapRes").textContent = "";
+    mapZone(m.w, m.astre);
+    if (m.w === 2) {
+      const l = (y1 - y0) * 1.6 * degM(), z = MAP_W.findIndex(w => Math.abs(w / l - 1) < 0.005), tout = x1 - x0 >= 359.9;
+      Object.assign(map, vue, { z: tout ? MAP_W.length - 1 : z < 0 ? Math.max(0, MAP_W.findIndex(w => w > l)) : z, w: tout || z >= 0 ? 0 : l });
+    } else {
+      Object.assign(map, vue, { w: 0 });
+      let best = 0, ecart = Infinity;
+      MAP_W.forEach((_, z) => { map.z = z; const d = Math.abs(Math.log(mapMercW() / (x1 - x0))); if (d <= ecart + 1e-9) { ecart = d; best = z; } });
+      if (ecart > 0.005) map.w = (x1 - x0) * Math.cos(2 * Math.atan(Math.exp(vue.y / R_EARTH)) - Math.PI / 2);   // cadrage hors des crans habituels : on le garde tel quel
+      map.z = best;
+    }
+    map.name = c.t || map.name;
+    $("mapQ").value = "";
+    if (m.w === 2) $("mapRes").querySelectorAll("button").forEach(b => b.classList.remove("on")); else $("mapRes").textContent = "";
     $("mapLayers").querySelectorAll("input").forEach(i => { const L = MAP_LAYERS.find(z => z.k === i.value); if (deZone(L)) i.checked = m.layers.includes(L); });
     mapTab(m.layers[0].g);
     openMap();
@@ -1977,7 +2075,7 @@
       searchMonde.busy = true;
       try {
         const res = await searchMonde(q);
-        if (!monde) { zones[1].res = []; return; }   // on est repassé en France entre-temps
+        if (monde !== 1) { zones[1].res = []; return; }   // on a changé de zone entre-temps
         box.textContent = "";
         if (!res.length) { box.textContent = "Aucun lieu trouvé. Essayez un autre nom, ou placez-vous directement sur la carte."; return; }
         const bs = res.map(x => {
@@ -1993,7 +2091,7 @@
         });
         const cr = document.createElement("small"); cr.textContent = "Recherche : © OpenStreetMap (Nominatim) et Wikipédia";
         box.append(...bs, cr); bs[0].click();
-      } catch { if (monde) box.textContent = "La recherche de lieu ne répond pas. Vous pouvez vous placer directement sur la carte."; }
+      } catch { if (monde !== 1) zones[1].res = []; else box.textContent = "La recherche de lieu ne répond pas. Vous pouvez vous placer directement sur la carte."; }
       finally { searchMonde.busy = false; }
       return;
     }
@@ -2028,10 +2126,10 @@
     function zoomAt(z, ox, oy) {
       z = Math.max(0, Math.min(MAP_W.length - 1, z));
       if (z === map.z) return false;
-      const w0 = mapMercW(), l0 = largeur(), k = w0 / box.clientWidth;
+      const w0 = mapMercW(), l0 = largeur(), k = w0 / box.clientWidth, ky = mapKy();
       map.z = z; map.w = 0;
       const f = monde ? mapMercW() / w0 : MAP_W[z] / l0;
-      map.x += ox * k * (1 - f); map.y -= oy * k * (1 - f);
+      map.x += ox * k * (1 - f); map.y -= oy * k * ky * (1 - f);
       mapEntier(); mapRender(); return true;
     }
     const rel = (cx, cy) => { const r = box.getBoundingClientRect(); return [cx - r.left - r.width / 2, cy - r.top - r.height / 2, cx - r.left, cy - r.top]; };
@@ -2095,13 +2193,16 @@
       }
       if (drag) {
         const k = mapMercW() / box.clientWidth;
-        if (Math.abs(drag.dx) + Math.abs(drag.dy) > 2) { map.x -= drag.dx * k; map.y += drag.dy * k; mapRender(); }
+        if (Math.abs(drag.dx) + Math.abs(drag.dy) > 2) { map.x -= drag.dx * k; map.y += drag.dy * k * mapKy(); mapRender(); }
         drag = null; box.style.cursor = "";
       }
     };
     box.addEventListener("pointerup", end);
     box.addEventListener("pointercancel", end);
   }
+  let titreAuto = "";
+  const nomDe = (a, i) => i ? `${ASTRES[a].s[i - 1][0].replace(/ \(.*/, "")} (${ASTRES[a].n})` : ASTRES[a].n;
+  const nomsAstres = new Set(Object.keys(ASTRES).flatMap(a => [nomDe(a, 0), ...ASTRES[a].s.map((_, i) => nomDe(a, i + 1))]));
   $("mapGo").addEventListener("click", () => {
     const on = new Set([...$("mapLayers").querySelectorAll("input:checked:not(:disabled)")].slice(0, 6).map(i => i.value));
     const chosen = mapOrder(MAP_LAYERS.filter(L => on.has(L.k)));   // ordre chronologique, quelle que soit la famille
@@ -2113,7 +2214,9 @@
     $("urlB").value = B.u; $("labB").value = B.l; $("crB").value = B.c;
     setExtras(rest.map(({ u, l, c }) => ({ u, l, c })));
     setCreditsOn(cr);
-    if (!$("title").value.trim()) $("title").value = map.name;
+    // Titre laissé tel que la carte l'avait mis : il suit le nouveau lieu ; un titre écrit par l'auteur est gardé
+    const t = $("title").value.trim();
+    if (!t || t === titreAuto || nomsAstres.has(t)) $("title").value = titreAuto = map.name;
     $("mapDlg").close();
     render();
     $("preview").scrollIntoView({ behavior: "smooth", block: "center" });
