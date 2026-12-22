@@ -112,7 +112,7 @@
     "SVT"
    ],
    "t": "Respirer : radiographies du thorax en inspiration et en expiration",
-   "d": "Deux radiographies de face de la même personne, prises le même jour, l'une poumons gonflés (inspiration), l'autre poumons vidés (expiration). En expiration, le diaphragme remonte, les poumons sont plus petits et le cœur paraît plus large. Choisissez les couches avec les menus sur les étiquettes : radios brutes ou annotées (lignes vertes et roses : hauteur du diaphragme dans chaque cas). Particularité de ce cas réel : un pneumothorax (de l'air entre le poumon gauche et la paroi), à peine visible en inspiration, devient évident en expiration ; l'anneau en haut à gauche de la patiente est une chambre implantable pour un traitement.",
+   "d": "Deux radiographies de face de la même personne, prises le même jour, l'une poumons gonflés (inspiration), l'autre poumons vidés (expiration). En expiration, le diaphragme remonte, les poumons sont plus petits et le cœur paraît plus large. Avec le menu des étiquettes, affichez la radio d'inspiration annotée : les lignes vertes et roses marquent la hauteur du diaphragme en inspiration et en expiration. À savoir : il s'agit d'un cas réel. La patiente a un pneumothorax gauche (de l'air entre le poumon et la paroi), à peine visible en inspiration mais net en expiration, et porte une chambre implantable pour un traitement (l'anneau et le fin tuyau visibles en haut à droite de l'image).",
    "credit": "Radiographies : Mikael Häggström, domaine public (CC0), via Wikimedia Commons, publiées avec le consentement de la patiente. Alignement et annotations réalisés pour Comparo.",
    "la": "Inspiration",
    "lb": "Expiration",
@@ -124,11 +124,6 @@
     {
      "u": "thorax-inspiration-annotee.jpg",
      "l": "Inspiration annotée",
-     "c": "Radiographie : M. Häggström (CC0) · annotations Comparo"
-    },
-    {
-     "u": "thorax-expiration-annotee.jpg",
-     "l": "Expiration annotée",
      "c": "Radiographie : M. Häggström (CC0) · annotations Comparo"
     }
    ],
