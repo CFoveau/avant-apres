@@ -270,6 +270,8 @@
   .dlg-b h3 { font-size: 15px; margin: 18px 0 4px; }
   .dlg-b p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
 
+  .mapedit { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: var(--muted); font-size: 14px; }
+  .mapedit.hidden { display: none; }
   .mapzone { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 14px; }
   .mapzone span { color: var(--muted); font-size: 14px; }
   .mapres small { flex-basis: 100%; color: var(--muted); }
@@ -540,6 +542,7 @@
     <a class="back" href="#">← Accueil</a>
   <section class="card">
     <h2 id="formTitle">Nouvelle comparaison</h2>
+    <p class="mapedit hidden" id="mapEdit"><button type="button" class="primary" id="mapEditBtn">Modifier sur la carte</button><span>Lieu, cadrage et couches, avec vos choix déjà cochés.</span></p>
     <div class="extra imgrow">
       <div><label for="urlA">Lien de l'image 1</label><input id="urlA" type="url" placeholder="Lien Nextcloud, Dropbox ou lien direct vers l'image"></div>
       <div class="xl"><label for="labA">Étiquette de l'image 1</label><input id="labA" type="text" maxlength="30" placeholder="Ex. : Avant, Brute, 1950…"></div>
@@ -840,6 +843,18 @@
   ];
   // Reconnaît une couche thématique à l'adresse de son image : le plan et la légende suivent donc aussi dans les liens partagés
   const mapKey = u => { try { const p = new URL(u), q = p.searchParams; return p.host + p.pathname + "|" + (q.get("LAYERS") || q.get("layers")) + "|" + (q.get("TIME") || ""); } catch { return ""; } };
+  const COUCHES = new Map(MAP_LAYERS.map(L => [mapKey(L.u), L]));
+  // Images d'une comparaison faite avec la carte : couches (dans l'ordre) et cadrage commun ; null si une image vient d'ailleurs
+  function fromMap(c) {
+    const imgs = [{ u: c.a, l: c.la, c: c.ca }, { u: c.b, l: c.lb, c: c.cb }, ...(c.x || [])].filter(Boolean);
+    const L = imgs.map(i => /REQUEST=GetMap/i.test(i.u || "") ? COUCHES.get(mapKey(i.u)) : undefined);
+    if (L.some(z => !z) || new Set(L).size < L.length || L.some(z => !z.w !== !L[0].w)) return null;
+    const boxes = imgs.map(i => new URL(i.u).searchParams.get("BBOX"));
+    if (!boxes[0] || boxes.some(b => b !== boxes[0])) return null;
+    const b = boxes[0].split(",").map(Number);
+    if (b.length !== 4 || !b.every(Number.isFinite) || Math.abs((b[2] - b[0]) / (b[3] - b[1]) - 1.6) > 0.03) return null;
+    return { layers: L, imgs, box: b, w: L[0].w ? 1 : 0 };
+  }
   const THEMES = new Map(MAP_LAYERS.filter(L => L.bg || L.leg).map(L => [mapKey(L.u), L]));
   const themeOf = u => /REQUEST=GetMap/i.test(u || "") ? THEMES.get(mapKey(u)) : undefined;
   function fondUrl(u) {   // plan IGN (ou relief mondial), même cadrage et même taille que la couche posée dessus
@@ -1541,6 +1556,7 @@
   }
   function render() {
     const c = readForm();
+    $("mapEdit").classList.toggle("hidden", !fromMap(c));
     $("previewDesc").textContent = c.d;
     $("saveBtn").disabled = true;
     current = null;
@@ -1705,7 +1721,7 @@
       li.append(img, t, acts);
       acts.append(
         mk("Ouvrir", () => window.open(shareLink(item), "_blank", "noopener")),
-        mk("Modifier / intégrer", () => edit(item)),
+        mk("Modifier / intégrer", () => { edit(item); editMap(); }),
         mk("Supprimer", () => {
           if (!window.confirm("Supprimer cette comparaison de la liste ?")) return;
           saveAll(load().filter(x => x.id !== item.id));
@@ -1843,11 +1859,17 @@
     e.preventDefault(); mapTab(b.dataset.g); b.focus();
   });
   mapTab("p");
+  // Ordre des images : celui de la liste, ou celui de la comparaison modifiée si son auteur l'a changé (les nouvelles couches viennent après)
+  function mapOrder(sel) {
+    const m = fromMap(readForm()), rang = L => MAP_LAYERS.indexOf(L);
+    if (!m || m.layers.every((L, i) => !i || rang(m.layers[i - 1]) < rang(L))) return sel;
+    return [...m.layers.filter(L => sel.includes(L)), ...sel.filter(L => !m.layers.includes(L))];
+  }
   function mapCounts() {   // nombre de couches cochées sur chaque onglet, et rappel de la sélection en bas
     const inputs = [...$("mapLayers").querySelectorAll("input:checked")];
     $("mapTabs").querySelectorAll("button").forEach(b => { const n = inputs.filter(i => !i.disabled && i.closest("[role=tabpanel]").dataset.g === b.dataset.g).length; b.querySelector(".nb").textContent = n || ""; });
     const byKey = new Map(inputs.map(i => [i.value, i]));
-    const sel = MAP_LAYERS.filter(L => byKey.has(L.k) && deZone(L));
+    const sel = mapOrder(MAP_LAYERS.filter(L => byKey.has(L.k) && deZone(L)));
     let rank = 0;
     $("mapSel").replaceChildren(...sel.map(L => {
       const b = document.createElement("button"), off = byKey.get(L.k).disabled;
@@ -1876,6 +1898,7 @@
     zones[monde] = { ...map, tab: $("mapTabs").querySelector("[aria-selected=true]").dataset.g, q: $("mapQ").value, res: [...$("mapRes").childNodes] };
     const { tab, q, res, ...vue } = zones[m];
     monde = m; MAP_W = m ? MAP_WM : MAP_W_FR;
+    $("mapDlg").querySelectorAll("[name=mapZone]").forEach(i => { i.checked = +i.value === m; });
     Object.assign(map, vue);
     $("mapQ").value = q; $("mapRes").replaceChildren(...res);
     zoneTxt(); mapTab(tab); mapRender();
@@ -1919,11 +1942,33 @@
       if (!out.some(o => o.txt === x.txt || o.name.toLowerCase() === x.name.toLowerCase() && Math.abs(o.lat - x.lat) + Math.abs(o.lon - x.lon) < 6)) out.push(x);
     return out.slice(0, 6);
   }
-  function openMap() { $("mapDlg").showModal(); mapRender(); if (map.x === null) $("mapQ").focus(); }
+  // Rouvre la carte telle qu'elle était : zone, cadrage et couches cochées
+  function editMap() {
+    const c = readForm(), m = fromMap(c); if (!m) return;
+    const [x0, y0, x1, y1] = m.box, vue = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
+    const avant = { ...map }, zone = monde;
+    mapZone(m.w);
+    const ici = { ...map };
+    Object.assign(map, vue);
+    let best = 0, ecart = Infinity;
+    MAP_W.forEach((_, z) => { map.z = z; const d = Math.abs(mapMercW() / (x1 - x0) - 1); if (d <= ecart + 1e-9) { ecart = d; best = z; } });
+    if (ecart > 0.03) { Object.assign(map, ici); mapZone(zone); Object.assign(map, avant); return; }   // cadrage fait à la main : on garde le formulaire
+    map.z = best; map.name = c.t || map.name;
+    $("mapQ").value = ""; $("mapRes").textContent = "";
+    $("mapLayers").querySelectorAll("input").forEach(i => { const L = MAP_LAYERS.find(z => z.k === i.value); if (deZone(L)) i.checked = m.layers.includes(L); });
+    mapTab(m.layers[0].g);
+    openMap();
+  }
+  $("mapEditBtn").addEventListener("click", editMap);
+  function openMap() {
+    const m = fromMap(readForm());
+    $("mapTitle").textContent = m ? "Modifier la carte" : "Créer à partir d'une carte";
+    $("mapGo").textContent = m ? "Mettre à jour la comparaison" : "Remplir la comparaison";
+     $("mapDlg").showModal(); mapRender(); if (map.x === null) $("mapQ").focus(); }
   $("newChoice").addEventListener("click", e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); $("modeDlg").showModal(); });
   // Nouvelle comparaison : si le formulaire contenait une comparaison en cours de modification, on repart d'un formulaire vide
   $("modeManual").addEventListener("click", () => { $("modeDlg").close(); if (editingId) resetForm(); });
-  $("modeMap").addEventListener("click", e => { e.preventDefault(); $("modeDlg").close(); if (editingId) resetForm(); location.hash = "#nouvelle"; openMap(); });
+  $("modeMap").addEventListener("click", e => { e.preventDefault(); $("modeDlg").close(); if (editingId || fromMap(readForm())) resetForm(); location.hash = "#nouvelle"; openMap(); });
   $("mapForm").addEventListener("submit", async e => {
     e.preventDefault();
     const q = $("mapQ").value.trim();
@@ -2062,13 +2107,15 @@
   }
   $("mapGo").addEventListener("click", () => {
     const on = new Set([...$("mapLayers").querySelectorAll("input:checked:not(:disabled)")].slice(0, 6).map(i => i.value));
-    const chosen = MAP_LAYERS.filter(L => on.has(L.k));   // ordre chronologique, quelle que soit la famille
+    const chosen = mapOrder(MAP_LAYERS.filter(L => on.has(L.k)));   // ordre chronologique, quelle que soit la famille
     if (chosen.length < 2 || map.x === null) return;
-    const [A, B, ...rest] = chosen;
-    $("urlA").value = mapUrl(A, 1600, 1000); $("labA").value = A.l; $("crA").value = A.c;
-    $("urlB").value = mapUrl(B, 1600, 1000); $("labB").value = B.l; $("crB").value = B.c;
-    setExtras(rest.map(L => ({ u: mapUrl(L, 1600, 1000), l: L.l, c: L.c })));
-    setCreditsOn(true);
+    // Une couche déjà présente garde l'étiquette et le crédit écrits par l'auteur
+    const m = fromMap(readForm()), cr = !m || creditsOn(), deja = L => m && m.imgs[m.layers.indexOf(L)];
+    const [A, B, ...rest] = chosen.map(L => { const i = deja(L); return { L, u: mapUrl(L, 1600, 1000), l: i ? (/^Image \d$/.test(i.l) ? "" : i.l) : L.l, c: i && cr ? i.c ?? "" : L.c }; });
+    $("urlA").value = A.u; $("labA").value = A.l; $("crA").value = A.c;
+    $("urlB").value = B.u; $("labB").value = B.l; $("crB").value = B.c;
+    setExtras(rest.map(({ u, l, c }) => ({ u, l, c })));
+    setCreditsOn(cr);
     if (!$("title").value.trim()) $("title").value = map.name;
     $("mapDlg").close();
     render();
