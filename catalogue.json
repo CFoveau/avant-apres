@@ -107,6 +107,35 @@
    "cb": "Radiographie : NIH Clinical Center · annotations Comparo"
   },
   {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
+    "SVT"
+   ],
+   "t": "Respirer : radiographies du thorax en inspiration et en expiration",
+   "d": "Deux radiographies de face de la même personne, prises le même jour, l'une poumons gonflés (inspiration), l'autre poumons vidés (expiration). En expiration, le diaphragme remonte, les poumons sont plus petits et le cœur paraît plus large. Choisissez les couches avec les menus sur les étiquettes : radios brutes ou annotées (lignes vertes et roses : hauteur du diaphragme dans chaque cas). Particularité de ce cas réel : un pneumothorax (de l'air entre le poumon gauche et la paroi), à peine visible en inspiration, devient évident en expiration ; l'anneau en haut à gauche de la patiente est une chambre implantable pour un traitement.",
+   "credit": "Radiographies : Mikael Häggström, domaine public (CC0), via Wikimedia Commons, publiées avec le consentement de la patiente. Alignement et annotations réalisés pour Comparo.",
+   "la": "Inspiration",
+   "lb": "Expiration",
+   "a": "thorax-inspiration.jpg",
+   "b": "thorax-expiration.jpg",
+   "w": 1000,
+   "h": 1000,
+   "x": [
+    {
+     "u": "thorax-inspiration-annotee.jpg",
+     "l": "Inspiration annotée",
+     "c": "Radiographie : M. Häggström (CC0) · annotations Comparo"
+    },
+    {
+     "u": "thorax-expiration-annotee.jpg",
+     "l": "Expiration annotée",
+     "c": "Radiographie : M. Häggström (CC0) · annotations Comparo"
+    }
+   ],
+   "ca": "Radiographie : M. Häggström (CC0)",
+   "cb": "Radiographie : M. Häggström (CC0)"
+  },
+  {
    "cat": "Mode quiz",
    "a": "fond-oeil-brut.jpg",
    "b": "fond-oeil-annote.jpg",

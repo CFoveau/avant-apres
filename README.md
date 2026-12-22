@@ -29,7 +29,7 @@ Rien à installer, aucun compte, aucune donnée personnelle collectée.
 
 | Matière | Exemples |
 |---|---|
-| **SVT** | fond d'œil brut / annoté, radiographie du thorax annotée, coupe au microscope, recul d'un glacier, falaises de craie, méandres d'une rivière, carte géologique et vue aérienne |
+| **SVT** | fond d'œil brut / annoté, radiographie du thorax annotée, radios en inspiration et en expiration, coupe au microscope, recul d'un glacier, falaises de craie, méandres d'une rivière, carte géologique et vue aérienne |
 | **Géographie** | étalement urbain, aménagements (aéroport, port, pont, viaduc), lecture d'un paysage annoté, cartes anciennes et actuelles |
 | **Histoire** | carte de Cassini, carte d'état-major, photos aériennes des années 1950 |
 | **Physique-chimie** | début et fin d'une expérience, lecture d'un graphique |
