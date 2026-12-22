@@ -154,6 +154,8 @@
   .ba .legbox > div + div { margin-top: 10px; padding-top: 8px; border-top: 1px solid #ddd; }
   .ba .legbox img { width: auto; height: auto; max-width: 100%; transform: none; will-change: auto; }
   .ba .legbox .li { display: flex; gap: 8px; align-items: center; margin: 3px 0; }
+  .ba .legbox .gr { height: 14px; min-width: 240px; border: 1px solid #0003; }
+  .ba .legbox .grt { display: flex; justify-content: space-between; gap: 10px; margin-top: 2px; }
   .ba .legbox .li i { width: 18px; height: 14px; flex: none; border: 1px solid #0003; }
   .ba.horiz.hasleg .after .credit-tag { bottom: 54px; }
   @media (hover: none) { .ba .zoombar .zi, .ba .zoombar .zo { display: none; } }
@@ -268,6 +270,9 @@
   .dlg-b h3 { font-size: 15px; margin: 18px 0 4px; }
   .dlg-b p { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
 
+  .mapzone { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 14px; }
+  .mapzone span { color: var(--muted); font-size: 14px; }
+  .mapres small { flex-basis: 100%; color: var(--muted); }
   .mapsearch { display: flex; gap: 8px; }
   .mapsearch input { flex: 1; min-width: 0; }
   .mapres { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
@@ -486,6 +491,7 @@
       <button type="button" data-close="mapDlg" aria-label="Fermer">✕</button>
     </div>
     <div class="dlg-b">
+      <div class="mapzone"><div class="seg" role="radiogroup" aria-label="Zone géographique"><label><input type="radio" name="mapZone" value="" checked>France</label><label><input type="radio" name="mapZone" value="1">Monde</label></div><span id="mapZoneTxt"></span></div>
       <h3>1. Le lieu</h3>
       <form class="mapsearch" id="mapForm"><input id="mapQ" type="search" placeholder="Ex. : puy de Dôme, Ault, Chamonix, 12 rue de la Paix Paris" aria-label="Lieu à chercher"><button type="submit">Chercher</button></form>
       <div class="mapres" id="mapRes"></div>
@@ -497,7 +503,8 @@
       <p><b>Vignette blanche, ou plan sans couleur ni symbole ?</b> La couche n'a en général pas de données à cet endroit. Si le cadrage ne convient pas ou si la carte n'arrive pas, la vignette vous le dit.</p>
       <div class="maptabs" id="mapTabs" role="tablist" aria-label="Familles de couches"></div>
       <div class="mapfam" id="mapLayers"></div>
-      <p style="font-size:12px">Couches publiques de l'IGN, du BRGM, de Géorisques, de l'INPN, du Gis Sol, de l'Insee et de leurs partenaires, pour la France métropolitaine. Les cartes thématiques sont posées sur le plan IGN, avec un bouton Légende dans la comparaison. Elles servent à l'étude en classe et ne remplacent pas un document officiel sur les risques. Les photos aériennes anciennes ne couvrent pas tout le territoire et mettent plus de temps à s'afficher ; la carte de Cassini est un document ancien au tracé approximatif.</p>
+      <p style="font-size:12px" data-zone="">Couches publiques de l'IGN, du BRGM, de Géorisques, de l'INPN, du Gis Sol, de l'Insee et de leurs partenaires, pour la France métropolitaine. Les cartes thématiques sont posées sur le plan IGN, avec un bouton Légende dans la comparaison. Elles servent à l'étude en classe et ne remplacent pas un document officiel sur les risques. Les photos aériennes anciennes ne couvrent pas tout le territoire et mettent plus de temps à s'afficher ; la carte de Cassini est un document ancien au tracé approximatif.</p>
+      <p style="font-size:12px" data-zone="1" hidden>Couches publiques de la NASA, de la NOAA, de GEBCO, de la CCGM (Commission de la carte géologique du monde) et d'EOX, à partir de données Copernicus et OpenStreetMap. Les cartes thématiques sont posées sur le relief mondial, avec un bouton Légende dans la comparaison. Les séismes et les volcans mettent quelques secondes à s'afficher. Sur une carte du monde entier, les régions proches des pôles paraissent beaucoup plus grandes qu'en réalité ; la largeur indiquée est celle du centre de la vue. L'image satellite 2025 est réservée à un usage non commercial.</p>
       <div class="mapbar"><div class="mapsel"><b id="mapNb"></b><span id="mapSel"></span></div><button type="button" class="primary" id="mapGo" disabled>Remplir la comparaison</button><p class="msg" id="mapMsg"></p></div>
     </div>
   </dialog>
@@ -739,6 +746,22 @@
   }
 
   /* ---------- Couches de cartes (IGN, BRGM, Géorisques, INPN…) ---------- */
+  // Légendes des couches mondiales, traduites de celles des producteurs. trait() : une ligne plutôt qu'un aplat ; degrade() : échelle continue
+  const trait = (col, e = 2) => `linear-gradient(#fff calc(50% - ${e / 2}px), ${col} calc(50% - ${e / 2}px) calc(50% + ${e / 2}px), #fff calc(50% + ${e / 2}px))`;
+  const degrade = (cols, reperes) => ({ cols: cols.split(" ").map(x => "#" + x), reperes });
+  const LEG_AGES = [["#ffd9ff", "Plio-Quaternaire (moins de 5 Ma environ)"], ["#ffff99", "Miocène"], ["#ffe6b2", "Oligocène"], ["#ffffcc", "Néogène"], ["#ffcc99", "Éocène"], ["#f2a68c", "Paléocène"], ["#d9ff80", "Crétacé supérieur"], ["#a6ff99", "Crétacé inférieur"], ["#a6ff73", "Crétacé, sans précision"], ["#d9ffff", "Jurassique supérieur"], ["#b2fff2", "Jurassique moyen"], ["#99ffbf", "Jurassique ou Crétacé"], ["#cccccc", "Âge inconnu"], ["#bfffd9", "Talus continental, arc insulaire"], ["#e6fff2", "Marge antarctique"]];
+  const LEG_STRUCT = [[trait("#f00", 1), "Axe de dorsale actif"], ["repeating-linear-gradient(90deg, #f00 0 4px, #fff 4px 7px)", "Axe de dorsale éteint"], [trait("#3cb371", 4), "Subduction active"], [trait("#d8efe2", 4), "Subduction naissante (double trait)"], [trait("#b15ea2", 4), "Subduction éteinte"], [trait("#50beeb", 4), "Front de prisme d'accrétion"], [trait("#000", 4), "Front de chevauchement"], [trait("#000", 1), "Faille principale"], ...LEG_AGES];
+  const LEG_PLAQUES = [[trait("#79ed40"), "Limite convergente (rapprochement)"], [trait("#ff4040"), "Limite divergente (écartement)"], [trait("#ffc040"), "Limite coulissante"]];
+  const LEG_MORTS = [["#ffffff", "Aucune victime, ou nombre inconnu"], ["#ffdf19", "1 à 50 morts"], ["#ff9438", "51 à 100 morts"], ["#e7393c", "101 à 1 000 morts"], ["#971e65", "Plus de 1 000 morts"]];
+  const LEG_SEISMES = [["", "Plus le rond est grand, plus la magnitude est forte."], ...LEG_MORTS];
+  const LEG_VOLCANS = [["#ffebbe", "Volcan (triangle)"]];
+  const LEG_AIR = degrade("348abb 57b2ab 82cda4 addea3 d5ee9b f0f9a7 fefcba fee899 fdcb79 fca85e f67e4b e75947 cf384d", ["−53 °C", "−8 °C", "+37 °C"]);
+  const LEG_PLUIE = degrade("e4f4f8 d7f0ee caebe5 b1e1d7 99d8c9 7eccb5 64c1a2 54b88d 41ae76 329d5e 238c46 137d39 016d2c", ["0", "9", "18 mm par jour"]);
+  const LEG_MER = degrade("330022 690461 5a0967 1e1451 203985 256abb 2ea3ef 1caf17 d0ef00 ffb900 f46200 ce2700 780700", ["0 °C", "8", "16", "24", "32 °C"]);
+  const LEG_NEIGE = degrade("f0f081 f0f089 f0f091 f0d285 f0d28d f0b482 f0b48a f0b491 f09686 f0968e f07a80 f08181 f08585 ff0000", ["1 %", "50 %", "100 % du sol enneigé"]);
+  const LEG_NDVI = degrade("f1eced ddd5cc d1c0ab b09f8e ac8d74 965a46 96ba20 6eaa01 4e9400 338301 126e01 005a00 001800", ["sol nu", "peu dense", "végétation dense"]);
+  const LEG_POP = degrade("fff2d1 ffe9c0 ffe0b0 fed59a fcc677 fab855 fba54a fc933f f97534 f35228 e83220 d21923 bd0026", ["moins de 1", "25", "500", "1 000 hab./km² et plus"]);
+  const LEG_SOL = [["#218a21", "Forêt de conifères persistante"], ["#31cc31", "Forêt de feuillus persistante (dont tropicale)"], ["#98cc31", "Forêt de conifères caduque"], ["#96fa96", "Forêt de feuillus caduque"], ["#8dba8d", "Forêt mixte"], ["#ba8d8d", "Arbustes denses"], ["#f5deb3", "Arbustes clairsemés"], ["#daeb9d", "Savane boisée"], ["#ffd500", "Savane"], ["#f0b967", "Prairies"], ["#4783b5", "Zones humides"], ["#faef73", "Cultures"], ["#999356", "Cultures et végétation naturelle"], ["#ff0000", "Villes"], ["#ffffff", "Neige et glace"], ["#bfbfbd", "Sol nu, désert"], ["#86cae3", "Eau"]];
   const MAP_LAYERS = [   // dans l'ordre : la première couche cochée devient l'image 1
 { g: "c", k: "cassini", n: "Carte de Cassini", h: "XVIIIe siècle", l: "Carte de Cassini", c: "Carte de Cassini : BnF / IGN", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=BNF-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI&FORMAT=image/png" },
 { g: "c", k: "em", n: "Carte d'état-major", h: "1820-1866", l: "Carte d'état-major", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40&FORMAT=image/jpeg" },
@@ -782,21 +805,59 @@
     { g: "t", k: "cosia21", n: "Couverture du sol détaillée", h: "2021-2023, lente à charger", l: "Couverture du sol 2021-2023", c: "CoSIA © IGN – Géoplateforme", mx: 20000, leg: "https://data.geopf.fr/annexes/ressources/legendes/CoSIA-legend.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=IGNF_COSIA_2021-2023&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "t", k: "rpg", n: "Parcelles agricoles", h: "2025, grandes catégories de cultures", l: "Parcelles agricoles 2025", c: "RPG © Ministère de l'Agriculture", bg: 2, mn: 10000, leg: "https://data.geopf.fr/annexes/ressources/legendes/LANDUSE-AGRICULTURE-legend.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=IGNF_RPG_GRANDES-CATEGORIES-PARCELLES_2025&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "t", k: "pop", n: "Densité de population", h: "Insee", l: "Densité de population", c: "© Insee", bg: 2, leg: "https://data.geopf.fr/annexes/ressources/legendes/INSEE.FILOSOFI.POPULATION-tot-legend-2017.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=INSEE.FILOSOFI.POPULATION&FORMAT=image/png&TRANSPARENT=TRUE" },
+    // Couches mondiales (w: 1), proposées quand on choisit « Monde »
+    { w: 1, g: "wr", k: "wgebco", n: "Relief des terres et des océans", h: "altitudes et fonds marins", l: "Relief et fonds marins", c: "GEBCO", mn: 50000, on: true, u: "https://wms.gebco.net/mapserv?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEBCO_LATEST&FORMAT=image/jpeg" },
+    { w: 1, g: "wr", k: "wpays", n: "Pays et relief", h: "noms, frontières, villes", l: "Pays et relief", c: "© OpenStreetMap, rendu © EOX", u: "https://tiles.maps.eox.at/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=terrain-light_3857,overlay_base_3857&FORMAT=image/jpeg" },
+    { w: 1, g: "wr", k: "wosm", n: "Carte simple", h: "OpenStreetMap", l: "Carte OpenStreetMap", c: "© OpenStreetMap, rendu © EOX", u: "https://tiles.maps.eox.at/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=osm_3857&FORMAT=image/jpeg" },
+    { w: 1, g: "wi", k: "ws16", n: "Image satellite", h: "2016, sans nuages", l: "Satellite 2016", c: "Sentinel-2 cloudless 2016 par EOX (Copernicus Sentinel modifié)", u: "https://tiles.maps.eox.at/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=s2cloudless_3857&FORMAT=image/jpeg" },
+    { w: 1, g: "wi", k: "ws25", n: "Image satellite", h: "2025, sans nuages", l: "Satellite 2025", c: "EOxCloudless https://cloudless.eox.at par EOX (Copernicus Sentinel modifié 2025), CC BY-NC-SA 4.0", u: "https://tiles.maps.eox.at/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=s2cloudless-2025_3857&FORMAT=image/jpeg" },
+    { w: 1, g: "wi", k: "wbleue", n: "Bille bleue", h: "terres et fonds marins ombrés", l: "Bille bleue (NASA)", c: "NASA EOSDIS GIBS / Blue Marble", mn: 200000, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=BlueMarble_ShadedRelief_Bathymetry&FORMAT=image/jpeg" },
+    { w: 1, g: "wi", k: "wnuit", n: "La Terre la nuit", h: "2016, lumières des villes", l: "La Terre la nuit", c: "NASA EOSDIS GIBS / Black Marble", mn: 100000, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=VIIRS_Black_Marble&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2016-01-01" },
+    { w: 1, g: "wg", k: "wgeol", n: "Carte géologique du monde", h: "1/50 000 000, légende en anglais", l: "Carte géologique du monde", c: "© CCGM-CGMW", mn: 500000, leg: "https://mapsref.brgm.fr/wxs/1GG/CGMW_Bedrock_and_Structural_Geology?version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=World_CGMW_50M_GeologicalUnitsOnshore&format=image/png&STYLE=default", u: "https://mapsref.brgm.fr/wxs/1GG/CGMW_Bedrock_and_Structural_Geology?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=World_CGMW_50M_GeologicalUnitsOnshore,World_CGMW_50M_GeologicalUnitsOffshore&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { w: 1, g: "wg", k: "wages", n: "Âge des fonds océaniques", h: "de la dorsale vers les bords", l: "Âge des fonds océaniques", c: "© CCGM-CGMW", bg: 1, mn: 500000, leg: LEG_AGES, u: "https://mapsref.brgm.fr/wxs/1GG/CGMW_Bedrock_and_Structural_Geology?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=World_CGMW_50M_GeologicalUnitsOffshore&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { w: 1, g: "wg", k: "wstruct", n: "Âge des fonds et grandes failles", h: "dorsales, subductions, chevauchements", l: "Âge des fonds et failles", c: "© CCGM-CGMW", bg: 1, mn: 500000, leg: LEG_STRUCT, u: "https://mapsref.brgm.fr/wxs/1GG/CGMW_Bedrock_and_Structural_Geology?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=World_CGMW_50M_GeologicalUnitsOffshore,World_CGMW_50M_Structural&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { w: 1, g: "wg", k: "wplaq", n: "Limites des plaques", h: "convergentes, divergentes, coulissantes", l: "Limites des plaques", c: "NOAA / NCEI", bg: 1, mn: 200000, leg: LEG_PLAQUES, u: "https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/hazards/MapServer/export?REQUEST=GetMap&bboxSR=3857&imageSR=3857&format=png32&transparent=true&f=image&layers=show:12" },
+    { w: 1, g: "ws", k: "wseis", n: "Séismes majeurs", h: "séismes historiques importants", l: "Séismes majeurs", c: "NOAA / NCEI", bg: 1, mn: 100000, leg: LEG_SEISMES, u: "https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/hazards/MapServer/export?REQUEST=GetMap&bboxSR=3857&imageSR=3857&format=png32&transparent=true&f=image&layers=show:5" },
+    { w: 1, g: "ws", k: "wseispl", n: "Séismes et plaques", h: "séismes majeurs et limites des plaques", l: "Séismes et plaques", c: "NOAA / NCEI", bg: 1, mn: 200000, leg: [...LEG_SEISMES, ...LEG_PLAQUES], on: true, u: "https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/hazards/MapServer/export?REQUEST=GetMap&bboxSR=3857&imageSR=3857&format=png32&transparent=true&f=image&layers=show:5,12" },
+    { w: 1, g: "ws", k: "wvolc", n: "Volcans", h: "emplacement des volcans", l: "Volcans", c: "NOAA / NCEI", bg: 1, mn: 50000, leg: LEG_VOLCANS, u: "https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/hazards/MapServer/export?REQUEST=GetMap&bboxSR=3857&imageSR=3857&format=png32&transparent=true&f=image&layers=show:7" },
+    { w: 1, g: "ws", k: "wvolcpl", n: "Volcans et plaques", h: "volcans et limites des plaques", l: "Volcans et plaques", c: "NOAA / NCEI", bg: 1, mn: 200000, leg: [...LEG_VOLCANS, ...LEG_PLAQUES], u: "https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/hazards/MapServer/export?REQUEST=GetMap&bboxSR=3857&imageSR=3857&format=png32&transparent=true&f=image&layers=show:7,12" },
+    { w: 1, g: "ws", k: "werup", n: "Éruptions majeures", h: "selon le nombre de victimes", l: "Éruptions majeures", c: "NOAA / NCEI", bg: 1, mn: 100000, leg: LEG_MORTS, u: "https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/hazards/MapServer/export?REQUEST=GetMap&bboxSR=3857&imageSR=3857&format=png32&transparent=true&f=image&layers=show:6" },
+    { w: 1, g: "ws", k: "wtsun", n: "Tsunamis", h: "ceux recensés par la NOAA", l: "Tsunamis", c: "NOAA / NCEI", bg: 1, mn: 200000, leg: [["#00ff00", "Tsunami"]], u: "https://gis.ngdc.noaa.gov/arcgis/rest/services/web_mercator/hazards/MapServer/export?REQUEST=GetMap&bboxSR=3857&imageSR=3857&format=png32&transparent=true&f=image&layers=show:0" },
+    { w: 1, g: "wc", k: "wt1", n: "Température de l'air", h: "janvier 2024", l: "Température de l'air, janvier 2024", c: "NASA EOSDIS GIBS / MERRA-2", mn: 1000000, leg: LEG_AIR, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MERRA2_2m_Air_Temperature_Monthly&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-01-01" },
+    { w: 1, g: "wc", k: "wt7", n: "Température de l'air", h: "juillet 2024", l: "Température de l'air, juillet 2024", c: "NASA EOSDIS GIBS / MERRA-2", mn: 1000000, leg: LEG_AIR, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MERRA2_2m_Air_Temperature_Monthly&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-07-01" },
+    { w: 1, g: "wc", k: "wpl1", n: "Précipitations", h: "janvier 2024", l: "Précipitations, janvier 2024", c: "NASA EOSDIS GIBS / MERRA-2", mn: 1000000, leg: LEG_PLUIE, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MERRA2_Precipitation_Bias_Corrected_Monthly&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-01-01" },
+    { w: 1, g: "wc", k: "wpl7", n: "Précipitations", h: "juillet 2024", l: "Précipitations, juillet 2024", c: "NASA EOSDIS GIBS / MERRA-2", mn: 1000000, leg: LEG_PLUIE, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MERRA2_Precipitation_Bias_Corrected_Monthly&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-07-01" },
+    { w: 1, g: "wc", k: "wmer1", n: "Température de la mer", h: "15 janvier 2024", l: "Température de la mer, 15 janvier 2024", c: "NASA EOSDIS GIBS / JPL MUR", bg: 1, mn: 200000, leg: LEG_MER, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GHRSST_L4_MUR_Sea_Surface_Temperature&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-01-15" },
+    { w: 1, g: "wc", k: "wmer7", n: "Température de la mer", h: "15 juillet 2024", l: "Température de la mer, 15 juillet 2024", c: "NASA EOSDIS GIBS / JPL MUR", bg: 1, mn: 200000, leg: LEG_MER, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GHRSST_L4_MUR_Sea_Surface_Temperature&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-07-15" },
+    { w: 1, g: "wc", k: "wneige1", n: "Couverture neigeuse", h: "janvier 2024", l: "Couverture neigeuse, janvier 2024", c: "NASA EOSDIS GIBS / MODIS", bg: 1, mn: 1000000, leg: LEG_NEIGE, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-01-01" },
+    { w: 1, g: "wc", k: "wneige7", n: "Couverture neigeuse", h: "juillet 2024", l: "Couverture neigeuse, juillet 2024", c: "NASA EOSDIS GIBS / MODIS", bg: 1, mn: 1000000, leg: LEG_NEIGE, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MODIS_Terra_L3_Snow_Cover_Monthly_Average_Pct&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-07-01" },
+    { w: 1, g: "wv", k: "wndvi1", n: "Activité de la végétation", h: "janvier 2024 (indice NDVI)", l: "Végétation, janvier 2024", c: "NASA EOSDIS GIBS / MODIS", bg: 1, mn: 200000, leg: LEG_NDVI, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MODIS_Terra_L3_NDVI_16Day&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-01-01" },
+    { w: 1, g: "wv", k: "wndvi7", n: "Activité de la végétation", h: "juillet 2024 (indice NDVI)", l: "Végétation, juillet 2024", c: "NASA EOSDIS GIBS / MODIS", bg: 1, mn: 200000, leg: LEG_NDVI, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MODIS_Terra_L3_NDVI_16Day&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-07-11" },
+    { w: 1, g: "wv", k: "wsol2001", n: "Occupation du sol", h: "2001, forêts, savanes, cultures, déserts", l: "Occupation du sol 2001", c: "NASA EOSDIS GIBS / MODIS", mn: 200000, leg: LEG_SOL, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2001-01-01" },
+    { w: 1, g: "wv", k: "wsol2024", n: "Occupation du sol", h: "2024, forêts, savanes, cultures, déserts", l: "Occupation du sol 2024", c: "NASA EOSDIS GIBS / MODIS", mn: 200000, leg: LEG_SOL, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-01-01" },
+    { w: 1, g: "wp", k: "wpop2000", n: "Densité de population", h: "2000", l: "Population 2000", c: "NASA EOSDIS GIBS / CIESIN GPWv4", bg: 1, mn: 200000, leg: LEG_POP, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GPW_Population_Density_2000&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { w: 1, g: "wp", k: "wpop2020", n: "Densité de population", h: "2020", l: "Population 2020", c: "NASA EOSDIS GIBS / CIESIN GPWv4", bg: 1, mn: 200000, leg: LEG_POP, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GPW_Population_Density_2020&FORMAT=image/png&TRANSPARENT=TRUE" },
   ];
   // Reconnaît une couche thématique à l'adresse de son image : le plan et la légende suivent donc aussi dans les liens partagés
-  const mapKey = u => { try { const p = new URL(u), q = p.searchParams; return p.host + p.pathname + "|" + q.get("LAYERS"); } catch { return ""; } };
+  const mapKey = u => { try { const p = new URL(u), q = p.searchParams; return p.host + p.pathname + "|" + (q.get("LAYERS") || q.get("layers")) + "|" + (q.get("TIME") || ""); } catch { return ""; } };
   const THEMES = new Map(MAP_LAYERS.filter(L => L.bg || L.leg).map(L => [mapKey(L.u), L]));
   const themeOf = u => /REQUEST=GetMap/i.test(u || "") ? THEMES.get(mapKey(u)) : undefined;
-  function fondUrl(u) {   // plan IGN, même cadrage et même taille que la couche posée dessus
+  function fondUrl(u) {   // plan IGN (ou relief mondial), même cadrage et même taille que la couche posée dessus
     const L = themeOf(u); if (!L || !L.bg) return "";
     const q = new URL(u).searchParams;
-    return `${MAP_LAYERS.find(z => z.k === "plan").u}&BBOX=${q.get("BBOX")}&WIDTH=${q.get("WIDTH")}&HEIGHT=${q.get("HEIGHT")}`;
+    return `${MAP_LAYERS.find(z => z.k === (L.w ? "wgebco" : "plan")).u}&BBOX=${q.get("BBOX")}&WIDTH=${q.get("WIDTH")}&HEIGHT=${q.get("HEIGHT")}`;
   }
   function legendNode(L) {
     const d = document.createElement("div"), b = document.createElement("b");
     b.textContent = L.n; d.appendChild(b);
     if (typeof L.leg === "string") { const i = document.createElement("img"); i.alt = "Légende : " + L.n; i.src = L.leg; d.appendChild(i); }
-    else L.leg.forEach(([col, txt]) => { const r = document.createElement("div"), s = document.createElement("i"); r.className = "li"; s.style.background = col; r.append(s, txt); d.appendChild(r); });
+    else if (L.leg.cols) {
+      const g = document.createElement("div"), t = document.createElement("div"); g.className = "gr"; t.className = "grt";
+      g.style.background = `linear-gradient(90deg, ${L.leg.cols.join(", ")})`;
+      L.leg.reperes.forEach(x => { const e = document.createElement("span"); e.textContent = x; t.appendChild(e); });
+      d.append(g, t);
+    }
+    else L.leg.forEach(([col, txt]) => { const r = document.createElement("div"), s = document.createElement("i"); r.className = "li"; s.style.background = col; if (col) r.append(s); r.append(txt); d.appendChild(r); });
     return d;
   }
 
@@ -839,7 +900,7 @@
     const legBox = document.createElement("div"); legBox.className = "legbox hidden";
     const setLegend = () => {
       const l = themeOf(shown.l), r = themeOf(shown.r);
-      const has = [l, r].map(L => L && L.leg ? L : null), same = has[0] && has[1] && String(has[0].leg) === String(has[1].leg);
+      const has = [l, r].map(L => L && L.leg ? L : null), same = has[0] && has[1] && JSON.stringify(has[0].leg) === JSON.stringify(has[1].leg);
       legBox.innerHTML = "";
       if (has[0]) legBox.appendChild(legendNode(has[0]));
       if (has[1] && !same) { const n = legendNode(has[1]); n.className = "lr"; legBox.appendChild(n); }
@@ -1696,23 +1757,43 @@
     ["k", "Risques", "Inondations, mouvements de terrain, argiles, cavités et radon."],
     ["v", "Forêts et nature", "La végétation, les zones humides et les espaces naturels reconnus."],
     ["t", "Occupation du sol", "Villes, cultures, forêts : ce qui couvre le sol, et la population."],
+    ["wr", "Relief et pays", "Le relief des terres et des océans, les pays et les villes.", 1],
+    ["ws", "Séismes et volcans", "Séismes, volcans, éruptions et tsunamis, avec ou sans les limites des plaques.", 1],
+    ["wg", "Géologie et plaques", "Les roches, l'âge des fonds océaniques et les limites des plaques. À regarder à l'échelle d'un océan ou d'un continent.", 1],
+    ["wi", "Images satellite", "La Terre vue de l'espace, de jour et de nuit.", 1],
+    ["wc", "Climat", "Températures, pluies et neige : comparez janvier et juillet.", 1],
+    ["wv", "Végétation et sols", "La végétation selon la saison, et ce qui couvre le sol en 2001 et en 2024.", 1],
+    ["wp", "Population", "Le nombre d'habitants au km², en 2000 et en 2020.", 1],
   ];
-  const MAP_W = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000];   // largeur au sol, en mètres
+  // France ou Monde : chaque zone garde son lieu, son cadrage, ses résultats de recherche et son onglet
+  let monde = 0;
+  const deZone = L => !!L.w === !!monde;
+  const TOUR = 40075017;   // largeur du monde entier dans la projection des cartes
+  const MAP_WM = [10000, 20000, 50000, 100000, 200000, 500000, 1e6, 2e6, 5e6, 1e7, 2e7, 4e7];
+  let MAP_W = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000];   // largeur au sol, en mètres
   const map = { x: null, y: null, z: 3, name: "" };
   const R_EARTH = 6378137;
   const merc = (lon, lat) => [R_EARTH * lon * Math.PI / 180, R_EARTH * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
-  const mapMercW = () => MAP_W[map.z] / Math.cos(2 * Math.atan(Math.exp(map.y / R_EARTH)) - Math.PI / 2);
+  const mapMercW = () => { const w = MAP_W[map.z] / Math.cos(2 * Math.atan(Math.exp(map.y / R_EARTH)) - Math.PI / 2); return monde ? (map.z === MAP_W.length - 1 ? TOUR : Math.min(w, TOUR)) : w; };
+  function mapClamp() {   // la vue ne sort pas de la carte du monde
+    if (!monde || map.x === null) return;
+    for (let i = 0; i < 3; i++) {   // la largeur dépend de la latitude : quelques passes suffisent
+      const hw = mapMercW() / 2, mx = Math.max(0, TOUR / 2 - hw), my = Math.max(0, TOUR / 2 - hw / 1.6);
+      map.x = Math.max(-mx, Math.min(mx, map.x)); map.y = Math.max(-my, Math.min(my, map.y));
+    }
+  }
   function mapBbox() { const hw = mapMercW() / 2, hh = hw / 1.6; return [map.x - hw, map.y - hh, map.x + hw, map.y + hh].map(Math.round).join(","); }
-  const mapUrl = (L, w, h) => `${L.u}&BBOX=${mapBbox()}&WIDTH=${w}&HEIGHT=${h}`;
-  const fmtW = m => m >= 1000 ? `${m / 1000} km` : `${m} m`;
+  const mapUrl = (L, w, h) => `${L.u}&BBOX=${mapBbox()}&WIDTH=${w}&HEIGHT=${h}${/\/export\?/.test(L.u) ? `&size=${w},${h}` : ""}`;   // size : serveurs ArcGIS (NOAA)
+  const fmtW = m => m >= 4e7 ? "monde entier" : m >= 1000 ? `${(m / 1000).toLocaleString("fr-FR")} km` : `${m} m`;
   function mapRender() {
+    mapClamp();
     const ok = map.x !== null;
     $("mapImg").hidden = $("mapScale").hidden = !ok;
     $("mapBox").querySelector(".ph").hidden = ok;
     if (ok) {
       const img = $("mapImg");
       img.onload = () => { img.style.transform = ""; img.style.transformOrigin = ""; };
-      img.src = mapUrl(MAP_LAYERS.find(L => L.k === "o"), 800, 500);
+      img.src = mapUrl(MAP_LAYERS.find(L => L.k === (monde ? "ws16" : "o")), 800, 500);
       clearTimeout(mapThumbT); mapThumbT = setTimeout(mapThumbs, 500);
       $("mapScale").textContent = `Largeur : ${fmtW(MAP_W[map.z])}`;
     }
@@ -1726,13 +1807,14 @@
   let mapThumbT;
   function mapRange() {   // une couche illisible à cette largeur est mise de côté, et retrouve sa coche au bon cadrage
     const w = MAP_W[map.z];
-    $("mapLayers").querySelectorAll("input").forEach(i => { const L = MAP_LAYERS.find(z => z.k === i.value); i.disabled = map.x !== null && (w < (L.mn || 0) || w > (L.mx || Infinity)); });
+    $("mapLayers").querySelectorAll("input").forEach(i => { const L = MAP_LAYERS.find(z => z.k === i.value); i.disabled = !deZone(L) || map.x !== null && (w < (L.mn || 0) || w > (L.mx || Infinity)); });
     mapCounts();
   }
   function mapThumbs() {   // vignettes de chaque couche avec le cadrage choisi
     if (map.x === null) return;
     $("mapLayers").querySelectorAll("label").forEach(lab => {
       const L = MAP_LAYERS.find(z => z.k === lab.dataset.k);
+      if (!deZone(L)) return;
       let im = lab.querySelector("img");
       const w = MAP_W[map.z], msg = w < (L.mn || 0) ? `Dézoomez : visible à partir de ${fmtW(L.mn)} de large` : w > (L.mx || Infinity) ? `Zoomez : visible jusqu'à ${fmtW(L.mx)} de large` : "";
       lab.classList.toggle("off", !!msg);
@@ -1747,7 +1829,7 @@
     });
   }
   const mapCard = L => `<label data-k="${L.k}"><div class="th"></div><div class="cap"><input type="checkbox" value="${L.k}"${L.on ? " checked" : ""}><span>${L.n}<small>${L.h}</small></span></div></label>`;
-  $("mapTabs").innerHTML = MAP_GROUPS.map(([g, t]) => `<button type="button" role="tab" id="tab-${g}" data-g="${g}" aria-controls="grp-${g}">${t}<span class="nb"></span></button>`).join("");
+  $("mapTabs").innerHTML = MAP_GROUPS.map(([g, t, , w]) => `<button type="button" role="tab"${w ? " hidden" : ""} id="tab-${g}" data-g="${g}" aria-controls="grp-${g}">${t}<span class="nb"></span></button>`).join("");
   $("mapLayers").innerHTML = MAP_GROUPS.map(([g, , d]) => `<div role="tabpanel" id="grp-${g}" data-g="${g}" aria-labelledby="tab-${g}"><p>${d}</p><div class="maplayers">${MAP_LAYERS.filter(L => L.g === g).map(mapCard).join("")}</div></div>`).join("");
   function mapTab(g) {
     $("mapTabs").querySelectorAll("button").forEach(b => { const on = b.dataset.g === g; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
@@ -1756,7 +1838,7 @@
   $("mapTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) mapTab(b.dataset.g); });
   $("mapTabs").addEventListener("keydown", e => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!step) return;
-    const bs = [...$("mapTabs").children], b = bs[(bs.indexOf(document.activeElement) + step + bs.length) % bs.length];
+    const bs = [...$("mapTabs").children].filter(b => !b.hidden), b = bs[(bs.indexOf(document.activeElement) + step + bs.length) % bs.length];
     e.preventDefault(); mapTab(b.dataset.g); b.focus();
   });
   mapTab("p");
@@ -1764,7 +1846,7 @@
     const inputs = [...$("mapLayers").querySelectorAll("input:checked")];
     $("mapTabs").querySelectorAll("button").forEach(b => { const n = inputs.filter(i => !i.disabled && i.closest("[role=tabpanel]").dataset.g === b.dataset.g).length; b.querySelector(".nb").textContent = n || ""; });
     const byKey = new Map(inputs.map(i => [i.value, i]));
-    const sel = MAP_LAYERS.filter(L => byKey.has(L.k));
+    const sel = MAP_LAYERS.filter(L => byKey.has(L.k) && deZone(L));
     let rank = 0;
     $("mapSel").replaceChildren(...sel.map(L => {
       const b = document.createElement("button"), off = byKey.get(L.k).disabled;
@@ -1786,6 +1868,56 @@
     if ($("mapLayers").querySelectorAll("input:checked:not(:disabled)").length > 6) { e.target.checked = false; mapRender(); setMsg($("mapMsg"), "Six couches au maximum : retirez-en une pour en ajouter une autre.", "warn"); return; }
     mapRender();
   });
+  const zones = [null, { x: 0, y: 2.5e6, z: MAP_WM.length - 1, name: "Monde", tab: "wr", q: "", res: [] }];
+  const MAP_W_FR = MAP_W;
+  function mapZone(m) {
+    if (m === monde) return;
+    zones[monde] = { ...map, tab: $("mapTabs").querySelector("[aria-selected=true]").dataset.g, q: $("mapQ").value, res: [...$("mapRes").childNodes] };
+    const { tab, q, res, ...vue } = zones[m];
+    monde = m; MAP_W = m ? MAP_WM : MAP_W_FR;
+    Object.assign(map, vue);
+    $("mapQ").value = q; $("mapRes").replaceChildren(...res);
+    zoneTxt(); mapTab(tab); mapRender();
+  }
+  function zoneTxt() {
+    $("mapZoneTxt").textContent = monde ? "Pays, volcans, océans, villes du monde : jusqu'à la Terre entière." : "Les couches les plus détaillées, pour la France métropolitaine.";
+    $("mapQ").placeholder = monde ? "Ex. : Japon, Etna, fosse des Mariannes, Sahara" : "Ex. : puy de Dôme, Ault, Chamonix, 12 rue de la Paix Paris";
+    $("mapTabs").querySelectorAll("button").forEach(b => { b.hidden = !!MAP_GROUPS.find(g => g[0] === b.dataset.g)[3] !== !!monde; });
+    $("mapDlg").querySelectorAll("[data-zone]").forEach(p => { p.hidden = p.dataset.zone !== (monde ? "1" : ""); });
+  }
+  zoneTxt();
+  $("mapDlg").querySelectorAll("[name=mapZone]").forEach(i => i.addEventListener("change", () => mapZone(+i.value)));
+
+  // Recherche mondiale : OpenStreetMap (pays, villes, volcans, avec leur étendue) et Wikipédia (fosses, failles, dorsales…)
+  let nomiAt = 0;
+  async function searchMonde(q) {
+    const wait = nomiAt + 1100 - Date.now();   // règle de Nominatim : une demande par seconde au plus
+    if (wait > 0) await new Promise(f => setTimeout(f, wait));
+    nomiAt = Date.now();
+    const json = async u => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.json(); };
+    const [a, b] = await Promise.allSettled([
+      json("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=fr&q=" + encodeURIComponent(q)),
+      json("https://fr.wikipedia.org/w/api.php?origin=*&action=query&format=json&generator=search&gsrlimit=6&prop=coordinates|description&colimit=max&gsrsearch=" + encodeURIComponent(q)),
+    ]);
+    if (a.status === "rejected" && b.status === "rejected") throw new Error("recherche");
+    const nomi = (a.value || []).map(x => {
+      const p = x.display_name.split(",").map(t => t.trim()), lat = +x.lat, lon = +x.lon, [s, n, o, e] = x.boundingbox.map(Number);
+      // Cadrage sur toute l'étendue ; mais si des îles lointaines la décentrent (France, Chili, Pays-Bas…), on reste autour du lieu principal
+      const [px, py] = merc(lon, lat), [x0, y0] = merc(o, Math.max(-84, s)), [x1, y1] = merc(e, Math.min(84, n));
+      const axe = (c, d, f) => { const t = (c - d) / (f - d); return t > 0.25 && t < 0.75 ? [(d + f) / 2, f - d] : [c, 2.6 * Math.min(c - d, f - c)]; };
+      const [cy, h] = axe(py, y0, y1), [cx, l] = e - o > 180 ? [px, 0] : axe(px, x0, x1);
+      const w = Math.max(l, h * 1.6) * Math.cos(lat * Math.PI / 180);
+      return { lat, lon, x: cx, y: cy, w, name: p[0], txt: p.length > 1 ? `${p[0]} (${p[p.length - 1]})` : p[0], imp: x.importance };
+    });
+    const wiki = Object.values(b.value?.query?.pages || {}).filter(p => p.coordinates).sort((x, y) => x.index - y.index).slice(0, 4).map(p => ({
+      lat: p.coordinates[0].lat, lon: p.coordinates[0].lon, name: p.title, txt: p.title + (p.description ? ` (${p.description.length > 45 ? p.description.slice(0, 44).trim() + "…" : p.description})` : ""),
+      w: /océan|continent/i.test(p.title) ? 1e7 : /fosse|dorsale|faille|rift|plaque|désert|\bmer\b/i.test(p.title) ? 2e6 : 5e5,
+    }));
+    const out = [];
+    for (const x of !nomi.length || nomi[0].imp < 0.3 ? [...wiki, ...nomi] : [...nomi, ...wiki])
+      if (!out.some(o => o.txt === x.txt || o.name.toLowerCase() === x.name.toLowerCase() && Math.abs(o.lat - x.lat) + Math.abs(o.lon - x.lon) < 6)) out.push(x);
+    return out.slice(0, 6);
+  }
   function openMap() { $("mapDlg").showModal(); mapRender(); if (map.x === null) $("mapQ").focus(); }
   $("newChoice").addEventListener("click", e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); $("modeDlg").showModal(); });
   // Nouvelle comparaison : si le formulaire contenait une comparaison en cours de modification, on repart d'un formulaire vide
@@ -1797,9 +1929,35 @@
     if (!q) return;
     const box = $("mapRes");
     box.textContent = "Recherche…";
+    if (monde) {
+      if (searchMonde.busy) return;
+      searchMonde.busy = true;
+      try {
+        const res = await searchMonde(q);
+        if (!monde) { zones[1].res = []; return; }   // on est repassé en France entre-temps
+        box.textContent = "";
+        if (!res.length) { box.textContent = "Aucun lieu trouvé. Essayez un autre nom, ou placez-vous directement sur la carte."; return; }
+        const bs = res.map(x => {
+          const b = document.createElement("button"); b.type = "button"; b.textContent = x.txt;
+          b.onclick = () => {
+            [map.x, map.y] = "x" in x ? [x.x, x.y] : merc(x.lon, Math.max(-80, Math.min(80, x.lat)));
+            const z = MAP_WM.findIndex(w => w >= Math.max(50000, x.w * 1.05));
+            map.z = z < 0 ? MAP_WM.length - 1 : z; map.name = x.name;
+            bs.forEach(o => o.classList.toggle("on", o === b));
+            mapRender();
+          };
+          return b;
+        });
+        const cr = document.createElement("small"); cr.textContent = "Recherche : © OpenStreetMap (Nominatim) et Wikipédia";
+        box.append(...bs, cr); bs[0].click();
+      } catch { if (monde) box.textContent = "La recherche de lieu ne répond pas. Vous pouvez vous placer directement sur la carte."; }
+      finally { searchMonde.busy = false; }
+      return;
+    }
     try {
       const r = await fetch("https://data.geopf.fr/geocodage/completion?type=PositionOfInterest,StreetAddress&maximumResponses=5&text=" + encodeURIComponent(q));
       const j = await r.json();
+      if (monde) { zones[0].res = []; return; }
       const res = (j.results || []).filter(x => Number.isFinite(x.x) && Number.isFinite(x.y));
       box.innerHTML = "";
       if (!res.length) { box.textContent = "Aucun lieu trouvé. Essayez un autre nom ou ajoutez la commune."; return; }
@@ -1815,7 +1973,7 @@
         box.appendChild(b);
         if (i === 0) pick(x, b);
       });
-    } catch { box.textContent = "La recherche de lieu ne répond pas. Vérifiez la connexion, puis réessayez."; }
+    } catch { if (monde) zones[0].res = []; else box.textContent = "La recherche de lieu ne répond pas. Vérifiez la connexion, puis réessayez."; }
   });
   $("mapIn").addEventListener("click", () => { if (map.z > 0) { map.z--; mapRender(); } });
   $("mapOut").addEventListener("click", () => { if (map.z < MAP_W.length - 1) { map.z++; mapRender(); } });
@@ -1827,9 +1985,11 @@
     function zoomAt(z, ox, oy) {
       z = Math.max(0, Math.min(MAP_W.length - 1, z));
       if (z === map.z) return false;
-      const k = mapMercW() / box.clientWidth, f = MAP_W[z] / MAP_W[map.z];
+      const w0 = mapMercW(), z0 = map.z, k = w0 / box.clientWidth;
+      map.z = z;
+      const f = monde ? mapMercW() / w0 : MAP_W[z] / MAP_W[z0];
       map.x += ox * k * (1 - f); map.y -= oy * k * (1 - f);
-      map.z = z; mapRender(); return true;
+      mapRender(); return true;
     }
     const rel = (cx, cy) => { const r = box.getBoundingClientRect(); return [cx - r.left - r.width / 2, cy - r.top - r.height / 2, cx - r.left, cy - r.top]; };
     let wheelAcc = 0;
@@ -1845,10 +2005,10 @@
       wheelAcc = 0;
       const [ox, oy, px, py] = rel(e.clientX, e.clientY);
       const z = map.z + (e.deltaY > 0 ? 1 : -1);
-      const before = map.z;
+      const avant = mapMercW();
       if (zoomAt(z, ox, oy)) {
         img.style.transformOrigin = `${px}px ${py}px`;
-        img.style.transform = `scale(${MAP_W[before] / MAP_W[map.z]})`;
+        img.style.transform = `scale(${avant / mapMercW()})`;
       }
     }, { passive: false });
     box.addEventListener("pointerdown", e => {
