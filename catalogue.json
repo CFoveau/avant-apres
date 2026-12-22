@@ -90,6 +90,23 @@
    "cb": "Photo et annotations : Christophe Foveau"
   },
   {
+   "cat": "Brute / annotée",
+   "m": [
+    "SVT"
+   ],
+   "t": "Lire une radiographie du thorax",
+   "d": "Radiographie thoracique de face, brute puis annotée : les os, qui arrêtent les rayons X, apparaissent en blanc (côtes, clavicules, colonne vertébrale, en orange) ; l'air laisse passer les rayons et apparaît en noir (poumons, trachée, poche d'air de l'estomac) ; le cœur et le diaphragme, plus denses que l'air, donnent des ombres claires (en bleu). Attention : la droite du patient est à gauche de l'image.",
+   "credit": "Radiographie : NIH Clinical Center (jeu de données ChestX-ray14), usage libre. Annotations réalisées pour Comparo.",
+   "la": "Radiographie brute",
+   "lb": "Radiographie annotée",
+   "a": "radio-thorax-brute.jpg",
+   "b": "radio-thorax-annotee.jpg",
+   "w": 1024,
+   "h": 1024,
+   "ca": "Radiographie : NIH Clinical Center",
+   "cb": "Radiographie : NIH Clinical Center · annotations Comparo"
+  },
+  {
    "cat": "Mode quiz",
    "a": "fond-oeil-brut.jpg",
    "b": "fond-oeil-annote.jpg",
