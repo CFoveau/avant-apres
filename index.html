@@ -94,6 +94,21 @@
                    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='white' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
                    background-repeat: no-repeat; background-position: right 7px center; background-size: 9px; }
   .ba-labels select.tag option { color: #000; background: #fff; text-transform: none; }
+  /* ---------- Mode transparence : l'image 1 s'efface peu à peu devant l'image 2, le curseur est dans la bande d'étiquettes ---------- */
+  .ba-labels .fader { display: none; }
+  .bawrap .ba.fade { cursor: ew-resize; touch-action: pan-y; }
+  .bawrap .ba.fade.zoomed { cursor: grab; touch-action: none; }
+  .ba.fade .bar, .ba-labels.fade .bbar { display: none; }
+  .bawrap .ba.fade .before { clip-path: none; opacity: calc(var(--posn, 50) / 100); }
+  .ba-labels.fade { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+  .ba-labels.fade .lab.l, .ba-labels.fade .lab.r { position: static; flex: 0 1 auto; max-width: 36%; }
+  .ba-labels.fade .lab.l::after, .ba-labels.fade .lab.r::before { content: none; }
+  .ba-labels.fade .fader { display: block; flex: 1 1 0; min-width: 60px; height: 26px; margin: 0; cursor: pointer; accent-color: #fff; touch-action: none; }
+  .bawrap.locked .fader { visibility: hidden; }
+  .ba.locked .zoombar .zf { display: none; }
+  .ba .zoombar .zf svg { width: 20px; height: 20px; }
+  .ba .zoombar .zf .ib, .ba.fade .zoombar .zf .it { display: none; }
+  .ba.fade .zoombar .zf .ib { display: block; }
   .extra { display: grid; grid-template-columns: 1fr 230px 44px; gap: 8px; align-items: end; margin-top: 10px; }
   .extra.imgrow + .extra.imgrow, .extra.imgrow + #extras { margin-top: 10px; }
   @media (max-width: 680px) {
@@ -138,6 +153,7 @@
   .bawrap.fs { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; z-index: 1000; }
   .bawrap.isfs .ba-labels { height: calc(30px + max(8px, env(safe-area-inset-top))); border-radius: 0; background: #111; }
   .bawrap.isfs .ba-labels .lab { top: max(8px, env(safe-area-inset-top)); }
+  .bawrap.isfs .ba-labels.fade { padding-top: max(8px, env(safe-area-inset-top)); }
   .bawrap.isfs .ba { flex: 1; min-height: 0; width: 100%; aspect-ratio: auto !important; border-radius: 0; }
   .bawrap.isfs .ba img { object-fit: contain; }
   /* ---------- Mode quiz ---------- */
@@ -156,6 +172,7 @@
   .bawrap.isfs .quiz { order: -1; margin: 0; border-radius: 0; padding-top: max(10px, env(safe-area-inset-top)); }
   .bawrap.isfs:has(.quiz) .ba-labels { height: 36px; }
   .bawrap.isfs:has(.quiz) .ba-labels .lab { top: 4px; }
+  .bawrap.isfs:has(.quiz) .ba-labels.fade { padding-top: 0; }
   body.embed .quiz { margin: 0; border-radius: 0; padding: 6px 10px; height: 52px; box-sizing: border-box; }
   body.embed .quiz .qtext { font-size: 13.5px; }
   body.embed .quiz button { padding: 7px 11px; font-size: 13px; }
@@ -198,7 +215,7 @@
   .ba.horiz .bar { top: var(--pos, 50%); bottom: auto; left: 0; right: 0; width: auto; height: 3px; margin: -1.5px 0 0 0; }
   .ba.horiz .knob svg { transform: rotate(90deg); }
   .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
-  @media (max-width: 680px) { .opts { grid-template-columns: 1fr; } }
+  @media (max-width: 680px) { .opts { grid-template-columns: minmax(0, 1fr); } .opts .seg label { padding: 8px 9px; font-size: 13px; } }
   .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .seg label { margin: 0; padding: 8px 14px; font-weight: 600; cursor: pointer; font-size: 14px; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
@@ -508,14 +525,15 @@
     <textarea id="desc" maxlength="1000" placeholder="Ex. : Faites glisser la barre pour mesurer le recul du glacier en un siècle. Ce texte s'affiche sous la comparaison et sert de texte alternatif."></textarea>
     <div class="opts">
       <div>
-        <label>Barre de comparaison</label>
-        <div class="seg" role="radiogroup" aria-label="Orientation de la barre">
-          <label><input type="radio" name="orient" value="v" checked>Verticale (gauche / droite)</label>
-          <label><input type="radio" name="orient" value="h">Horizontale (haut / bas)</label>
+        <label>Type de comparaison</label>
+        <div class="seg" role="radiogroup" aria-label="Type de comparaison">
+          <label><input type="radio" name="orient" value="v" checked>Barre verticale</label>
+          <label><input type="radio" name="orient" value="h">Barre horizontale</label>
+          <label><input type="radio" name="orient" value="f">Transparence</label>
         </div>
       </div>
       <div>
-        <label for="startPos">Position de départ de la barre (%)</label>
+        <label for="startPos" id="startLab">Position de départ de la barre (%)</label>
         <div class="range">
           <input id="startRange" type="range" min="0" max="100" step="1" value="50" aria-label="Position de départ">
           <input id="startPos" type="number" min="0" max="100" step="1" value="50">
@@ -708,7 +726,7 @@
       <div class="after"><img alt=""><span class="credit-tag"></span></div>
       <div class="before"><img alt=""><span class="credit-tag"></span></div>
       <div class="bar"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div></div>
-      <div class="zoombar"><button type="button" class="zr" title="Revenir à la vue entière">Vue entière</button><button type="button" class="zo" title="Dézoomer" aria-label="Dézoomer">−</button><button type="button" class="zi" title="Zoomer" aria-label="Zoomer">+</button></div>
+      <div class="zoombar"><button type="button" class="zf"><svg class="it" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg><svg class="ib" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></button><button type="button" class="zr" title="Revenir à la vue entière">Vue entière</button><button type="button" class="zo" title="Dézoomer" aria-label="Dézoomer">−</button><button type="button" class="zi" title="Zoomer" aria-label="Zoomer">+</button></div>
       <button type="button" class="fsbtn" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="fslabel">✕ Quitter le plein écran</span></button>`;
     const fsb = box.querySelector(".fsbtn");
     fsb.addEventListener("pointerdown", e => e.stopPropagation());
@@ -721,12 +739,12 @@
     imgAfter.alt = (c.lb || "Après") + (alt ? " : " + alt : "");
     const wrap = document.createElement("div"); wrap.className = "bawrap";
     const labels = document.createElement("div"); labels.className = "ba-labels" + (horiz ? " horiz" : "");
-    labels.innerHTML = '<span class="bbar"></span><span class="lab l"><span class="tag l"></span></span><span class="lab r"><span class="tag r"></span></span>';
+    labels.innerHTML = '<span class="bbar"></span><span class="lab l"><span class="tag l"></span></span><input class="fader" type="range" min="0" max="100" step="1" aria-label="Transparence : à gauche l\'image 1, à droite l\'image 2"><span class="lab r"><span class="tag r"></span></span>';
     wrap.append(labels, box);
     const tl = labels.querySelector(".tag.l"), tr = labels.querySelector(".tag.r");
     tl.textContent = c.la ?? "Avant"; tr.textContent = c.lb ?? "Après";
     tl.classList.toggle("hidden", !tl.textContent); tr.classList.toggle("hidden", !tr.textContent);
-    if (!tl.textContent && !tr.textContent && !(c.x && c.x.length)) labels.classList.add("hidden");
+    const noLabels = !tl.textContent && !tr.textContent && !(c.x && c.x.length);
     const layers = [{ u: c.a, l: c.la ?? "Avant", c: c.ca || "" }, { u: c.b, l: c.lb ?? "Après", c: c.cb || "" }, ...((c.x || []).filter(z => z && z.u))];
     if (layers.length > 2) {
       const mkSel = (tag, idx, img, side) => {
@@ -747,13 +765,15 @@
       mkSel(tl, 0, imgBefore, "l"); mkSel(tr, 1, imgAfter, "r");
     }
 
-    let pos = 50;
+    let pos = 50;   // part de l'image 1 affichée, en % : côté gauche de la barre, ou opacité en mode transparence
+    let fade = false;
+    const fader = labels.querySelector(".fader");
     // Étiquette masquée quand son côté devient trop étroit pour qu'elle reste lisible
     const [labL, labR] = labels.querySelectorAll(".lab");
     const swap = false;   // image 1 à gauche de la barre, image 2 à droite ; les flèches, collées à la barre, indiquent le sens à tirer
     // Chaque étiquette se place contre la barre, du côté de son image ; trop près d'un bord, elle reste calée au bord
     const squeeze = () => {
-      if (horiz) return;
+      if (horiz || fade) return;
       const W = labels.clientWidth; if (!W) return;
       const x = W * pos / 100, M = 6, G = 8;
       const cap = Math.max(40, (W - 3 * M) / 2) + "px";
@@ -778,11 +798,26 @@
       pos = Math.max(0, Math.min(100, p));
       box.style.setProperty("--pos", pos + "%");
       labels.style.setProperty("--pos", pos + "%");
-      box.setAttribute("aria-valuenow", Math.round(pos));
+      box.style.setProperty("--posn", pos);
+      fader.value = 100 - pos;   // curseur à gauche = image 1, à droite = image 2, comme les étiquettes
+      box.setAttribute("aria-valuenow", Math.round(fade ? 100 - pos : pos));
       squeeze();
+    };
+    const setFade = on => {
+      fade = on;
+      box.classList.toggle("fade", on); labels.classList.toggle("fade", on);
+      labels.classList.toggle("hidden", noLabels && !on);   // sans étiquettes, la bande ne sert qu'au curseur
+      [labL, labR].forEach(E => { E.style.left = E.style.maxWidth = ""; E.classList.remove("edge"); });
+      box.setAttribute("aria-label", on ? "Curseur de transparence entre les deux images" : "Curseur de comparaison d'images");
+      box.setAttribute("aria-orientation", horiz && !on ? "vertical" : "horizontal");
+      const zf = box.querySelector(".zf");
+      zf.title = on ? "Revenir à la barre" : "Passer en transparence";
+      zf.setAttribute("aria-label", zf.title);
+      set(pos);
     };
     const start = Number.isFinite(+c.p) && c.p !== "" && c.p !== undefined ? +c.p : 50;
     set(start);
+    setFade(c.o === "f");
     // ----- Mode quiz : l'image 2 reste cachée jusqu'au clic sur « Voir la réponse » -----
     let locked = false;
     if (c.q) {
@@ -835,6 +870,8 @@
     const zb = box.querySelector(".zoombar");
     ["pointerdown", "dblclick"].forEach(ev => zb.addEventListener(ev, e => e.stopPropagation()));
     const centerZoom = f => { const r = box.getBoundingClientRect(); zoomAt(z * f, r.width / 2, r.height / 2); };
+    zb.querySelector(".zf").onclick = e => { e.stopPropagation(); glideId++; setFade(!fade); };
+    fader.addEventListener("input", () => { if (locked) return; glideId++; set(100 - fader.value); });
     zb.querySelector(".zi").onclick = e => { e.stopPropagation(); centerZoom(1.5); };
     zb.querySelector(".zo").onclick = e => { e.stopPropagation(); centerZoom(1 / 1.5); };
     zb.querySelector(".zr").onclick = e => { e.stopPropagation(); z = 1; applyTf(); };
@@ -874,7 +911,8 @@
       if (locked) { mode = "none"; return; }
       pos0 = pos;
       const [lx, ly, r] = local(e);
-      if (z > 1 && barDist(lx, ly, r) > 28) { mode = "pan"; g = { x: e.clientX, y: e.clientY, tx, ty }; box.style.cursor = "grabbing"; }
+      if (fade && z === 1) { mode = "fade"; glideId++; g = { x: e.clientX, pos }; }
+      else if (z > 1 && (fade || barDist(lx, ly, r) > 28)) { mode = "pan"; g = { x: e.clientX, y: e.clientY, tx, ty }; box.style.cursor = "grabbing"; }
       else {
         mode = "bar"; g = { x: e.clientX, y: e.clientY, moved: false };
         const to = target(e);
@@ -894,6 +932,8 @@
         applyTf();
       } else if (mode === "pan") {
         tx = g.tx + e.clientX - g.x; ty = g.ty + e.clientY - g.y; applyTf();
+      } else if (mode === "fade") {   // glisser sur l'image vers la droite : l'image 2 apparaît
+        set(g.pos - (e.clientX - g.x) / box.clientWidth * 100);
       } else if (mode === "bar") {
         if (!g.moved && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 4) return;   // simple clic : on laisse glisser
         g.moved = true; glideId++; fromEvent(e);
@@ -916,11 +956,11 @@
     });
     box.addEventListener("keydown", e => {
       if (locked) return;
-      const step = e.shiftKey ? 10 : 2;
+      const step = (e.shiftKey ? 10 : 2) * (fade ? -1 : 1);
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") { set(pos - step); e.preventDefault(); }
       else if (e.key === "ArrowRight" || e.key === "ArrowDown") { set(pos + step); e.preventDefault(); }
-      else if (e.key === "Home") { set(0); e.preventDefault(); }
-      else if (e.key === "End") { set(100); e.preventDefault(); }
+      else if (e.key === "Home") { set(fade ? 100 : 0); e.preventDefault(); }
+      else if (e.key === "End") { set(fade ? 0 : 100); e.preventDefault(); }
     });
 
     // Charge les deux images et mesure leur taille
@@ -1390,9 +1430,13 @@
   $("quizQ").addEventListener("input", refresh);
   $("addImg").addEventListener("click", () => { addExtra(); const r = $("extras").lastElementChild; r && r.querySelector(".xu").focus(); });
   function clampPos(v) { v = Math.round(+v); return Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 50; }
-  function setOrient(o) { document.querySelector(`input[name=orient][value="${o === "h" ? "h" : "v"}"]`).checked = true; }
+  function setOrient(o) { document.querySelector(`input[name=orient][value="${o === "h" || o === "f" ? o : "v"}"]`).checked = true; startLabel(); }
+  function startLabel() {
+    $("startLab").textContent = document.querySelector("input[name=orient]:checked").value === "f"
+      ? "Visibilité de l'image 1 au départ (%)" : "Position de départ de la barre (%)";
+  }
   function setPos(v) { $("startPos").value = $("startRange").value = clampPos(v); }
-  document.querySelectorAll("input[name=orient]").forEach(r => r.addEventListener("change", refresh));
+  document.querySelectorAll("input[name=orient]").forEach(r => r.addEventListener("change", () => { startLabel(); refresh(); }));
   $("startRange").addEventListener("input", () => { $("startPos").value = $("startRange").value; refresh(); });
   $("startPos").addEventListener("input", () => { $("startRange").value = clampPos($("startPos").value); refresh(); });
   $("startPos").addEventListener("change", () => setPos($("startPos").value));

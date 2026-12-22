@@ -86,6 +86,7 @@ Vos comparaisons enregistrées sont gardées dans le navigateur : ouvrez Comparo
 
 **Comparer**
 - Barre **verticale ou horizontale**, position de départ réglable de 0 à 100 %.
+- **Transparence** : un curseur fait apparaître peu à peu une image sur l'autre. À choisir à la création, ou à tout moment avec le bouton aux deux cercles, sur l'image ; le même bouton ramène la barre.
 - **Deux modes de création** : *manuelle* avec vos propres images, ou *automatique à partir d'une carte* : tapez un lieu en France, cadrez, choisissez de 2 à 6 couches IGN ou BRGM grâce à leurs vignettes : photos aériennes (huit périodes de 1950-1965 à aujourd'hui, infrarouge), cartes (Cassini, état-major, carte IGN des années 1950, plan IGN), relief et géologie (cartes géologiques au 1/50 000, 1/250 000 et 1/1 000 000, relief ombré, LiDAR HD). Liens, étiquettes et crédits se remplissent tout seuls.
 - **Jusqu'à 6 images** : un menu sur chaque étiquette choisit les deux images comparées (photo aérienne, carte géologique, carte de Cassini…).
 - **Étiquettes** libres dans une bande au-dessus de l'image : chacune suit la barre, du côté de son image, avec une flèche collée à la barre qui indique dans quel sens la tirer pour la découvrir (Début ▶ | ◀ Fin) ; un clic sur une étiquette affiche son image en entier. **Crédit facultatif** par image, affiché en petit dans un coin.
@@ -178,8 +179,8 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 | `t`, `d` | titre et description |
 | `la`, `lb` | étiquettes des deux images (par défaut « Avant » / « Après ») |
 | `c`, `lc` | images supplémentaires et leurs étiquettes (répétés, jusqu'à 4 fois) |
-| `o` | orientation : `v` verticale (par défaut) ou `h` horizontale |
-| `p` | position de départ de la barre, en % (50 par défaut) |
+| `o` | type de comparaison : `v` barre verticale (par défaut), `h` barre horizontale ou `f` transparence (fondu) |
+| `p` | position de départ de la barre, en % (50 par défaut) ; en transparence, visibilité de l'image 1 |
 | `w`, `h` | taille des images en pixels, pour réserver la bonne proportion |
 | `q` | question du mode quiz (active le mode quiz) |
 | `ca`, `cb` | crédit (source) facultatif de l'image 1 et de l'image 2, affiché en petit dans un coin de l'image |
