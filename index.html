@@ -281,9 +281,18 @@
   .mapbox .ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; text-align: center; padding: 10px; }
   .mode-choice p { margin-top: 14px; }
   .mode-choice .big-btn { margin-top: 10px; color: inherit; text-decoration: none; }
-  .mapfam details { border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; margin: 8px 0; }
-  .mapfam summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 10px 2px; }
-  .mapfam .nb { color: var(--accent); font-weight: 600; font-size: 13px; }
+  .maptabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .maptabs button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .maptabs button[aria-selected=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .maptabs .nb:not(:empty) { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 12px; line-height: 18px; text-align: center; }
+  .maptabs button[aria-selected=true] .nb { background: #fff; color: var(--accent); }
+  .mapbar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; padding: 10px 0; background: #fff; border-top: 1px solid var(--line); }
+  .mapbar .mapsel { flex: 1 1 260px; font-size: 13px; }
+  .mapbar .mapsel span { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .mapbar .mapsel button { padding: 3px 9px; border: 1px solid #cfe0ff; border-radius: 999px; background: #eef4ff; color: var(--ink); font-size: 12.5px; font-weight: 500; cursor: pointer; }
+  .mapbar .mapsel button.off { background: #f1f5f9; border-color: var(--line); color: var(--muted); }
+  .mapbar .msg { flex-basis: 100%; margin: 0; }
+  .mapbar .msg:empty { display: none; }
   .maplayers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 8px; }
   .maplayers label { display: block; border: 2px solid var(--line); border-radius: 10px; overflow: hidden; cursor: pointer; background: #fff; }
   .maplayers label:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 2px #cfe0ff; }
@@ -483,11 +492,11 @@
       <p>Faites glisser la vue pour la déplacer. Pour zoomer : la molette de la souris, deux doigts sur un écran tactile, ou les boutons + et −.</p>
       <div class="mapbox" id="mapBox"><div class="ph">Cherchez d'abord un lieu.</div><img id="mapImg" alt="" hidden><div class="sc" id="mapScale" hidden></div><div class="zm"><button type="button" id="mapIn" aria-label="Zoomer">+</button><button type="button" id="mapOut" aria-label="Dézoomer">−</button></div></div>
       <h3>3. Les couches à comparer (2 à 6)</h3>
-      <p>Chaque vignette montre la couche avec votre cadrage : cochez celles qui vous intéressent, dans une ou plusieurs familles. L'image 1 sera la première couche cochée, dans l'ordre de la liste : photos et cartes de la plus ancienne à la plus récente, puis les autres familles. Si une vignette reste vide, la couche n'est probablement pas disponible à cet endroit.</p>
+      <p>Choisissez une famille, puis cochez les couches à comparer : vous pouvez en mélanger plusieurs. Chaque vignette montre votre cadrage. Votre sélection reste affichée en bas : le n° 1 sera l'image 1.</p>
+      <div class="maptabs" id="mapTabs" role="tablist" aria-label="Familles de couches"></div>
       <div class="mapfam" id="mapLayers"></div>
       <p style="font-size:12px">Couches publiques de l'IGN, du BRGM, de Géorisques, de l'INPN, du Gis Sol, de l'Insee et de leurs partenaires, pour la France métropolitaine. Les cartes thématiques sont posées sur le plan IGN, avec un bouton Légende dans la comparaison. Elles servent à l'étude en classe et ne remplacent pas un document officiel sur les risques. Les photos aériennes anciennes ne couvrent pas tout le territoire et mettent plus de temps à s'afficher ; la carte de Cassini est un document ancien au tracé approximatif.</p>
-      <div class="btns" style="margin-top:10px"><button type="button" class="primary" id="mapGo" disabled>Remplir la comparaison</button></div>
-      <p class="msg" id="mapMsg" style="margin-top:8px"></p>
+      <div class="mapbar"><div class="mapsel"><b id="mapNb"></b><span id="mapSel"></span></div><button type="button" class="primary" id="mapGo" disabled>Remplir la comparaison</button><p class="msg" id="mapMsg"></p></div>
     </div>
   </dialog>
   <dialog id="ideas" class="dlg" aria-labelledby="ideasTitle">
@@ -742,24 +751,24 @@
 { g: "p", k: "o", n: "Photo aérienne", h: "aujourd'hui", l: "Aujourd'hui", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg", on: true },
     { g: "p", k: "irc", n: "Photo infrarouge", h: "végétation en rouge", l: "Infrarouge", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS.IRC&FORMAT=image/png" },
 { g: "c", k: "plan", n: "Plan IGN", h: "carte actuelle", l: "Plan IGN", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&FORMAT=image/png" },
-{ g: "r", k: "geol", n: "Carte géologique", h: "BRGM, 1/50 000", l: "Géologie 1/50 000", c: "© BRGM", u: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEOLOGIE&FORMAT=image/png" },
-    { g: "r", k: "geol250", n: "Carte géologique", h: "BRGM, 1/250 000", l: "Géologie 1/250 000", c: "© BRGM", u: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=SCAN_F_GEOL250&FORMAT=image/png" },
-    { g: "r", k: "geol1m", n: "Carte géologique", h: "BRGM, 1/1 000 000", l: "Géologie 1/1 000 000", c: "© BRGM", u: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=SCAN_F_GEOL1M&FORMAT=image/png" },
+{ g: "g", k: "geol", n: "Carte géologique", h: "BRGM, 1/50 000", l: "Géologie 1/50 000", c: "© BRGM", u: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEOLOGIE&FORMAT=image/png" },
+    { g: "g", k: "geol250", n: "Carte géologique", h: "BRGM, 1/250 000, pas partout", l: "Géologie 1/250 000", c: "© BRGM", u: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=SCAN_F_GEOL250&FORMAT=image/png" },
+    { g: "g", k: "geol1m", n: "Carte géologique", h: "BRGM, 1/1 000 000", l: "Géologie 1/1 000 000", c: "© BRGM", u: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=SCAN_F_GEOL1M&FORMAT=image/png" },
     { g: "r", k: "relief", n: "Relief ombré", h: "toute la France", l: "Relief ombré", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW&FORMAT=image/png" },
     { g: "r", k: "lidar", n: "Relief LiDAR HD", h: "très précis, pas encore partout", l: "Relief LiDAR HD", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW&FORMAT=image/png" },
     // Couches thématiques. bg : plan dessous (1 : couche posée dessus, 2 : couleurs mêlées au plan) ; leg : légende (image du producteur, ou couleurs) ; mn, mx : largeurs au sol utiles, en mètres ; tw : largeur de la vignette demandée au serveur
-    { g: "r", k: "litho", n: "Grands types de roches", h: "BRGM, carte simplifiée", l: "Types de roches", c: "© BRGM", bg: 2, mn: 10000, leg: "https://geoservices.brgm.fr/geologie?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=LITHO_1M_SIMPLIFIEE&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=LITHO_1M_SIMPLIFIEE&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { g: "g", k: "litho", n: "Grands types de roches", h: "BRGM, carte simplifiée", l: "Types de roches", c: "© BRGM", bg: 2, mn: 10000, leg: "https://geoservices.brgm.fr/geologie?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=LITHO_1M_SIMPLIFIEE&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=LITHO_1M_SIMPLIFIEE&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "r", k: "sols", n: "Types de sols", h: "Gis Sol, sauf Corse", l: "Types de sols", c: "© Gis Sol / INRAE", bg: 2, mn: 20000, leg: "https://data.geopf.fr/annexes/gissol-osf/legendes/INRAE_CARTE-SOLS.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=INRAE_CARTE-SOLS&FORMAT=image/png&TRANSPARENT=TRUE" },
-    { g: "r", k: "inpg", n: "Patrimoine géologique", h: "sites remarquables inventoriés", l: "Patrimoine géologique", c: "© INPN / PatriNat", bg: 2, leg: [["#3a4865", "Site du patrimoine géologique"]], u: "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=Patrinat_INPG_France&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { g: "g", k: "inpg", n: "Patrimoine géologique", h: "sites remarquables inventoriés", l: "Patrimoine géologique", c: "© INPN / PatriNat", bg: 2, leg: [["#3a4865", "Site du patrimoine géologique"]], u: "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=Patrinat_INPG_France&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "s", k: "sis", n: "Séismes historiques", h: "épicentres, SisFrance", l: "Séismes historiques", c: "SisFrance © BRGM, EDF, IRSN", bg: 1, mn: 100000, leg: "https://geoservices.brgm.fr/risques?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=SIS_METROPOLE&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://geoservices.brgm.fr/risques?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=SIS_METROPOLE&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "s", k: "sisint", n: "Intensité sismique maximale", h: "par commune, SisFrance", l: "Intensité maximale", c: "SisFrance © BRGM, EDF, IRSN", bg: 2, leg: "https://geoservices.brgm.fr/risques?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=SIS_INTENSITE&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://geoservices.brgm.fr/risques?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=SIS_INTENSITE&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "s", k: "zonsis", n: "Zonage sismique", h: "réglementaire, par commune", l: "Zonage sismique", c: "© Géorisques", bg: 2, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=risq_zonage_sismique&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=risq_zonage_sismique&FORMAT=image/png&TRANSPARENT=TRUE" },
-    { g: "s", k: "eaip", n: "Inondations possibles", h: "cours d'eau et mer, enveloppe approchée", l: "Inondations possibles", c: "© Géorisques", bg: 2, mn: 50000, mx: 100000, tw: 1600, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=MASQ_EAIP&format=image/png&STYLE=default", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MASQ_EAIP&FORMAT=image/png&TRANSPARENT=TRUE" },
-    { g: "s", k: "nappes", n: "Remontées de nappes", h: "zones sensibles", l: "Remontées de nappes", c: "© BRGM / Géorisques", bg: 2, mx: 200000, tw: 1600, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=REMNAPPE_FR&format=image/png&STYLE=default", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=REMNAPPE_FR&FORMAT=image/png&TRANSPARENT=TRUE" },
-    { g: "s", k: "argiles", n: "Retrait-gonflement des argiles", h: "exposition des sols", l: "Argiles", c: "© BRGM / Géorisques", bg: 2, mn: 2000, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=ALEARG_REALISE&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ALEARG&FORMAT=image/png&TRANSPARENT=TRUE" },
-    { g: "s", k: "mvt", n: "Mouvements de terrain", h: "glissements, éboulements, coulées…", l: "Mouvements de terrain", c: "© BRGM / Géorisques", bg: 1, mx: 200000, tw: 1200, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=MVT_LOCALISE&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MVT_LOCALISE&FORMAT=image/png&TRANSPARENT=TRUE" },
-    { g: "s", k: "cav", n: "Cavités souterraines", h: "hors mines", l: "Cavités souterraines", c: "© BRGM / Géorisques", bg: 1, mn: 2000, mx: 100000, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=CAVITE_LOCALISEE&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=CAVITE_LOCALISEE&FORMAT=image/png&TRANSPARENT=TRUE" },
-    { g: "s", k: "radon", n: "Radon", h: "potentiel par commune", l: "Radon", c: "© ASNR / Géorisques", bg: 2, mx: 200000, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=RADON&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=RADON&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { g: "k", k: "eaip", n: "Inondations possibles", h: "cours d'eau et mer, enveloppe approchée", l: "Inondations possibles", c: "© Géorisques", bg: 2, mn: 50000, mx: 100000, tw: 1600, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=MASQ_EAIP&format=image/png&STYLE=default", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MASQ_EAIP&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { g: "k", k: "nappes", n: "Remontées de nappes", h: "zones sensibles", l: "Remontées de nappes", c: "© BRGM / Géorisques", bg: 2, mx: 200000, tw: 1600, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=REMNAPPE_FR&format=image/png&STYLE=default", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=REMNAPPE_FR&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { g: "k", k: "argiles", n: "Retrait-gonflement des argiles", h: "exposition des sols", l: "Argiles", c: "© BRGM / Géorisques", bg: 2, mn: 2000, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=ALEARG_REALISE&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=ALEARG&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { g: "k", k: "mvt", n: "Mouvements de terrain", h: "glissements, éboulements, coulées…", l: "Mouvements de terrain", c: "© BRGM / Géorisques", bg: 1, mx: 200000, tw: 1200, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=MVT_LOCALISE&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MVT_LOCALISE&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { g: "k", k: "cav", n: "Cavités souterraines", h: "hors mines", l: "Cavités souterraines", c: "© BRGM / Géorisques", bg: 1, mn: 2000, mx: 100000, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=CAVITE_LOCALISEE&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=CAVITE_LOCALISEE&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { g: "k", k: "radon", n: "Radon", h: "potentiel par commune", l: "Radon", c: "© ASNR / Géorisques", bg: 2, mx: 200000, leg: "https://www.georisques.gouv.fr/services?language=fre&version=1.3.0&service=WMS&request=GetLegendGraphic&sld_version=1.1.0&layer=RADON&format=image/png&STYLE=inspire_common:DEFAULT", u: "https://www.georisques.gouv.fr/services?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=RADON&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "v", k: "foret", n: "Types de forêt", h: "essences, IGN", l: "Types de forêt", c: "© IGN – Géoplateforme", bg: 2, mn: 2000, leg: "https://data.geopf.fr/annexes/ressources/legendes/LANDCOVER.FORESTINVENTORY.V2-legend.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=LANDCOVER.FORESTINVENTORY.V2&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "v", k: "foretanc", n: "Forêts anciennes", h: "depuis le XIXe siècle, récentes ou disparues", l: "Forêts anciennes", c: "© IGN – Géoplateforme", bg: 2, leg: "https://data.geopf.fr/annexes/ressources/legendes/IGNF_FORETS-ANCIENNES-legend.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=IGNF_FORETS-ANCIENNES&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "v", k: "humides", n: "Zones humides probables", h: "estimées par calcul", l: "Zones humides probables", c: "© OFB / PatriNat", bg: 2, leg: [["#599ebc", "Zone humide probable"], ["#2579ff", "Eau (lacs, étangs, cours d'eau)"]], u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=OFB_ZONES-HUMIDES-PROBABLES&FORMAT=image/png&TRANSPARENT=TRUE" },
@@ -1676,7 +1685,16 @@
   $("tutoBtn").addEventListener("click", () => $("tuto").showModal());
 
   /* ---------- Créer à partir d'une carte ---------- */
-  const MAP_GROUPS = [["p", "Photos aériennes"], ["c", "Cartes"], ["r", "Relief, roches et sols"], ["s", "Séismes et risques"], ["v", "Forêts et milieux naturels"], ["t", "Occupation du sol et population"]];
+  const MAP_GROUPS = [   // familles, dans l'ordre des onglets
+    ["p", "Photos aériennes", "Le même lieu vu du ciel, des années 1950 à aujourd'hui."],
+    ["c", "Cartes et histoire", "Du XVIIIe siècle au plan actuel."],
+    ["r", "Relief et sols", "La forme du terrain et la nature des sols."],
+    ["g", "Géologie", "Les roches du sous-sol et les sites géologiques remarquables."],
+    ["s", "Séismes", "Les séismes passés et le zonage réglementaire. À regarder sur 100 km de large ou plus."],
+    ["k", "Risques", "Inondations, mouvements de terrain, argiles, cavités et radon."],
+    ["v", "Forêts et nature", "La végétation, les zones humides et les espaces naturels reconnus."],
+    ["t", "Occupation du sol", "Villes, cultures, forêts : ce qui couvre le sol, et la population."],
+  ];
   const MAP_W = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000];   // largeur au sol, en mètres
   const map = { x: null, y: null, z: 3, name: "" };
   const R_EARTH = 6378137;
@@ -1727,17 +1745,43 @@
     });
   }
   const mapCard = L => `<label data-k="${L.k}"><div class="th"></div><div class="cap"><input type="checkbox" value="${L.k}"${L.on ? " checked" : ""}><span>${L.n}<small>${L.h}</small></span></div></label>`;
-  $("mapLayers").innerHTML = MAP_GROUPS.map(([g, t], i) => {
-    const Ls = MAP_LAYERS.filter(L => L.g === g);
-    return `<details${i === 0 ? " open" : ""}><summary>${t} <span class="nb"></span></summary><div class="maplayers">${Ls.map(mapCard).join("")}</div></details>`;
-  }).join("");
-  function mapCounts() {   // nombre de couches cochées dans chaque famille, visible même famille repliée
-    $("mapLayers").querySelectorAll("details").forEach(d => { const n = d.querySelectorAll("input:checked:not(:disabled)").length; d.querySelector(".nb").textContent = n ? `· ${n} cochée${n > 1 ? "s" : ""}` : ""; });
+  $("mapTabs").innerHTML = MAP_GROUPS.map(([g, t]) => `<button type="button" role="tab" id="tab-${g}" data-g="${g}" aria-controls="grp-${g}">${t}<span class="nb"></span></button>`).join("");
+  $("mapLayers").innerHTML = MAP_GROUPS.map(([g, , d]) => `<div role="tabpanel" id="grp-${g}" data-g="${g}" aria-labelledby="tab-${g}"><p>${d}</p><div class="maplayers">${MAP_LAYERS.filter(L => L.g === g).map(mapCard).join("")}</div></div>`).join("");
+  function mapTab(g) {
+    $("mapTabs").querySelectorAll("button").forEach(b => { const on = b.dataset.g === g; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    $("mapLayers").querySelectorAll("[role=tabpanel]").forEach(d => d.classList.toggle("hidden", d.dataset.g !== g));
   }
+  $("mapTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) mapTab(b.dataset.g); });
+  $("mapTabs").addEventListener("keydown", e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!step) return;
+    const bs = [...$("mapTabs").children], b = bs[(bs.indexOf(document.activeElement) + step + bs.length) % bs.length];
+    e.preventDefault(); mapTab(b.dataset.g); b.focus();
+  });
+  mapTab("p");
+  function mapCounts() {   // nombre de couches cochées sur chaque onglet, et rappel de la sélection en bas
+    const inputs = [...$("mapLayers").querySelectorAll("input:checked")];
+    $("mapTabs").querySelectorAll("button").forEach(b => { const n = inputs.filter(i => !i.disabled && i.closest("[role=tabpanel]").dataset.g === b.dataset.g).length; b.querySelector(".nb").textContent = n || ""; });
+    const byKey = new Map(inputs.map(i => [i.value, i]));
+    const sel = MAP_LAYERS.filter(L => byKey.has(L.k));
+    let rank = 0;
+    $("mapSel").replaceChildren(...sel.map(L => {
+      const b = document.createElement("button"), off = byKey.get(L.k).disabled;
+      b.type = "button"; b.dataset.k = L.k; b.className = off ? "off" : "";
+      const nm = L.g === "p" ? `${L.n}, ${L.h}` : L.l;
+      b.textContent = off ? `${nm} (hors cadrage) ✕` : `${++rank}. ${nm} ✕`;
+      b.setAttribute("aria-label", `Retirer : ${nm}`);
+      return b;
+    }));
+    $("mapNb").textContent = `Sélection : ${rank} sur 6`;
+  }
+  $("mapSel").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("mapLayers").querySelector(`input[value="${b.dataset.k}"]`).checked = false;
+    mapRender();
+  });
   mapCounts();
   $("mapLayers").addEventListener("change", e => {
-    if ($("mapLayers").querySelectorAll("input:checked:not(:disabled)").length > 6) e.target.checked = false;
-    mapCounts();
+    if ($("mapLayers").querySelectorAll("input:checked:not(:disabled)").length > 6) { e.target.checked = false; mapRender(); setMsg($("mapMsg"), "Six couches au maximum : retirez-en une pour en ajouter une autre.", "warn"); return; }
     mapRender();
   });
   function openMap() { $("mapDlg").showModal(); mapRender(); if (map.x === null) $("mapQ").focus(); }
