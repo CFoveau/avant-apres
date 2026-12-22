@@ -299,6 +299,7 @@
   .maplayers .th { position: relative; aspect-ratio: 16 / 10; background: #f1f5f9; }
   .maplayers .th::before { content: "Pas d'image à cet endroit"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; color: #94a3b8; text-align: center; padding: 6px; }
   .maplayers .th.ld::before { content: "Chargement…"; }
+  .maplayers .th.ko::before { content: "Carte non reçue : pas de données ici, ou service momentanément indisponible"; }
   .maplayers .th.ok::before { content: none; }
   .maplayers label.off { cursor: not-allowed; opacity: .65; }
   .maplayers label.off .th::before { content: attr(data-m); }
@@ -493,6 +494,7 @@
       <div class="mapbox" id="mapBox"><div class="ph">Cherchez d'abord un lieu.</div><img id="mapImg" alt="" hidden><div class="sc" id="mapScale" hidden></div><div class="zm"><button type="button" id="mapIn" aria-label="Zoomer">+</button><button type="button" id="mapOut" aria-label="Dézoomer">−</button></div></div>
       <h3>3. Les couches à comparer (2 à 6)</h3>
       <p>Choisissez une famille, puis cochez les couches à comparer : vous pouvez en mélanger plusieurs. Chaque vignette montre votre cadrage. Votre sélection reste affichée en bas : le n° 1 sera l'image 1.</p>
+      <p><b>Vignette blanche, ou plan sans couleur ni symbole ?</b> La couche n'a en général pas de données à cet endroit. Si le cadrage ne convient pas ou si la carte n'arrive pas, la vignette vous le dit.</p>
       <div class="maptabs" id="mapTabs" role="tablist" aria-label="Familles de couches"></div>
       <div class="mapfam" id="mapLayers"></div>
       <p style="font-size:12px">Couches publiques de l'IGN, du BRGM, de Géorisques, de l'INPN, du Gis Sol, de l'Insee et de leurs partenaires, pour la France métropolitaine. Les cartes thématiques sont posées sur le plan IGN, avec un bouton Légende dans la comparaison. Elles servent à l'étude en classe et ne remplacent pas un document officiel sur les risques. Les photos aériennes anciennes ne couvrent pas tout le territoire et mettent plus de temps à s'afficher ; la carte de Cassini est un document ancien au tracé approximatif.</p>
@@ -1734,9 +1736,9 @@
       let im = lab.querySelector("img");
       const w = MAP_W[map.z], msg = w < (L.mn || 0) ? `Dézoomez : visible à partir de ${fmtW(L.mn)} de large` : w > (L.mx || Infinity) ? `Zoomez : visible jusqu'à ${fmtW(L.mx)} de large` : "";
       lab.classList.toggle("off", !!msg);
-      const th = lab.querySelector(".th"); th.dataset.m = msg; th.classList.remove("ok");
+      const th = lab.querySelector(".th"); th.dataset.m = msg; th.classList.remove("ok", "ko");
       if (msg) { if (im) { im.hidden = true; im.removeAttribute("src"); } th.classList.remove("ld"); th.style.background = ""; return; }
-      if (!im) { im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.onerror = () => { im.hidden = true; im.parentNode.classList.remove("ld"); }; im.onload = () => { im.parentNode.classList.remove("ld"); im.parentNode.classList.add("ok"); }; lab.querySelector(".th").appendChild(im); }
+      if (!im) { im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.onerror = () => { im.hidden = true; const th = im.parentNode; th.classList.remove("ld"); th.classList.add("ko"); th.style.background = ""; }; im.onload = () => { im.parentNode.classList.remove("ld"); im.parentNode.classList.add("ok"); }; lab.querySelector(".th").appendChild(im); }
       im.hidden = false; im.parentNode.classList.add("ld");
       const u = mapUrl(L, L.tw || 320, L.tw ? L.tw / 1.6 : 200), f = fondUrl(mapUrl(L, 320, 200));
       th.style.background = f ? `#fff url("${f}") center / cover` : "";
