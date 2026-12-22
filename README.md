@@ -33,7 +33,7 @@ Rien à installer, aucun compte, aucune donnée personnelle collectée.
 | **Géographie** | étalement urbain, aménagements (aéroport, port, pont, viaduc), lecture d'un paysage annoté, cartes anciennes et actuelles |
 | **Histoire** | carte de Cassini, carte d'état-major, photos aériennes des années 1950 |
 | **Physique-chimie** | début et fin d'une expérience, lecture d'un graphique, sublimation de la glace sur Mars, Hubble et James Webb |
-| **Histoire des arts** | un tableau de Vermeer avant et après restauration, la cathédrale de Rouen de Monet sous quatre lumières |
+| **Histoire des arts** | la cathédrale de Rouen de Monet sous quatre lumières |
 | **Maths** | figure brute puis démonstration (théorème de Pythagore), graphique annoté |
 | **SNT** | une image faite de pixels, traitement d'image (canal vert) |
 | **Technologie** | grands ouvrages avant et après leur construction |
