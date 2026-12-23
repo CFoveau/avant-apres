@@ -326,7 +326,21 @@
   .ideas button:hover { border-color: var(--accent); }
   .ideas b { display: block; font-size: 14px; }
   .ideas small { color: var(--muted); }
-  .ideas .sub { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+  .ideas .sub { display: block; font-size: 12px; color: var(--accent); margin-top: 2px; }
+  .ideas button { height: 100%; position: relative; }
+  .ideas .carte { padding-right: 48px; }
+  .ideas .vue { border-color: var(--accent); background: #eef4ff; }
+  .pin { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: #e6f4ea; color: #18794e; }
+  .pin svg { width: 18px; height: 18px; }
+  .ideas .pin { position: absolute; right: 10px; top: 10px; }
+  .dlg-b .pinleg { display: flex; align-items: center; gap: 8px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #ideasBody h3 { margin-top: 24px; font-size: 17px; }
+  #ideasBody h4 { margin: 14px 0 6px; font-size: 12px; text-transform: uppercase; color: var(--accent); }
+  #ideasTypes { margin-top: 10px; }
+  #mapBack { flex: none; padding: 7px 12px; font-size: 14px; }
+  #mapDlg .dlg-h { gap: 12px; }
+  #mapDlg .dlg-h h2 { flex: 1; }
   .hd h1 .tagline { display: block; font-weight: 500; color: var(--muted); font-size: .58em; margin-top: 2px; }
   .hd-btns { display: flex; flex-wrap: wrap; gap: 8px; }
   @media (max-width: 620px) {
@@ -524,6 +538,7 @@
   </dialog>
   <dialog id="mapDlg" class="dlg" aria-labelledby="mapTitle">
     <div class="dlg-h">
+      <button type="button" class="hidden" id="mapBack">← Idées</button>
       <h2 id="mapTitle">Créer à partir d'une carte</h2>
       <button type="button" data-close="mapDlg" aria-label="Fermer">✕</button>
     </div>
@@ -553,7 +568,9 @@
       <button type="button" id="ideasClose" aria-label="Fermer">✕</button>
     </div>
     <div class="dlg-b">
-      <p style="margin-top:12px">Cliquez sur une idée. Avec la carte, les images sont trouvées pour vous ; pour les autres, le titre et les étiquettes se remplissent et il ne reste qu'à coller vos deux liens d'image.</p>
+      <p style="margin-top:12px">Cliquez sur une idée : le titre et les étiquettes se remplissent, il ne reste qu'à coller vos deux liens d'image.</p>
+      <p class="pinleg"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span>Carte prête : la carte s'ouvre avec le lieu et les couches déjà choisis, sans image à chercher.</span></p>
+      <div id="ideasTypes" class="cat-filters" role="group" aria-label="Filtrer par type de comparaison"></div>
       <div id="ideasFilters" class="cat-filters" role="group" aria-label="Filtrer par matière"></div>
       <div id="ideasBody"></div>
     </div>
@@ -578,6 +595,7 @@
 
   <div id="viewCreate" class="hidden">
     <a class="back" href="#">← Accueil</a>
+    <button type="button" class="back hidden" id="ideasBack">← Retour aux idées</button>
   <section class="card">
     <h2 id="formTitle">Nouvelle comparaison</h2>
     <p class="mapedit hidden" id="mapEdit"><button type="button" class="primary" id="mapEditBtn">Modifier sur la carte</button><span>Lieu, cadrage et couches, avec vos choix déjà cochés.</span></p>
@@ -1484,21 +1502,12 @@
   /* ---------- Idées ---------- */
   // m : la carte s'ouvre toute prête. z : 0 France, 1 monde, ou nom de l'astre ; at : [latitude, longitude, largeur en m] (absent : monde entier) ; site : rang dans la liste des sites de l'astre ; k : couches cochées
   const IDEAS = [
-    { cat: "Avec la carte : les images se chargent toutes seules", hint: "France, monde ou planètes : la carte s'ouvre avec le lieu et les couches déjà choisis. Vous pouvez tout changer, puis remplir la comparaison.", items: [
+    { nom: "Avant / après", cat: "Avant / après : la même vue à deux moments", hint: "Deux images prises du même point de vue, à des dates différentes.", la: "Avant", lb: "Après", items: [
       ["Géographie", "Étalement urbain", "France : la ville nouvelle de Cergy-Pontoise, années 1950 et aujourd'hui", { z: 0, n: "Cergy-Pontoise : naissance d'une ville nouvelle", at: [49.036, 2.06, 10000], k: ["o50", "o"] }],
       ["SVT / Géographie", "Recul du trait de côte", "France : la plage de Soulac-sur-Mer, années 1950 et aujourd'hui", { z: 0, n: "Soulac-sur-Mer : le trait de côte recule", at: [45.505, -1.13, 5000], k: ["o50", "o"] }],
       ["Histoire / Géographie", "Cartes anciennes et carte actuelle", "France : Lyon sur la carte de Cassini, la carte d'état-major et le plan IGN", { z: 0, n: "Lyon du XVIIIe siècle à aujourd'hui", at: [45.757, 4.835, 10000], k: ["cassini", "em", "plan"] }],
-      ["SVT", "Paysage et géologie", "France : la cluse de Sisteron, vue aérienne et carte géologique", { z: 0, n: "La cluse de Sisteron : paysage et géologie", at: [44.2, 5.945, 10000], k: ["o", "geol"] }],
-      ["SVT", "Séismes, volcans et plaques", "Monde : où se trouvent les séismes et les volcans ?", { z: 1, n: "Séismes, volcans et limites des plaques", k: ["wseispl", "wvolcpl"] }],
-      ["SVT", "Relief et âge des fonds océaniques", "Monde : la dorsale de l'océan Atlantique", { z: 1, n: "L'océan Atlantique : relief et âge des fonds", at: [15, -40, 1e7], k: ["wgebco", "wages"] }],
       ["Géographie", "La mousson", "Monde : les pluies en Inde, en janvier et en juillet", { z: 1, n: "La mousson en Inde : janvier et juillet", at: [20, 80, 5e6], k: ["wpl1", "wpl7"] }],
       ["SVT / Géographie", "Déforestation", "Monde : l'occupation du sol en Amazonie, 2001 et 2024", { z: 1, n: "Amazonie : l'occupation du sol en 2001 et en 2024", at: [-10.5, -62.5, 1e6], k: ["wsol2001", "wsol2024"] }],
-      ["Géographie / Histoire", "La Terre la nuit", "Monde : les deux Corées, carte des pays et lumières des villes", { z: 1, n: "Les deux Corées vues la nuit", at: [38, 127.5, 1e6], k: ["wpays", "wnuit"] }],
-      ["SVT / Physique-chimie", "Un volcan géant sur Mars", "Planètes : Olympus Mons, photo et altitudes", { z: "mars", site: 1, k: ["pviking", "pmola"] }],
-      ["Physique-chimie", "Mers et cratères de la Lune", "Planètes : la mer de la Tranquillité, photo et altitudes", { z: "lune", site: 1, k: ["plro", "plola"] }],
-      ["Physique-chimie / Technologie", "Deux sondes, une même planète", "Planètes : Mercure par Mariner 10 (1974) et MESSENGER (2011)", { z: "mercure", site: 0, k: ["pmess", "pmar"] }],
-    ]},
-    { cat: "Avant / après : la même vue à deux moments", hint: "Deux images prises du même point de vue, à des dates différentes.", la: "Avant", lb: "Après", items: [
       ["Géographie", "Catastrophe naturelle", "Séisme, inondation, cyclone : images satellites avant et après (Copernicus, Maxar Open Data)"],
       ["SVT / Géographie", "Recul d'un glacier", "Mer de Glace, glacier d'Aletsch : photo ancienne et récente", "1900", "Aujourd'hui"],
       ["SVT", "Éruption volcanique", "Mont Saint Helens en 1980, ou paysage avant et après une coulée de lave"],
@@ -1507,12 +1516,11 @@
       ["SVT / Géographie", "Forêt avant et après un incendie", "Images Sentinel-2 d'un massif incendié, puis la repousse"],
       ["SVT", "Croissance d'une plante", "Même cadrage au jour 0 et au jour 10 (germination, tropisme)", "J0", "J+10"],
       ["SVT", "Saisons et phénologie", "Même arbre ou forêt en hiver et en été", "Hiver", "Été"],
-      ["SVT / EPS", "Respiration ou effort", "Radiographies en inspiration et en expiration, muscle au repos et contracté", "Inspiration", "Expiration"],
-      ["EPS", "Geste sportif", "Même élève, même cadrage : premier essai, puis après les conseils", "Premier essai", "Après conseils"],
+      ["SVT", "Respiration", "Radiographies du thorax en inspiration et en expiration", "Inspiration", "Expiration"],
       ["Physique-chimie", "Réaction chimique", "Tube à essai avant et après ajout d'un réactif"],
       ["Technologie", "Chantier ou aménagement", "Cour d'école, bâtiment, rond-point avant et après travaux"],
     ]},
-    { cat: "Brute / annotée : la même image, avec et sans explications", hint: "Deux images identiques : l'originale, et une copie annotée (légendes, flèches, contours).", la: "Brute", lb: "Annotée", items: [
+    { nom: "Brute / annotée", cat: "Brute / annotée : la même image, avec et sans explications", hint: "Deux images identiques : l'originale, et une copie annotée (légendes, flèches, contours).", la: "Brute", lb: "Annotée", items: [
       ["SVT", "Observation au microscope", "Cellules d'oignon, de joue, mitose : image brute puis légendée"],
       ["SVT", "Lame mince de roche", "Granite, basalte en lumière polarisée, minéraux identifiés"],
       ["SVT", "Radiographie ou IRM", "Squelette, fracture, cerveau : image médicale et structures nommées"],
@@ -1527,7 +1535,14 @@
       ["Français / Langues", "Texte ou manuscrit", "Page brute puis surlignages et annotations d'analyse"],
       ["Musique", "Partition à analyser", "Partition seule, puis thèmes, nuances et entrées des instruments repérés"],
     ]},
-    { cat: "Deux regards sur le même lieu ou le même objet", hint: "Même cadrage, mais deux façons de voir : capteur, éclairage, type de carte.", la: "Vue 1", lb: "Vue 2", items: [
+    { nom: "Deux regards", cat: "Deux regards sur le même lieu ou le même objet", hint: "Même cadrage, mais deux façons de voir : capteur, éclairage, type de carte.", la: "Vue 1", lb: "Vue 2", items: [
+      ["SVT", "Paysage et géologie", "France : la cluse de Sisteron, vue aérienne et carte géologique", { z: 0, n: "La cluse de Sisteron : paysage et géologie", at: [44.2, 5.945, 10000], k: ["o", "geol"] }],
+      ["SVT", "Séismes, volcans et plaques", "Monde : où se trouvent les séismes et les volcans ?", { z: 1, n: "Séismes, volcans et limites des plaques", k: ["wseispl", "wvolcpl"] }],
+      ["SVT", "Relief et âge des fonds océaniques", "Monde : la dorsale de l'océan Atlantique", { z: 1, n: "L'océan Atlantique : relief et âge des fonds", at: [15, -40, 1e7], k: ["wgebco", "wages"] }],
+      ["Géographie / Histoire", "La Terre la nuit", "Monde : les deux Corées, carte des pays et lumières des villes", { z: 1, n: "Les deux Corées vues la nuit", at: [38, 127.5, 1e6], k: ["wpays", "wnuit"] }],
+      ["SVT / Physique-chimie", "Un volcan géant sur Mars", "Planètes : Olympus Mons, photo et altitudes", { z: "mars", site: 1, k: ["pviking", "pmola"] }],
+      ["Physique-chimie", "Mers et cratères de la Lune", "Planètes : la mer de la Tranquillité, photo et altitudes", { z: "lune", site: 1, k: ["plro", "plola"] }],
+      ["Physique-chimie / Technologie", "Deux sondes, une même planète", "Planètes : Mercure par Mariner 10 (1974) et MESSENGER (2011)", { z: "mercure", site: 0, k: ["pmess", "pmar"] }],
       ["Physique-chimie / SVT", "Visible et infrarouge", "Photo classique et caméra thermique (isolation, animaux, corps)", "Visible", "Infrarouge"],
       ["Géographie", "Couleurs naturelles et fausses couleurs", "Image Sentinel-2 en vraies couleurs et en infrarouge (végétation en rouge)", "Couleurs naturelles", "Fausses couleurs"],
       ["SVT / SNT", "Image couleur et canal vert", "Photo du fond d'œil puis sa seule composante verte, contraste renforcé : les vaisseaux ressortent", "Couleur", "Canal vert"],
@@ -1536,40 +1551,53 @@
       ["Arts", "Un même motif, deux lumières", "Série de Monet : la cathédrale de Rouen le matin et en plein soleil", "Matin", "Plein soleil"],
       ["Arts / Physique-chimie", "Ce que cache un tableau", "Tableau en lumière visible, puis en infrarouge ou aux rayons X : dessin préparatoire, repentirs", "Visible", "Rayons X"],
       ["Histoire / Langues", "Vestiges et reconstitution", "Forum romain, temple, château fort : la ruine, puis sa restitution en dessin ou en 3D", "Vestiges", "Reconstitution"],
-      ["Médias / Français", "Photo de presse recadrée", "Photo entière, puis cadrage publié : ce que le choix du cadre fait dire à l'image", "Photo entière", "Photo recadrée"],
     ]},
   ];
-  let ideaFilter = "";
+  const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>';
+  let ideaType = "", ideaFilter = "";   // type de comparaison, puis matière
   function renderIdeas(onPick) {
-    const matieres = it => it[0].split(" / "), garde = it => !ideaFilter || matieres(it).includes(ideaFilter);
-    const all = IDEAS.flatMap(g => g.items), fl = $("ideasFilters");
-    fl.innerHTML = "";
-    for (const s of ["", ...[...new Set(all.flatMap(matieres))].sort((u, v) => u.localeCompare(v, "fr"))]) {
-      const b = document.createElement("button"); b.type = "button";
-      b.textContent = `${s || "Toutes les matières"} (${s ? all.filter(it => matieres(it).includes(s)).length : all.length})`;
-      b.setAttribute("aria-pressed", String(s === ideaFilter));
-      b.onclick = () => { ideaFilter = s; renderIdeas(onPick); fl.querySelector("[aria-pressed=true]").focus(); };
-      fl.appendChild(b);
-    }
+    const matieres = it => it[0].split(" / ");
+    const puces = (box, noms, choix, nb, pick) => {
+      box.innerHTML = "";
+      for (const [v, n] of noms) {
+        const b = document.createElement("button"); b.type = "button";
+        b.textContent = `${n} (${nb(v)})`; b.setAttribute("aria-pressed", String(v === choix));
+        b.onclick = () => { pick(v); renderIdeas(onPick); box.querySelector("[aria-pressed=true]").focus({ preventScroll: true }); };
+        box.appendChild(b);
+      }
+    };
+    const total = IDEAS.flatMap(g => g.items), vues = IDEAS.filter(g => !ideaType || g.nom === ideaType), all = vues.flatMap(g => g.items);
+    const noms = [...new Set(all.flatMap(matieres))].sort((u, v) => u.localeCompare(v, "fr"));
+    if (!noms.includes(ideaFilter)) ideaFilter = "";
+    puces($("ideasTypes"), [["", "Toutes les comparaisons"], ...IDEAS.map(g => [g.nom, g.nom])], ideaType, v => v ? IDEAS.find(g => g.nom === v).items.length : total.length, v => { ideaType = v; });
+    puces($("ideasFilters"), [["", "Toutes les matières"], ...noms.map(n => [n, n])], ideaFilter, v => v ? all.filter(it => matieres(it).includes(v)).length : all.length, v => { ideaFilter = v; });
     const body = $("ideasBody");
     body.innerHTML = "";
-    for (const g of IDEAS) {
-      const items = g.items.filter(garde);
+    for (const g of vues) {
+      const items = g.items.filter(it => !ideaFilter || matieres(it).includes(ideaFilter));
       if (!items.length) continue;
       const h = document.createElement("h3"); h.textContent = g.cat;
       const p = document.createElement("p"); p.textContent = g.hint;
-      const ul = document.createElement("ul"); ul.className = "ideas";
-      for (const [sub, title, desc, la, lb] of items) {
-        const li = document.createElement("li");
-        const b = document.createElement("button"); b.type = "button";
-        const s1 = document.createElement("span"); s1.className = "sub"; s1.textContent = sub;
-        const t = document.createElement("b"); t.textContent = title;
-        const d = document.createElement("small"); d.textContent = desc;
-        b.append(s1, t, d);
-        b.onclick = () => onPick(la && la.k ? { map: la } : { t: title, la: la || g.la, lb: lb || g.lb });
-        li.appendChild(b); ul.appendChild(li);
+      body.append(h, p);
+      for (const m of ideaFilter ? [ideaFilter] : noms) {   // une idée à plusieurs matières est rangée dans la première
+        const ici = ideaFilter ? items : items.filter(it => matieres(it)[0] === m);
+        if (!ici.length) continue;
+        const h4 = document.createElement("h4"); h4.textContent = m;
+        const ul = document.createElement("ul"); ul.className = "ideas";
+        for (const it of ici) {
+          const [, title, desc, la, lb] = it, carte = la && la.k ? la : null, aussi = matieres(it).filter(x => x !== m);
+          const li = document.createElement("li");
+          const b = document.createElement("button"); b.type = "button"; b.dataset.t = title;
+          const t = document.createElement("b"); t.textContent = title;
+          const d = document.createElement("small"); d.textContent = desc;
+          b.append(t, d);
+          if (aussi.length) { const s = document.createElement("span"); s.className = "sub"; s.textContent = "Aussi : " + aussi.join(", "); b.append(s); }
+          if (carte) { b.classList.add("carte"); b.insertAdjacentHTML("afterbegin", `<span class="pin" title="Carte prête">${PIN}<span class="vh">Carte prête. </span></span>`); }
+          b.onclick = () => onPick(carte ? { map: carte } : { t: title, la: la || g.la, lb: lb || g.lb }, title);
+          li.appendChild(b); ul.appendChild(li);
+        }
+        body.append(h4, ul);
       }
-      body.append(h, p, ul);
     }
   }
 
@@ -1762,6 +1790,7 @@
 
   function resetForm() {
     editingId = null;
+    ideaRetour(false); ideaRempli = ideaCarte = "";
     $("formTitle").textContent = "Nouvelle comparaison";
     ["urlA", "urlB", "title", "desc"].forEach(id => $(id).value = "");
     $("labA").value = ""; $("labB").value = ""; $("crA").value = ""; $("crB").value = ""; setCreditsOn(false);
@@ -1774,6 +1803,7 @@
   function edit(item) {
     if (location.hash !== "#nouvelle") location.hash = "#nouvelle";
     editingId = item.id;
+    ideaRetour(false); ideaRempli = ideaCarte = "";
     $("formTitle").textContent = "Modifier la comparaison";
     $("urlA").value = item.a; $("urlB").value = item.b;
     $("title").value = item.t || ""; $("desc").value = item.d || ""; setTimeout(growDesc, 0);
@@ -1838,22 +1868,38 @@
   $("qrShow").addEventListener("click", () => currentShare && showQrOverlay(currentShare));
   $("openBtn").addEventListener("click", () => window.open($("shareUrl").value, "_blank", "noopener"));
 
-  renderIdeas(idea => {
-    if (idea.map) {
-      if (["title", "urlA", "urlB"].some(id => $(id).value.trim()) && !window.confirm("Remplacer la comparaison en cours par cette idée ?")) return;
-      $("ideas").close(); resetForm(); location.hash = "#nouvelle"; ideaMap(idea.map);
-      return;
-    }
-    if (!$("title").value.trim() || window.confirm("Remplacer le titre et les étiquettes actuels par cette idée ?")) {
-      $("title").value = idea.t; $("labA").value = idea.la; $("labB").value = idea.lb;
-      render();
-    }
+  // Retour aux idées : même filtre, même endroit dans la liste. Rien n'est redemandé tant que la comparaison est restée telle que l'idée l'a remplie.
+  let ideaPos = 0, ideaVue = "", ideaRempli = "", ideaCarte = "";
+  const formTxt = () => JSON.stringify([readForm(), $("creditsOn").checked]);
+  const ideaRetour = on => ["ideasBack", "mapBack"].forEach(id => $(id).classList.toggle("hidden", !on));
+  function openIdeas() {
+    if ($("mapDlg").open) $("mapDlg").close();
+    $("ideas").showModal();
+    const b = [...$("ideasBody").querySelectorAll("button")].find(x => x.dataset.t === ideaVue);
+    $("ideasBody").querySelectorAll(".vue").forEach(x => x.classList.remove("vue"));
+    if (b) { b.classList.add("vue"); b.focus({ preventScroll: true }); }
+    $("ideas").scrollTop = ideaPos;
+  }
+  renderIdeas((idea, titre) => {
+    const intact = !!ideaRempli && formTxt() === ideaRempli;
+    if (!intact && (idea.map ? ["title", "urlA", "urlB"] : ["title"]).some(id => $(id).value.trim())
+      && !window.confirm(idea.map ? "Remplacer la comparaison en cours par cette idée ?" : "Remplacer le titre et les étiquettes actuels par cette idée ?")) return;
+    ideaPos = $("ideas").scrollTop; ideaVue = titre;
     $("ideas").close();
+    if (intact || idea.map) resetForm();
+    ideaRetour(true);
     location.hash = "#nouvelle";
+    if (idea.map) { ideaMap(idea.map); ideaCarte = carteTxt(); return; }
+    $("title").value = idea.t; $("labA").value = idea.la; $("labB").value = idea.lb;
+    ideaRempli = formTxt();
+    render();
     $("urlA").focus();
   });
-  $("ideasBtn").addEventListener("click", () => $("ideas").showModal());
+  $("ideasBtn").addEventListener("click", openIdeas);
+  $("ideasBack").addEventListener("click", openIdeas);
+  $("mapBack").addEventListener("click", openIdeas);
   $("ideasClose").addEventListener("click", () => $("ideas").close());
+  $("ideas").addEventListener("close", () => { ideaPos = $("ideas").scrollTop || ideaPos; });
   $("tutoBtn").addEventListener("click", () => $("tuto").showModal());
 
   /* ---------- Créer à partir d'une carte ---------- */
@@ -2130,6 +2176,7 @@
     mapTab(MAP_LAYERS.find(L => L.k === k[0]).g);
     openMap();
   }
+  const carteTxt = () => JSON.stringify([monde, astre, map, [...$("mapLayers").querySelectorAll("input:checked")].map(i => i.value)]);
   $("mapEditBtn").addEventListener("click", editMap);
   function openMap() {
     const m = fromMap(readForm());
@@ -2293,6 +2340,7 @@
     // Titre laissé tel que la carte l'avait mis : il suit le nouveau lieu ; un titre écrit par l'auteur est gardé
     const t = $("title").value.trim();
     if (!t || t === titreAuto || nomsAstres.has(t)) $("title").value = titreAuto = map.name;
+    ideaRempli = ideaCarte && ideaCarte === carteTxt() ? formTxt() : "";   // carte d'une idée laissée telle quelle
     $("mapDlg").close();
     render();
     $("preview").scrollIntoView({ behavior: "smooth", block: "center" });
