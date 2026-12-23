@@ -331,6 +331,9 @@
   .ideas .carte { padding-right: 48px; }
   .ideas .vue { border-color: var(--accent); background: #eef4ff; }
   .pin { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: #e6f4ea; color: #18794e; }
+  .pin.cloud { background: #e8f0fe; color: #1a5fd0; }
+  .ex-card .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .ex-card .pins { display: flex; gap: 4px; }
   .pin svg { width: 18px; height: 18px; }
   .ideas .pin { position: absolute; right: 10px; top: 10px; }
   .dlg-b .pinleg { display: flex; align-items: center; gap: 8px; }
@@ -433,7 +436,9 @@
       <button type="button" data-close="catalogue" aria-label="Fermer">✕</button>
     </div>
     <div class="dlg-b">
-      <p style="margin-top:12px">Une banque de comparaisons prêtes à l'emploi. « Présenter » l'ouvre en grand, « Ajouter » la range dans vos comparaisons pour la retrouver, la partager ou l'intégrer. Certaines images viennent en direct des serveurs de l'IGN et peuvent mettre quelques secondes à s'afficher.</p>
+      <p style="margin-top:12px">Une banque de comparaisons prêtes à l'emploi. « Présenter » l'ouvre en grand, « Ajouter » la range dans vos comparaisons pour la retrouver, la partager ou l'intégrer.</p>
+      <p class="pinleg"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span>En direct : les images sont téléchargées directement depuis les serveurs de cartes (IGN, BRGM…) et peuvent mettre quelques secondes à s'afficher.</span></p>
+      <p class="pinleg"><span class="pin cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5-1.1A5 5 0 0 1 17.5 19z"/></svg></span><span>Dans le cloud : les images sont des fichiers hébergés en ligne avec Comparo.</span></p>
       <p id="catCount" style="margin:4px 0 6px;font-weight:700"></p>
       <div id="catFilters" class="cat-filters" role="group" aria-label="Filtrer par matière"></div>
       <p id="catMsg" class="msg"></p>
@@ -1570,6 +1575,7 @@
     ]},
   ];
   const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>';
+  const CLOUD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5-1.1A5 5 0 0 1 17.5 19z"/></svg>';
   let ideaType = "", ideaFilter = "";   // type de comparaison, puis matière
   function renderIdeas(onPick) {
     const matieres = it => it[0].split(" / ");
@@ -2379,6 +2385,14 @@
   /* ---------- Catalogue ---------- */
   let CAT = null, catFilter = "";
   const thumbUrl = u => /[?&]REQUEST=GetMap/i.test(u) ? u.replace(/WIDTH=\d+/i, "WIDTH=400").replace(/HEIGHT=\d+/i, m => "HEIGHT=" + Math.round(400 * (+m.split("=")[1]) / (+(u.match(/WIDTH=(\d+)/i) || [0, 1600])[1]))) : u;
+  // Origine des images d'une fiche : serveurs de cartes interrogés en direct, fichiers hébergés, ou les deux
+  function originPins(c) {
+    const urls = [c.a, c.b, ...c.x.map(z => z.u)], live = u => /[?&]REQUEST=GetMap/i.test(u);
+    const pin = (cls, svg, txt) => `<span class="${cls}" title="${txt}">${svg}<span class="vh">${txt}. </span></span>`;
+    const el = document.createElement("span"); el.className = "pins";
+    el.innerHTML = (urls.some(live) ? pin("pin", PIN, "Images en direct des serveurs de cartes") : "") + (urls.every(live) ? "" : pin("pin cloud", CLOUD, "Images hébergées dans le cloud"));
+    return el;
+  }
   const catComparison = x => ({ ...exComparison({ ...x, credit: x.credit || "" }), d: [x.d, x.credit].filter(Boolean).join(" ") });
   function addToList(c, msgEl) {
     const list = load();
@@ -2417,6 +2431,7 @@
         const body = document.createElement("div"); body.className = "body";
         const sub = document.createElement("span"); sub.textContent = (x.m || []).join(" / ");
         sub.style.cssText = "font-size:11px;font-weight:700;text-transform:uppercase;color:var(--accent)";
+        const top = document.createElement("div"); top.className = "top"; top.append(sub, originPins(c));
         const t = document.createElement("b"); t.textContent = x.t;
         const d = document.createElement("small"); d.textContent = x.d || "";
         const cr = document.createElement("span"); cr.className = "credit"; cr.textContent = x.credit || "";
@@ -2426,7 +2441,7 @@
         const add = document.createElement("button"); add.type = "button"; add.textContent = "＋ Ajouter à mes comparaisons";
         add.onclick = () => addToList(c, $("catMsg"));
         btns.append(pres, add);
-        body.append(sub, t, d, cr, btns);
+        body.append(top, t, d, cr, btns);
         li.append(th, body); ul.appendChild(li);
       }
     }
