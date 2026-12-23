@@ -1,7 +1,7 @@
 <h1 align="center">Comparo – Comparateur d'images</h1>
 
 <p align="center">
-  <b>Faites glisser une barre pour passer d'une image à l'autre.</b><br>
+  <b>Comparez vos propres images, ou des cartes et des vues aériennes d'un lieu, en faisant glisser une barre ou par transparence.</b><br>
   Un outil gratuit, sans compte et sans installation, pensé pour la classe.
 </p>
 
@@ -9,16 +9,17 @@
   <a href="https://cfoveau.github.io/avant-apres/"><b>👉 Ouvrir Comparo</b></a> ·
   <a href="https://cfoveau.github.io/avant-apres/?catalogue=1">Catalogue</a> ·
   <a href="https://cfoveau.github.io/avant-apres/?exemples=1">Exemples</a> ·
-  <a href="https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.pdf">Tutoriel (PDF)</a>
+  <a href="https://cfoveau.github.io/avant-apres/docs/Comparo-tutoriel.pdf">Tutoriel (PDF)</a>
 </p>
 
 <p align="center">
-  <img src="docs/demo.gif" alt="Démonstration : la barre glisse entre l'image satellite brute du bassin d'Arcachon et sa version annotée" width="800">
+  <img src="docs/demo.gif" alt="Démonstration : la barre glisse entre l'image satellite brute du bassin d'Arcachon et sa version annotée, puis les annotations apparaissent par transparence" width="800">
 </p>
 
 ## En bref
 
-- **Comparer** deux images de même taille (avant / après, brute / annotée, 1950 / aujourd'hui, visible / infrarouge…) ou jusqu'à **six couches** d'un même lieu.
+- **Comparer** deux images de même taille (avant / après, brute / annotée, 1950 / aujourd'hui, visible / infrarouge…) ou jusqu'à **six images** d'un même lieu ou d'un même objet, avec une barre ou par transparence.
+- **Créer à partir d'une carte**, sans chercher d'images : photos aériennes, cartes anciennes, géologie, séismes, climat… en France, dans le monde, et sur la Lune, Mars et d'autres astres.
 - **Présenter** en classe : plein écran pour le vidéoprojecteur ou le TNI, zoom, **mode quiz**, QR code à scanner par les élèves.
 - **Partager** par un simple lien ou **intégrer** dans un ENT, Moodle, WordPress, Genially, Padlet… grâce à un code iframe.
 - **Réutiliser** les comparaisons du **catalogue**, classées par matière.
@@ -59,14 +60,14 @@ Rien à installer, aucun compte, aucune donnée personnelle collectée.
 
 ## Démarrer en une minute
 
-📘 **Tutoriel complet de A à Z** : [PDF](https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.pdf) · [Word](https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.docx)
+📘 **Tutoriel complet de A à Z** : [PDF](https://cfoveau.github.io/avant-apres/docs/Comparo-tutoriel.pdf) · [Word](https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.docx)
 
 1. Ouvrez **[Comparo](https://cfoveau.github.io/avant-apres/)**, cliquez sur **Créer une nouvelle comparaison**, puis choisissez **Manuelle** (vos propres images).
 2. Collez le **lien de l'image 1** et celui de l'**image 2** (Nextcloud, Dropbox ou lien direct vers l'image), puis donnez-leur une étiquette.
 3. Ajoutez un titre et une description, choisissez une barre verticale ou horizontale.
 4. Cliquez sur **Enregistrer la comparaison** : vous obtenez le lien à partager, le QR code et les codes d'intégration.
 
-Une comparaison de cartes ou de photos aériennes d'un lieu, en France ou dans le monde ? Après **Créer une nouvelle comparaison**, choisissez **Automatique, à partir d'une carte** : pas besoin de captures ni de liens.
+Une comparaison de cartes ou de photos aériennes d'un lieu, en France, dans le monde ou sur une autre planète ? Après **Créer une nouvelle comparaison**, choisissez **Automatique, à partir d'une carte** : pas besoin de captures ni de liens.
 
 Pas d'image sous la main ? Ouvrez le **Catalogue** ou les **Exemples**, puis « Présenter » ou « Ajouter à mes comparaisons ».
 
@@ -101,8 +102,8 @@ Vos comparaisons enregistrées sont gardées dans le navigateur : ouvrez Comparo
 - **Accessible au clavier** (flèches, Maj + flèches, Début / Fin). La description sert de texte alternatif.
 
 **Partager**
-- **Lien partageable** qui contient toute la comparaison.
-- **QR code** à projeter ou à télécharger.
+- **Lien partageable** qui contient toute la comparaison. Pour les comparaisons de cartes, il est bien plus court, sans passer par un service de raccourcissement.
+- **QR code** à projeter ou à télécharger. Si le lien est trop long, le QR code ouvre la comparaison sans la description (et sans le titre si besoin), pour rester facile à scanner.
 - **Deux codes iframe** : responsive, ou à taille fixe pour les éditeurs qui refusent le CSS.
 
 **Organiser**
@@ -116,9 +117,9 @@ Vos comparaisons enregistrées sont gardées dans le navigateur : ouvrez Comparo
 
 Comparo n'a **ni serveur, ni base de données, ni compte**. C'est une seule page web.
 
-Toutes les informations d'une comparaison (adresses des images, titre, description, étiquettes, crédits, réglages de la barre…) sont écrites **dans le lien lui-même**. Quiconque ouvre ce lien voit la même comparaison, sur n'importe quel appareil.
+Toutes les informations d'une comparaison (adresses des images, titre, description, étiquettes, crédits, réglages de la barre…) sont écrites **dans le lien lui-même**. Pour une comparaison de cartes, le lien ne contient que le code des couches et le cadrage : il est donc bien plus court. Quiconque ouvre ce lien voit la même comparaison, sur n'importe quel appareil.
 
-- **Les images ne sont pas copiées.** Elles restent chez votre hébergeur et sont affichées depuis là.
+- **Les images ne sont pas copiées.** Elles restent chez votre hébergeur, ou sur les serveurs de cartes publics, et sont affichées depuis là.
 - **Le lien fonctionne tant que les images restent en ligne.** Attention aux partages qui expirent (Nextcloud apps.education.fr impose souvent une date d'expiration), aux fichiers déplacés, renommés ou supprimés.
 - **Aucune donnée personnelle n'est collectée.**
 - **Vos propres comparaisons se conservent avec un fichier de sauvegarde.** La liste « Mes comparaisons » est gardée dans le navigateur de l'appareil utilisé. Pour ne pas la perdre (nettoyage du navigateur, changement d'ordinateur, de navigateur ou de téléphone), cliquez sur **Exporter ma liste** : vous obtenez un fichier `.json` à garder où vous voulez (clé USB, cloud, ENT). Plus tard, ou sur un autre appareil, **Importer une sauvegarde** recharge toutes vos comparaisons. Ce fichier peut aussi être donné à un collègue pour partager une série de comparaisons.
