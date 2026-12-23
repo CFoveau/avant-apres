@@ -386,7 +386,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="#8a3ffc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
       Catalogue
     </button>
-    <button id="tutoBtn" class="idea-btn" type="button" title="Comment obtenir deux images de même taille">
+    <button id="tutoBtn" class="idea-btn" type="button" title="Créer, présenter et sauvegarder une comparaison">
       <svg viewBox="0 0 24 24" fill="none" stroke="#1f6feb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
       Tutoriel
     </button>
@@ -426,16 +426,31 @@
 
   <dialog id="tuto" class="dlg" aria-labelledby="tutoTitle">
     <div class="dlg-h">
-      <h2 id="tutoTitle">Tutoriel : obtenir deux images de même taille</h2>
+      <h2 id="tutoTitle">Tutoriel : créer et présenter une comparaison</h2>
       <button type="button" data-close="tuto" aria-label="Fermer">✕</button>
     </div>
     <div class="dlg-b tuto">
-      <div class="tip"><b>L'astuce qui règle presque tout :</b> faites vos deux captures d'écran sans toucher à la fenêtre ni au zoom entre les deux. Elles auront exactement la même taille en pixels et le même cadrage. Windows : <b>Win + Maj + S</b>. Mac : <b>Cmd + Maj + 4</b>, puis <b>Espace</b> pour capturer toute la fenêtre.</div>
-
       <div class="tip"><b>Garder Comparo sous la main :</b> l'adresse à retenir est <b>cfoveau.github.io/avant-apres</b>. Ajoutez-la à vos favoris avec <b>Ctrl + D</b> (Windows) ou <b>Cmd + D</b> (Mac). Pour un raccourci sur le bureau, faites glisser le petit cadenas à gauche de l'adresse vers le bureau. Sur téléphone ou tablette : Android (Chrome), menu <b>⋮</b> &gt; « Ajouter à l'écran d'accueil » ; iPhone et iPad (Safari), bouton <b>Partager</b> &gt; « Sur l'écran d'accueil ». Vos comparaisons enregistrées restent liées au navigateur utilisé : ouvrez toujours Comparo avec le même.</div>
 
-      <h3>1. Trouver les deux images</h3>
-      <p><b>Pour un lieu en France, le plus simple :</b> sur l'accueil, cliquez sur « Créer une nouvelle comparaison » puis sur « Automatique, à partir d'une carte ». Tapez le lieu, ajustez le cadrage, cochez de 2 à 6 couches en vous aidant des vignettes, rangées en trois familles : photos aériennes (huit périodes de 1950-1965 à aujourd'hui, et infrarouge), cartes (Cassini, état-major, carte IGN des années 1950, plan IGN), relief et géologie (cartes géologiques au 1/50 000, 1/250 000 et 1/1 000 000, relief ombré, LiDAR HD) : les liens, étiquettes et crédits se remplissent tout seuls. Pour vos propres images, suivez les sources ci-dessous.</p>
+      <h3>1. Le plus simple : partir d'une carte</h3>
+      <p>Pas de capture à faire ni de lien à copier : Comparo prépare des images de même taille et de même cadrage.</p>
+      <ol>
+        <li>Sur l'accueil, cliquez sur <b>Créer une nouvelle comparaison</b>, puis sur <b>Automatique, à partir d'une carte</b>.</li>
+        <li>Choisissez la zone (<b>France</b>, <b>Monde</b> ou <b>Planètes</b>), puis le lieu, et ajustez le cadrage.</li>
+        <li>Ouvrez les onglets et cochez de 2 à 6 couches en vous aidant des vignettes. Vous pouvez mélanger plusieurs onglets.</li>
+        <li>Cliquez sur <b>Remplir la comparaison</b> : les liens, les étiquettes et les crédits se remplissent tout seuls.</li>
+      </ol>
+      <table>
+        <tr><td>France</td><td>41 couches, de 500 m à 500 km de large : photos aériennes (huit périodes de 1950-1965 à aujourd'hui, et infrarouge), cartes anciennes et actuelles, relief et sols, géologie, séismes, risques, forêts et nature, occupation du sol.</td></tr>
+        <tr><td>Monde</td><td>31 couches, de 10 km de large à la Terre entière : relief et pays, séismes et volcans, géologie et plaques, images satellite, climat, végétation et sols, population.</td></tr>
+        <tr><td>Planètes</td><td>Lune, Mars, Mercure, Vénus, Titan, Pluton et Charon : choisissez un astre, puis un site connu dans la liste. Photos des sondes, altitudes, infrarouge ou radar selon l'astre.</td></tr>
+      </table>
+      <p><b>Une vignette est blanche ?</b> La couche n'a en général pas de données à cet endroit : choisissez-en une autre.</p>
+      <p><b>Pour changer le lieu ou les couches plus tard :</b> dans « Mes comparaisons », cliquez sur <b>Modifier / intégrer</b>. La carte se rouvre avec vos choix déjà cochés. Dans le formulaire, le bouton <b>Modifier sur la carte</b> fait la même chose.</p>
+
+      <h3>2. Trouver soi-même deux images</h3>
+      <div class="tip"><b>L'astuce qui règle presque tout :</b> faites vos deux captures d'écran sans toucher à la fenêtre ni au zoom entre les deux. Elles auront exactement la même taille en pixels et le même cadrage. Windows : <b>Win + Maj + S</b>. Mac : <b>Cmd + Maj + 4</b>, puis <b>Espace</b> pour capturer toute la fenêtre.</div>
+      <p>Pour une comparaison avec vos propres images, voici de bonnes sources :</p>
       <table>
         <tr><td>IGN « Remonter le temps »</td><td><a href="https://remonterletemps.ign.fr" target="_blank" rel="noopener">remonterletemps.ign.fr</a> : photos aériennes de la France depuis les années 1950, avec un mode comparaison côte à côte. Cadrez, capturez l'année ancienne, changez de date, capturez à nouveau.</td></tr>
         <tr><td>Géoportail</td><td><a href="https://geoportail.gouv.fr" target="_blank" rel="noopener">geoportail.gouv.fr</a> : même zone en photo aérienne, carte IGN, carte de Cassini ou d'état-major, carte géologique. Changez seulement de couche entre les deux captures.</td></tr>
@@ -445,7 +460,7 @@
         <tr><td>Microscope, radio, œuvre</td><td>Pour une image brute et annotée, partez du même fichier : dupliquez-le, annotez la copie, et les tailles seront identiques.</td></tr>
       </table>
 
-      <h3>2. Mettre les deux images à la même taille</h3>
+      <h3>3. Mettre les deux images à la même taille</h3>
       <p>Si vos images ne font pas la même taille, recadrez-les ou redimensionnez-les avec un outil gratuit :</p>
       <ol>
         <li><b>Photopea</b> (<a href="https://photopea.com" target="_blank" rel="noopener">photopea.com</a>, en ligne, en français) : Image &gt; Taille de l'image pour redimensionner, outil Recadrage avec une taille fixe en pixels. Parfait aussi pour annoter (texte, flèches, calques).</li>
@@ -456,7 +471,7 @@
       </ol>
       <p>Conseil : visez environ 1600 à 2000 pixels de large, en JPG. Les photos HEIC de l'iPhone doivent être converties en JPG.</p>
 
-      <h3>3. Mettre les images en ligne et copier les liens</h3>
+      <h3>4. Mettre les images en ligne et copier les liens</h3>
       <ol>
         <li><b>Nextcloud (apps.education.fr)</b> : clic sur le fichier &gt; Partager &gt; « Lien de partage », sans mot de passe. Copiez le lien.</li>
         <li><b>Dropbox</b> : Partager &gt; Copier le lien (accès : « Toute personne disposant du lien »).</li>
@@ -465,7 +480,16 @@
         <li>Collez les deux liens ici : le comparateur les transforme tout seul en liens directs et vérifie que les tailles correspondent.</li>
       </ol>
 
-      <h3>4. Sauvegarder vos comparaisons</h3>
+      <h3>5. Présenter : barre, transparence et légende</h3>
+      <ol>
+        <li><b>La barre</b> : faites-la glisser, ou cliquez sur l'image. Un clic sur une étiquette affiche son image en entier.</li>
+        <li><b>La transparence</b> : cliquez sur le bouton aux <b>deux cercles</b>, en bas à droite de l'image. Un curseur, au-dessus de l'image, fait apparaître peu à peu une image sur l'autre. Le même bouton ramène la barre. Pour que la comparaison s'ouvre directement ainsi, choisissez <b>Transparence</b> dans « Type de comparaison » à la création.</li>
+        <li><b>La légende</b> : quand une carte thématique est affichée (types de roches, séismes, altitudes…), un bouton <b>Légende</b> apparaît en bas à gauche de l'image. Elle suit les cartes affichées. Il n'y en a pas pour les photos ni pour vos propres images.</li>
+        <li><b>Plusieurs images</b> : quand il y en a plus de deux, chaque étiquette est un menu qui permet de choisir les images comparées.</li>
+        <li><b>Mode quiz</b> : la transparence et la légende de l'image 2 n'apparaissent qu'après « Voir la réponse ».</li>
+      </ol>
+
+      <h3>6. Sauvegarder vos comparaisons</h3>
       <ol>
         <li>La liste « Mes comparaisons enregistrées » est gardée <b>dans ce navigateur seulement</b>. Elle ne vous suit pas sur un autre ordinateur ni sur votre téléphone, et elle s'efface si vous videz les données de navigation.</li>
         <li>Cliquez sur <b>Exporter ma liste</b> pour télécharger un petit fichier de sauvegarde (.json). Rangez-le par exemple dans votre Nextcloud.</li>
