@@ -421,7 +421,7 @@
       <button type="button" data-close="examples" aria-label="Fermer">✕</button>
     </div>
     <div class="dlg-b">
-      <p style="margin-top:12px">Voici quatre <b>exemples types</b>, un par usage de Comparo : comparer une image <b>brute et annotée</b>, poser une question en <b>mode quiz</b>, montrer <b>deux regards sur la même image</b>, et faire défiler <b>plusieurs couches d'un même lieu</b>. Ils servent à repérer ce que l'outil permet de faire avant de créer vos propres comparaisons. « Présenter » ouvre l'exemple en grand (avec Précédent / Suivant) ; « Charger » le met dans l'éditeur pour le modifier, l'enregistrer ou récupérer son code d'intégration.</p>
+      <p style="margin-top:12px">Voici cinq <b>exemples types</b>, un par usage de Comparo : comparer la même vue <b>avant et après</b> un événement, comparer une image <b>brute et annotée</b>, poser une question en <b>mode quiz</b>, montrer <b>deux regards sur la même image</b>, et faire défiler <b>plusieurs couches d'un même lieu</b>. Ils servent à repérer ce que l'outil permet de faire avant de créer vos propres comparaisons. « Présenter » ouvre l'exemple en grand (avec Précédent / Suivant) ; « Charger » le met dans l'éditeur pour le modifier, l'enregistrer ou récupérer son code d'intégration.</p>
       <p style="margin-top:6px">Pour trouver d'autres comparaisons prêtes à l'emploi, classées par matière, <a href="#" id="exToCat">ouvrez le Catalogue</a>.</p>
       <ul id="exList" class="ex-grid"></ul>
     </div>
@@ -1380,6 +1380,10 @@
 
   /* ---------- Exemples ---------- */
   const EXAMPLES = [
+    { cat: "Avant / après", a: "nagasaki-avant.jpg", b: "nagasaki-apres.jpg", w: 1600, h: 843, sub: "Histoire / Géographie",
+      ca: "Photo : armée américaine, National Archives (domaine public)", cb: "Photo : armée américaine, National Archives (domaine public)", t: "Nagasaki avant et après la bombe atomique du 9 août 1945", la: "Avant", lb: "Après",
+      d: "Le quartier d'Urakami, à Nagasaki (Japon), vu d'avion avant puis après l'explosion de la bombe atomique américaine, le 9 août 1945 à 11 h 02. Repérez ce qui reste visible des deux côtés (la rivière, le pont, les routes, le stade) et ce qui a disparu : presque toutes les habitations. Sur la seconde photo, l'armée américaine a marqué le point situé juste sous l'explosion (« Ground zero ») et tracé des cercles à 1 000 et 2 000 pieds de ce point, soit environ 300 et 600 m. Bilan : environ 40 000 morts sur le coup et plus de 70 000 selon le chiffre retenu par la ville.",
+      credit: "Photos : armée américaine, National Archives (États-Unis), domaine public, via Wikimedia Commons. Superposition ajustée pour Comparo." },
     { cat: "Brute / annotée", a: "graphique-brut.jpg", b: "graphique-annote.jpg", w: 1600, h: 1000, sub: "SVT / Maths / Physique",
       ca: "Graphique : Comparo", cb: "Graphique : Comparo", t: "Lire un graphique : activité d'une enzyme selon la température", la: "Graphique brut", lb: "Graphique annoté",
       d: "Le même graphique, brut puis annoté : axes et unités mis en évidence, lecture de l'optimum (37 °C) et d'un point (20 °C) avec les pointillés de lecture, interprétation de la chute au-delà de 50 °C.",
