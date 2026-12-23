@@ -419,6 +419,24 @@
   {
    "cat": "Avant / après : la même vue à deux moments",
    "m": [
+    "Histoire",
+    "Géographie"
+   ],
+   "t": "Nagasaki avant et après la bombe atomique du 9 août 1945",
+   "d": "Le quartier d'Urakami, à Nagasaki (Japon), vu d'avion avant puis après l'explosion de la bombe atomique américaine, le 9 août 1945 à 11 h 02. Repérez ce qui reste visible des deux côtés (la rivière, le pont, les routes, le stade) et ce qui a disparu : presque toutes les habitations. Sur la seconde photo, l'armée américaine a marqué le point situé juste sous l'explosion (« Ground zero ») et tracé des cercles à 1 000 et 2 000 pieds de ce point, soit environ 300 et 600 m. Bilan : environ 40 000 morts sur le coup et plus de 70 000 selon le chiffre retenu par la ville.",
+   "credit": "Photos : armée américaine, National Archives (États-Unis), domaine public, via Wikimedia Commons. Superposition ajustée pour Comparo.",
+   "la": "Avant",
+   "lb": "Après",
+   "a": "nagasaki-avant.jpg",
+   "b": "nagasaki-apres.jpg",
+   "ca": "Photo : armée américaine, National Archives (domaine public)",
+   "cb": "Photo : armée américaine, National Archives (domaine public)",
+   "w": 1600,
+   "h": 843
+  },
+  {
+   "cat": "Avant / après : la même vue à deux moments",
+   "m": [
     "Physique-chimie",
     "SVT"
    ],
