@@ -1500,13 +1500,13 @@
   }
 
   /* ---------- Idées ---------- */
-  // m : la carte s'ouvre toute prête. z : 0 France, 1 monde, ou nom de l'astre ; at : [latitude, longitude, largeur en m] (absent : monde entier) ; site : rang dans la liste des sites de l'astre ; k : couches cochées
+  // m : la carte s'ouvre toute prête. z : 0 France, 1 monde, ou nom de l'astre ; at : [latitude, longitude, largeur en m] (absent : monde entier) ; site : rang dans la liste des sites de l'astre ; k : couches cochées, dans l'ordre des images
   const IDEAS = [
     { nom: "Avant / après", cat: "Avant / après : la même vue à deux moments", hint: "Deux images prises du même point de vue, à des dates différentes.", la: "Avant", lb: "Après", items: [
       ["Géographie", "Étalement urbain", "France : la ville nouvelle de Cergy-Pontoise, années 1950 et aujourd'hui", { z: 0, n: "Cergy-Pontoise : naissance d'une ville nouvelle", at: [49.036, 2.06, 10000], k: ["o50", "o"] }],
       ["SVT / Géographie", "Recul du trait de côte", "France : la plage de Soulac-sur-Mer, années 1950 et aujourd'hui", { z: 0, n: "Soulac-sur-Mer : le trait de côte recule", at: [45.505, -1.13, 5000], k: ["o50", "o"] }],
       ["Histoire / Géographie", "Cartes anciennes et carte actuelle", "France : Lyon sur la carte de Cassini, la carte d'état-major et le plan IGN", { z: 0, n: "Lyon du XVIIIe siècle à aujourd'hui", at: [45.757, 4.835, 10000], k: ["cassini", "em", "plan"] }],
-      ["Géographie", "La mousson", "Monde : les pluies en Inde, en janvier et en juillet", { z: 1, n: "La mousson en Inde : janvier et juillet", at: [20, 80, 5e6], k: ["wpl1", "wpl7"] }],
+      ["Géographie", "La mousson", "Monde : les pluies en Inde en janvier et en juillet, avec la carte des pays", { z: 1, n: "La mousson en Inde : janvier et juillet", at: [20, 80, 5e6], k: ["wpl1", "wpl7", "wpays"] }],
       ["SVT / Géographie", "Déforestation", "Monde : l'occupation du sol en Amazonie, 2001 et 2024", { z: 1, n: "Amazonie : l'occupation du sol en 2001 et en 2024", at: [-10.5, -62.5, 1e6], k: ["wsol2001", "wsol2024"] }],
       ["Géographie", "Catastrophe naturelle", "Séisme, inondation, cyclone : images satellites avant et après (Copernicus, Maxar Open Data)"],
       ["SVT / Géographie", "Recul d'un glacier", "Mer de Glace, glacier d'Aletsch : photo ancienne et récente", "1900", "Aujourd'hui"],
@@ -1542,7 +1542,7 @@
       ["Géographie / Histoire", "La Terre la nuit", "Monde : les deux Corées, carte des pays et lumières des villes", { z: 1, n: "Les deux Corées vues la nuit", at: [38, 127.5, 1e6], k: ["wpays", "wnuit"] }],
       ["SVT / Physique-chimie", "Un volcan géant sur Mars", "Planètes : Olympus Mons, photo et altitudes", { z: "mars", site: 1, k: ["pviking", "pmola"] }],
       ["Physique-chimie", "Mers et cratères de la Lune", "Planètes : la mer de la Tranquillité, photo et altitudes", { z: "lune", site: 1, k: ["plro", "plola"] }],
-      ["Physique-chimie / Technologie", "Deux sondes, une même planète", "Planètes : Mercure par Mariner 10 (1974) et MESSENGER (2011)", { z: "mercure", site: 0, k: ["pmess", "pmar"] }],
+      ["Physique-chimie / Technologie", "Deux sondes, une même planète", "Planètes : Mercure par Mariner 10 (1974) et MESSENGER (2011)", { z: "mercure", site: 0, k: ["pmar", "pmess"] }],
       ["Physique-chimie / SVT", "Visible et infrarouge", "Photo classique et caméra thermique (isolation, animaux, corps)", "Visible", "Infrarouge"],
       ["Géographie", "Couleurs naturelles et fausses couleurs", "Image Sentinel-2 en vraies couleurs et en infrarouge (végétation en rouge)", "Couleurs naturelles", "Fausses couleurs"],
       ["SVT / SNT", "Image couleur et canal vert", "Photo du fond d'œil puis sa seule composante verte, contraste renforcé : les vaisseaux ressortent", "Couleur", "Canal vert"],
@@ -1790,7 +1790,7 @@
 
   function resetForm() {
     editingId = null;
-    ideaRetour(false); ideaRempli = ideaCarte = "";
+    ideaRetour(false); ideaRempli = ideaCarte = ""; ideaK = [];
     $("formTitle").textContent = "Nouvelle comparaison";
     ["urlA", "urlB", "title", "desc"].forEach(id => $(id).value = "");
     $("labA").value = ""; $("labB").value = ""; $("crA").value = ""; $("crB").value = ""; setCreditsOn(false);
@@ -1803,7 +1803,7 @@
   function edit(item) {
     if (location.hash !== "#nouvelle") location.hash = "#nouvelle";
     editingId = item.id;
-    ideaRetour(false); ideaRempli = ideaCarte = "";
+    ideaRetour(false); ideaRempli = ideaCarte = ""; ideaK = [];
     $("formTitle").textContent = "Modifier la comparaison";
     $("urlA").value = item.a; $("urlB").value = item.b;
     $("title").value = item.t || ""; $("desc").value = item.d || ""; setTimeout(growDesc, 0);
@@ -2039,9 +2039,11 @@
     e.preventDefault(); mapTab(b.dataset.g); b.focus();
   });
   mapTab("p");
-  // Ordre des images : celui de la liste, ou celui de la comparaison modifiée si son auteur l'a changé (les nouvelles couches viennent après)
+  let ideaK = [];   // couches de l'idée ouverte
+  // Ordre des images : celui de l'idée ouverte, celui de la liste, ou celui de la comparaison modifiée si son auteur l'a changé (les nouvelles couches viennent après)
   function mapOrder(sel) {
     const m = fromMap(readForm()), rang = L => MAP_LAYERS.indexOf(L);
+    if (!m && ideaK.length) return [...ideaK.map(k => sel.find(L => L.k === k)).filter(Boolean), ...sel.filter(L => !ideaK.includes(L.k))];
     if (!m || m.layers.every((L, i) => !i || rang(m.layers[i - 1]) < rang(L))) return sel;
     return [...m.layers.filter(L => sel.includes(L)), ...sel.filter(L => !m.layers.includes(L))];
   }
@@ -2165,6 +2167,7 @@
   // Ouvre la carte sur une idée : zone, lieu et couches déjà choisis
   function ideaMap({ z, n, at, site, k }) {
     const planete = typeof z === "string";
+    ideaK = k;
     mapZone(planete ? 2 : z, planete ? z : astre);
     $("mapLayers").querySelectorAll("input").forEach(i => { if (deZone(MAP_LAYERS.find(L => L.k === i.value))) i.checked = k.includes(i.value); });
     if (planete) $("mapRes").querySelectorAll("button")[site].click();
