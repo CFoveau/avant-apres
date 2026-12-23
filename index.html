@@ -337,7 +337,7 @@
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #ideasBody h3 { margin-top: 24px; font-size: 17px; }
   #ideasBody h4 { margin: 14px 0 6px; font-size: 12px; text-transform: uppercase; color: var(--accent); }
-  #ideasTypes { margin-top: 10px; }
+  .dlg-b .choix { margin: 14px 0 6px; color: var(--ink); font-size: 14px; font-weight: 700; }
   #mapBack { flex: none; padding: 7px 12px; font-size: 14px; }
   #mapDlg .dlg-h { gap: 12px; }
   #mapDlg .dlg-h h2 { flex: 1; }
@@ -570,8 +570,10 @@
     <div class="dlg-b">
       <p style="margin-top:12px">Cliquez sur une idée : le titre et les étiquettes se remplissent, il ne reste qu'à coller vos deux liens d'image.</p>
       <p class="pinleg"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span>Carte prête : la carte s'ouvre avec le lieu et les couches déjà choisis, sans image à chercher.</span></p>
-      <div id="ideasTypes" class="cat-filters" role="group" aria-label="Filtrer par type de comparaison"></div>
-      <div id="ideasFilters" class="cat-filters" role="group" aria-label="Filtrer par matière"></div>
+      <p class="choix" id="choixType">1. Choix du type de comparaison</p>
+      <div id="ideasTypes" class="cat-filters" role="group" aria-labelledby="choixType"></div>
+      <p class="choix" id="choixMatiere">2. Choix de la matière</p>
+      <div id="ideasFilters" class="cat-filters" role="group" aria-labelledby="choixMatiere"></div>
       <div id="ideasBody"></div>
     </div>
   </dialog>
