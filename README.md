@@ -50,7 +50,7 @@ Rien à installer, aucun compte, aucune donnée personnelle collectée.
     <td align="center"><sub>Le mode quiz sur téléphone</sub></td>
   </tr>
   <tr>
-    <td colspan="2"><img src="docs/catalogue.jpg" alt="Le catalogue, filtré sur la matière SVT"></td>
+    <td colspan="2"><img src="docs/catalogue.jpg" alt="Le catalogue, filtré sur la physique-chimie"></td>
   </tr>
   <tr>
     <td colspan="2" align="center"><sub>Le catalogue, filtrable par matière</sub></td>
@@ -61,10 +61,10 @@ Rien à installer, aucun compte, aucune donnée personnelle collectée.
 
 📘 **Tutoriel complet de A à Z** : [PDF](https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.pdf) · [Word](https://github.com/CFoveau/avant-apres/raw/main/docs/Comparo-tutoriel.docx)
 
-1. Ouvrez **[Comparo](https://cfoveau.github.io/avant-apres/)** cliquez sur **Créer une nouvelle comparaison**, puis choisissez **Manuelle** (vos propres images).
+1. Ouvrez **[Comparo](https://cfoveau.github.io/avant-apres/)**, cliquez sur **Créer une nouvelle comparaison**, puis choisissez **Manuelle** (vos propres images).
 2. Collez le **lien de l'image 1** et celui de l'**image 2** (Nextcloud, Dropbox ou lien direct vers l'image), puis donnez-leur une étiquette.
 3. Ajoutez un titre et une description, choisissez une barre verticale ou horizontale.
-4. Cliquez sur **Enregistrer** : vous obtenez le lien à partager, le QR code et les codes d'intégration.
+4. Cliquez sur **Enregistrer la comparaison** : vous obtenez le lien à partager, le QR code et les codes d'intégration.
 
 Une comparaison de cartes ou de photos aériennes d'un lieu, en France ou dans le monde ? Après **Créer une nouvelle comparaison**, choisissez **Automatique, à partir d'une carte** : pas besoin de captures ni de liens.
 
@@ -88,7 +88,7 @@ Vos comparaisons enregistrées sont gardées dans le navigateur : ouvrez Comparo
 **Comparer**
 - Barre **verticale ou horizontale**, position de départ réglable de 0 à 100 %.
 - **Transparence** : un curseur fait apparaître peu à peu une image sur l'autre. À choisir à la création, ou à tout moment avec le bouton aux deux cercles, sur l'image ; le même bouton ramène la barre.
-- **Deux modes de création** : *manuelle* avec vos propres images, ou *automatique à partir d'une carte* : choisissez **France**, **Monde** ou **Planètes**, tapez un lieu, cadrez, choisissez de 2 à 6 couches grâce à leurs vignettes, rangées par familles. En France, huit familles (photos aériennes, cartes et histoire, relief et sols, géologie, séismes, risques, forêts et nature, occupation du sol) : photos aériennes (huit périodes de 1950-1965 à aujourd'hui, infrarouge), cartes (Cassini, état-major, carte IGN des années 1950, plan IGN), relief et géologie (cartes géologiques au 1/50 000, 1/250 000 et 1/1 000 000, relief ombré, LiDAR HD, types de roches, sols, patrimoine géologique), séismes et risques (séismes historiques, intensité maximale, zonage sismique, inondations, nappes, argiles, mouvements de terrain, cavités, radon), forêts et milieux naturels (types de forêt, forêts anciennes, zones humides, ZNIEFF, Natura 2000), occupation du sol et population (1990, 2018, couverture détaillée, parcelles agricoles, densité). Les couches thématiques sont posées sur le plan IGN et un bouton **Légende** explique leurs couleurs. Dans le monde, sept familles, de 10 km de large à la Terre entière : relief et pays, séismes et volcans (avec les limites des plaques), géologie et âge des fonds océaniques, images satellite, climat (janvier et juillet), végétation et sols, population ; ces couches sont posées sur le relief mondial. Pour les planètes et les lunes (Lune, Mars, Mercure, Vénus, Titan, Pluton, Charon : les astres qui ont au moins deux vues différentes), on choisit un site connu dans une liste, puis photos des sondes, altitudes, relief, infrarouge ou radar. Liens, étiquettes et crédits se remplissent tout seuls. Pour **modifier** une comparaison faite avec la carte, la carte se rouvre avec le même cadrage et les mêmes couches cochées.
+- **Deux modes de création** : *manuelle* avec vos propres images, ou *automatique à partir d'une carte* : choisissez **France**, **Monde** ou **Planètes**, tapez un lieu, cadrez, choisissez de 2 à 6 couches grâce à leurs vignettes, rangées par familles. En France, huit familles : photos aériennes (huit périodes de 1950-1965 à aujourd'hui, infrarouge), cartes et histoire (Cassini, état-major, carte IGN des années 1950, plan IGN), relief et sols (relief ombré, LiDAR HD, types de sols), géologie (cartes géologiques au 1/50 000, 1/250 000 et 1/1 000 000, types de roches, patrimoine géologique), séismes (séismes historiques, intensité maximale, zonage sismique), risques (inondations, nappes, argiles, mouvements de terrain, cavités, radon), forêts et nature (types de forêt, forêts anciennes, zones humides, ZNIEFF, Natura 2000), occupation du sol (1990, 2018, couverture détaillée, parcelles agricoles, densité de population). Les couches thématiques sont posées sur le plan IGN et un bouton **Légende** explique leurs couleurs. Dans le monde, sept familles, de 10 km de large à la Terre entière : relief et pays, séismes et volcans (avec les limites des plaques), géologie et âge des fonds océaniques, images satellite, climat (janvier et juillet), végétation et sols, population ; ces couches sont posées sur le relief mondial. Pour les planètes et les lunes (Lune, Mars, Mercure, Vénus, Titan, Pluton, Charon : les astres qui ont au moins deux vues différentes), on choisit un site connu dans une liste, puis photos des sondes, altitudes, relief, infrarouge ou radar. Liens, étiquettes et crédits se remplissent tout seuls. Pour **modifier** une comparaison faite avec la carte, la carte se rouvre avec le même cadrage et les mêmes couches cochées.
 - **Jusqu'à 6 images** : un menu sur chaque étiquette choisit les deux images comparées (photo aérienne, carte géologique, carte de Cassini…).
 - **Étiquettes** libres dans une bande au-dessus de l'image : chacune suit la barre, du côté de son image, avec une flèche collée à la barre qui indique dans quel sens la tirer pour la découvrir (Début ▶ | ◀ Fin) ; un clic sur une étiquette affiche son image en entier. **Crédit facultatif** par image, affiché en petit dans un coin.
 - **Vérification des tailles** : l'outil signale si les images n'ont pas les mêmes dimensions.
@@ -108,9 +108,9 @@ Vos comparaisons enregistrées sont gardées dans le navigateur : ouvrez Comparo
 **Organiser**
 - **Mes comparaisons** : la liste de vos comparaisons, à renommer, modifier ou supprimer.
 - **Export / import** d'un fichier de sauvegarde, pour changer d'appareil ou partager une série avec un collègue.
-- **Catalogue** (25 comparaisons) et **Exemples** (un exemple type par usage).
+- **Catalogue** (33 comparaisons) et **Exemples** (un exemple type par usage).
 - **Idées** de comparaisons, classées par type de comparaison (avant / après, brute / annotée, mode quiz, deux regards, plusieurs couches) puis par matière. Quatorze d'entre elles, signalées par un logo, ouvrent la carte (France, monde ou planètes) avec le lieu et les couches déjà choisis.
-- **Tutoriel** pour obtenir deux images de même taille.
+- **Tutoriel** pour créer, présenter et sauvegarder une comparaison.
 
 ## Le principe : tout est dans le lien
 
@@ -163,10 +163,10 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 
 ```html
 <figure style="margin:0;max-width:1600px">
-  <iframe src="https://cfoveau.github.io/avant-apres/?a=…&b=…&embed=1"
-          title="Recul du glacier" style="width:100%;aspect-ratio:1600/1000;border:0;display:block"
-          loading="lazy" allowfullscreen></iframe>
-  <figcaption>Mer de Glace, 1900 et aujourd'hui.</figcaption>
+  <div style="position:relative;width:100%;padding-top:calc(62.500% + 28px)">
+    <iframe src="https://cfoveau.github.io/avant-apres/?a=…&amp;b=…&amp;embed=1" title="Recul du glacier" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <figcaption style="font-size:14px;color:#555;margin-top:6px">Mer de Glace, 1900 et aujourd'hui.</figcaption>
 </figure>
 ```
 
@@ -181,7 +181,7 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 | `t`, `d` | titre et description |
 | `la`, `lb` | étiquettes des deux images (par défaut « Avant » / « Après ») |
 | `c`, `lc` | images supplémentaires et leurs étiquettes (répétés, jusqu'à 4 fois) |
-| `o` | type de comparaison : `v` barre verticale (par défaut), `h` barre horizontale ou `f` transparence (fondu) |
+| `o` | mode d'affichage : `v` barre verticale (par défaut), `h` barre horizontale ou `f` transparence (fondu) |
 | `p` | position de départ de la barre, en % (50 par défaut) ; en transparence, visibilité de l'image 1 |
 | `w`, `h` | taille des images en pixels, pour réserver la bonne proportion |
 | `q` | question du mode quiz (active le mode quiz) |
@@ -201,6 +201,16 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 - **Couches mondiales** : GEBCO (relief), NOAA / NCEI (séismes, volcans, éruptions, tsunamis, plaques), CCGM-CGMW (géologie, âge des fonds océaniques), NASA EOSDIS GIBS (climat, végétation, occupation du sol, population, Terre la nuit), EOX (Sentinel-2 cloudless 2016, CC BY 4.0, et 2025, CC BY-NC-SA 4.0, usage non commercial ; données Copernicus Sentinel modifiées), OpenStreetMap (pays et villes). Recherche de lieux dans le monde : Nominatim (© OpenStreetMap) et Wikipédia.
 - **Planètes et lunes** : USGS Astrogeology, à partir des données de la NASA (LRO, Clementine, Viking, Mars Global Surveyor, Mars Odyssey, MESSENGER, Mariner 10, Magellan, Cassini, New Horizons), de la JAXA (Kaguya) et de l'ESA / DLR (Mars Express).
 - **Bassin d'Arcachon** (paysage annoté et pixels) : Copernicus Sentinel-2 (ESA), 10 août 2024, données libres modifiées.
+- **Peau au microscope** : Kilbad, domaine public, via Wikimedia Commons. Annotations : Comparo.
+- **Poumon au microscope** : photo et annotations de Christophe Foveau.
+- **Lame mince de granite** : Laurentb64, CC BY-SA 4.0, via Wikimedia Commons.
+- **Radiographie du thorax annotée** : NIH Clinical Center (jeu de données ChestX-ray14), usage libre. Annotations : Comparo.
+- **Radiographies en inspiration et en expiration** : Mikael Häggström, domaine public (CC0), via Wikimedia Commons, publiées avec le consentement de la patiente. Alignement et annotations : Comparo.
+- **Mont Saint Helens** : Harry Glicken, USGS, domaine public. Images recadrées et superposées.
+- **Nagasaki** : armée américaine, National Archives (États-Unis), domaine public, via Wikimedia Commons. Superposition ajustée.
+- **Glace de Mars (Phoenix)** : NASA/JPL-Caltech/University of Arizona/Texas A&M University, domaine public. Montage, échelle et cadres : Comparo.
+- **Piliers de la Création (Hubble et James Webb)** : NASA, ESA, CSA, STScI ; J. DePasquale, A. Koekemoer, A. Pagan (STScI), CC BY 4.0 (ESA/Webb). Images recadrées.
+- **Cathédrale de Rouen** : Claude Monet, domaine public. Musée d'Orsay (Paris) et National Gallery of Art (Washington), reproductions via Wikimedia Commons, recadrées et ajustées.
 - **Graphique, figure de Pythagore et expérience de chimie** : illustrations réalisées pour Comparo, libres de droits.
 
 ## Technique
