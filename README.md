@@ -109,7 +109,7 @@ Vos comparaisons enregistrées sont gardées dans le navigateur : ouvrez Comparo
 - **Mes comparaisons** : la liste de vos comparaisons, à renommer, modifier ou supprimer.
 - **Export / import** d'un fichier de sauvegarde, pour changer d'appareil ou partager une série avec un collègue.
 - **Catalogue** (25 comparaisons) et **Exemples** (un exemple type par usage).
-- **Idées** de comparaisons, classées par type de comparaison puis par matière. Douze d'entre elles, signalées par un logo, ouvrent la carte (France, monde ou planètes) avec le lieu et les couches déjà choisis.
+- **Idées** de comparaisons, classées par type de comparaison (avant / après, brute / annotée, mode quiz, deux regards, plusieurs couches) puis par matière. Quatorze d'entre elles, signalées par un logo, ouvrent la carte (France, monde ou planètes) avec le lieu et les couches déjà choisis.
 - **Tutoriel** pour obtenir deux images de même taille.
 
 ## Le principe : tout est dans le lien
