@@ -187,6 +187,7 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 | `q` | question du mode quiz (active le mode quiz) |
 | `ca`, `cb` | crédit (source) facultatif de l'image 1 et de l'image 2, affiché en petit dans un coin de l'image |
 | `cc` | crédit facultatif de chaque image supplémentaire (répété, dans le même ordre que `c`) |
+| `m`, `z` | lien court d'une comparaison de cartes : codes des couches (`m`, séparés par `_`) et cadrage (`z`), à la place de `a`, `b` et `c`. Étiquettes et crédits sont ceux des couches, sauf si `la`, `lb`, `l3` à `l6`, `ca`, `cb`, `c3` à `c6` les remplacent ; `nc=1` : aucun crédit |
 | `embed=1` | affichage épuré pour l'intégration en iframe |
 
 </details>
