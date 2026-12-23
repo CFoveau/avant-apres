@@ -426,6 +426,8 @@
     <div class="dlg-b">
       <p style="margin-top:12px">Voici cinq <b>exemples types</b>, un par usage de Comparo : comparer la même vue <b>avant et après</b> un événement, comparer une image <b>brute et annotée</b>, poser une question en <b>mode quiz</b>, montrer <b>deux regards sur la même image</b>, et faire défiler <b>plusieurs couches d'un même lieu</b>. Ils servent à repérer ce que l'outil permet de faire avant de créer vos propres comparaisons. « Présenter » ouvre l'exemple en grand (avec Précédent / Suivant) ; « Charger » le met dans l'éditeur pour le modifier, l'enregistrer ou récupérer son code d'intégration.</p>
       <p style="margin-top:6px">Pour trouver d'autres comparaisons prêtes à l'emploi, classées par matière, <a href="#" id="exToCat">ouvrez le Catalogue</a>.</p>
+      <p class="pinleg"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span>En direct : les images sont téléchargées directement depuis les serveurs de cartes (IGN, BRGM…) et peuvent mettre quelques secondes à s'afficher.</span></p>
+      <p class="pinleg"><span class="pin cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5-1.1A5 5 0 0 1 17.5 19z"/></svg></span><span>Dans le cloud : les images sont des fichiers hébergés en ligne avec Comparo.</span></p>
       <ul id="exList" class="ex-grid"></ul>
     </div>
   </dialog>
@@ -1495,6 +1497,7 @@
       const body = document.createElement("div"); body.className = "body";
       const sub = document.createElement("span"); sub.className = "sub"; sub.textContent = x.sub;
       sub.style.cssText = "font-size:11px;font-weight:700;text-transform:uppercase;color:var(--accent)";
+      const top = document.createElement("div"); top.className = "top"; top.append(sub, originPins(c));
       const t = document.createElement("b"); t.textContent = x.t;
       const d = document.createElement("small"); d.textContent = x.d;
       const cr = document.createElement("span"); cr.className = "credit"; cr.textContent = x.credit;
@@ -1505,7 +1508,7 @@
       const load = document.createElement("button"); load.type = "button"; load.textContent = "Charger dans l'éditeur";
       load.onclick = () => onLoad(c);
       btns.append(pres, load);
-      body.append(sub, t, d, cr, btns);
+      body.append(top, t, d, cr, btns);
       li.append(th, body); ul.appendChild(li);
     }
   }
