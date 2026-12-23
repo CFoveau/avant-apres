@@ -553,7 +553,8 @@
       <button type="button" id="ideasClose" aria-label="Fermer">✕</button>
     </div>
     <div class="dlg-b">
-      <p style="margin-top:12px">Cliquez sur une idée pour pré-remplir le titre et les étiquettes. Il ne vous restera qu'à coller vos deux liens d'image.</p>
+      <p style="margin-top:12px">Cliquez sur une idée. Avec la carte, les images sont trouvées pour vous ; pour les autres, le titre et les étiquettes se remplissent et il ne reste qu'à coller vos deux liens d'image.</p>
+      <div id="ideasFilters" class="cat-filters" role="group" aria-label="Filtrer par matière"></div>
       <div id="ideasBody"></div>
     </div>
   </dialog>
@@ -1481,20 +1482,33 @@
   }
 
   /* ---------- Idées ---------- */
+  // m : la carte s'ouvre toute prête. z : 0 France, 1 monde, ou nom de l'astre ; at : [latitude, longitude, largeur en m] (absent : monde entier) ; site : rang dans la liste des sites de l'astre ; k : couches cochées
   const IDEAS = [
+    { cat: "Avec la carte : les images se chargent toutes seules", hint: "France, monde ou planètes : la carte s'ouvre avec le lieu et les couches déjà choisis. Vous pouvez tout changer, puis remplir la comparaison.", items: [
+      ["Géographie", "Étalement urbain", "France : la ville nouvelle de Cergy-Pontoise, années 1950 et aujourd'hui", { z: 0, n: "Cergy-Pontoise : naissance d'une ville nouvelle", at: [49.036, 2.06, 10000], k: ["o50", "o"] }],
+      ["SVT / Géographie", "Recul du trait de côte", "France : la plage de Soulac-sur-Mer, années 1950 et aujourd'hui", { z: 0, n: "Soulac-sur-Mer : le trait de côte recule", at: [45.505, -1.13, 5000], k: ["o50", "o"] }],
+      ["Histoire / Géographie", "Cartes anciennes et carte actuelle", "France : Lyon sur la carte de Cassini, la carte d'état-major et le plan IGN", { z: 0, n: "Lyon du XVIIIe siècle à aujourd'hui", at: [45.757, 4.835, 10000], k: ["cassini", "em", "plan"] }],
+      ["SVT", "Paysage et géologie", "France : la cluse de Sisteron, vue aérienne et carte géologique", { z: 0, n: "La cluse de Sisteron : paysage et géologie", at: [44.2, 5.945, 10000], k: ["o", "geol"] }],
+      ["SVT", "Séismes, volcans et plaques", "Monde : où se trouvent les séismes et les volcans ?", { z: 1, n: "Séismes, volcans et limites des plaques", k: ["wseispl", "wvolcpl"] }],
+      ["SVT", "Relief et âge des fonds océaniques", "Monde : la dorsale de l'océan Atlantique", { z: 1, n: "L'océan Atlantique : relief et âge des fonds", at: [15, -40, 1e7], k: ["wgebco", "wages"] }],
+      ["Géographie", "La mousson", "Monde : les pluies en Inde, en janvier et en juillet", { z: 1, n: "La mousson en Inde : janvier et juillet", at: [20, 80, 5e6], k: ["wpl1", "wpl7"] }],
+      ["SVT / Géographie", "Déforestation", "Monde : l'occupation du sol en Amazonie, 2001 et 2024", { z: 1, n: "Amazonie : l'occupation du sol en 2001 et en 2024", at: [-10.5, -62.5, 1e6], k: ["wsol2001", "wsol2024"] }],
+      ["Géographie / Histoire", "La Terre la nuit", "Monde : les deux Corées, carte des pays et lumières des villes", { z: 1, n: "Les deux Corées vues la nuit", at: [38, 127.5, 1e6], k: ["wpays", "wnuit"] }],
+      ["SVT / Physique-chimie", "Un volcan géant sur Mars", "Planètes : Olympus Mons, photo et altitudes", { z: "mars", site: 1, k: ["pviking", "pmola"] }],
+      ["Physique-chimie", "Mers et cratères de la Lune", "Planètes : la mer de la Tranquillité, photo et altitudes", { z: "lune", site: 1, k: ["plro", "plola"] }],
+      ["Physique-chimie / Technologie", "Deux sondes, une même planète", "Planètes : Mercure par Mariner 10 (1974) et MESSENGER (2011)", { z: "mercure", site: 0, k: ["pmess", "pmar"] }],
+    ]},
     { cat: "Avant / après : la même vue à deux moments", hint: "Deux images prises du même point de vue, à des dates différentes.", la: "Avant", lb: "Après", items: [
-      ["Géographie", "Ville avant et après un séisme", "Images satellites (ex. Copernicus, Maxar Open Data)"],
+      ["Géographie", "Catastrophe naturelle", "Séisme, inondation, cyclone : images satellites avant et après (Copernicus, Maxar Open Data)"],
       ["SVT / Géographie", "Recul d'un glacier", "Mer de Glace, glacier d'Aletsch : photo ancienne et récente", "1900", "Aujourd'hui"],
-      ["Géographie", "Inondation ou crue", "Vallée avant et pendant la crue (Sentinel-2)", "Avant", "Pendant"],
-      ["Géographie", "Déforestation", "Amazonie à 20 ans d'intervalle (Landsat / Google Earth)"],
-      ["Géographie", "Étalement urbain", "Une commune sur la photo aérienne IGN « Remonter le temps » et aujourd'hui", "Années 1950", "Aujourd'hui"],
-      ["SVT", "Éruption volcanique", "Paysage avant et après une coulée de lave"],
-      ["SVT / Géographie", "Recul du trait de côte", "Falaise ou dune : photo aérienne ancienne et récente", "Avant", "Aujourd'hui"],
+      ["SVT", "Éruption volcanique", "Mont Saint Helens en 1980, ou paysage avant et après une coulée de lave"],
       ["Histoire", "Ville détruite puis reconstruite", "Le Havre, Saint-Malo, Oradour… 1944 et aujourd'hui", "1944", "Aujourd'hui"],
-      ["Histoire / Arts", "Restauration d'une œuvre", "Tableau ou monument avant et après restauration"],
+      ["Arts / Histoire", "Restauration d'une œuvre", "Tableau ou monument avant et après restauration"],
       ["SVT / Géographie", "Forêt avant et après un incendie", "Images Sentinel-2 d'un massif incendié, puis la repousse"],
       ["SVT", "Croissance d'une plante", "Même cadrage au jour 0 et au jour 10 (germination, tropisme)", "J0", "J+10"],
       ["SVT", "Saisons et phénologie", "Même arbre ou forêt en hiver et en été", "Hiver", "Été"],
+      ["SVT / EPS", "Respiration ou effort", "Radiographies en inspiration et en expiration, muscle au repos et contracté", "Inspiration", "Expiration"],
+      ["EPS", "Geste sportif", "Même élève, même cadrage : premier essai, puis après les conseils", "Premier essai", "Après conseils"],
       ["Physique-chimie", "Réaction chimique", "Tube à essai avant et après ajout d'un réactif"],
       ["Technologie", "Chantier ou aménagement", "Cour d'école, bâtiment, rond-point avant et après travaux"],
     ]},
@@ -1502,44 +1516,57 @@
       ["SVT", "Observation au microscope", "Cellules d'oignon, de joue, mitose : image brute puis légendée"],
       ["SVT", "Lame mince de roche", "Granite, basalte en lumière polarisée, minéraux identifiés"],
       ["SVT", "Radiographie ou IRM", "Squelette, fracture, cerveau : image médicale et structures nommées"],
-      ["SVT / Géologie", "Affleurement ou paysage géologique", "Photo de terrain puis couches, failles et plis tracés"],
-      ["Géographie", "Image satellite à interpréter", "Ville, delta, littoral : photo puis croquis de paysage superposé"],
-      ["Géographie", "Paysage à lire", "Photo puis plans (premier, second, arrière-plan) et éléments repérés"],
-      ["Histoire / HDA", "Œuvre d'art analysée", "Tableau puis lignes de force, personnages, symboles"],
-      ["Histoire", "Document historique", "Affiche ou caricature puis éléments à décrypter"],
+      ["SVT", "Affleurement ou paysage géologique", "Photo de terrain puis couches, failles et plis tracés"],
+      ["Géographie", "Paysage ou image satellite", "Ville, delta, littoral : photo, puis plans, éléments repérés ou croquis superposé"],
+      ["Arts / Histoire", "Œuvre d'art analysée", "Tableau puis lignes de force, personnages, symboles"],
+      ["Histoire", "Document historique", "Affiche, caricature ou manuscrit, puis éléments à décrypter ou texte transcrit"],
       ["Physique-chimie", "Expérience ou montage", "Photo du montage puis noms du matériel et schéma électrique"],
-      ["Physique", "Chronophotographie", "Mouvement brut puis positions pointées et vecteurs vitesse"],
+      ["Physique-chimie", "Chronophotographie", "Mouvement brut puis positions pointées et vecteurs vitesse"],
       ["Mathématiques", "Géométrie dans le réel", "Bâtiment ou objet puis figures, axes de symétrie, angles"],
-      ["Maths / Sciences", "Lire un graphique", "Graphique brut puis annoté : axes et unités surlignés, pointillés de lecture d'un point, interprétation", "Graphique brut", "Graphique annoté"],
-      ["Physique-chimie", "Exploiter une courbe expérimentale", "Courbe de mesures puis tangente, asymptote, valeur lue ou calculée", "Courbe brute", "Courbe exploitée"],
-      ["Histoire", "Document historique et transcription", "Manuscrit ou archive ancienne puis texte transcrit en surimpression", "Original", "Transcription"],
-      ["Langues / Français", "Texte ou manuscrit", "Page brute puis surlignages et annotations d'analyse"],
+      ["Mathématiques / SVT / Physique-chimie", "Lire un graphique", "Axes et unités surlignés, lecture d'un point, tangente ou asymptote, interprétation", "Graphique brut", "Graphique annoté"],
+      ["Français / Langues", "Texte ou manuscrit", "Page brute puis surlignages et annotations d'analyse"],
+      ["Musique", "Partition à analyser", "Partition seule, puis thèmes, nuances et entrées des instruments repérés"],
     ]},
     { cat: "Deux regards sur le même lieu ou le même objet", hint: "Même cadrage, mais deux façons de voir : capteur, éclairage, type de carte.", la: "Vue 1", lb: "Vue 2", items: [
-      ["Physique / SVT", "Visible et infrarouge", "Photo classique et caméra thermique (isolation, animaux, corps)", "Visible", "Infrarouge"],
+      ["Physique-chimie / SVT", "Visible et infrarouge", "Photo classique et caméra thermique (isolation, animaux, corps)", "Visible", "Infrarouge"],
       ["Géographie", "Couleurs naturelles et fausses couleurs", "Image Sentinel-2 en vraies couleurs et en infrarouge (végétation en rouge)", "Couleurs naturelles", "Fausses couleurs"],
-      ["SVT", "Carte géologique et image satellite", "Même zone sur Géoportail : photo aérienne puis carte géologique", "Satellite", "Carte géologique"],
-      ["Histoire / Géographie", "Carte ancienne et carte actuelle", "Carte de Cassini ou d'état-major et carte IGN d'aujourd'hui", "Carte ancienne", "Carte actuelle"],
       ["SVT / SNT", "Image couleur et canal vert", "Photo du fond d'œil puis sa seule composante verte, contraste renforcé : les vaisseaux ressortent", "Couleur", "Canal vert"],
       ["SVT", "Lumière naturelle et polarisée", "Lame mince observée en LPNA puis en LPA", "LPNA", "LPA"],
-      ["Astronomie", "Le ciel dans deux longueurs d'onde", "Nébuleuse vue par Hubble (visible) et par James Webb (infrarouge)", "Hubble", "James Webb"],
+      ["Physique-chimie", "Le ciel dans deux longueurs d'onde", "Nébuleuse vue par Hubble (visible) et par James Webb (infrarouge)", "Hubble", "James Webb"],
+      ["Arts", "Un même motif, deux lumières", "Série de Monet : la cathédrale de Rouen le matin et en plein soleil", "Matin", "Plein soleil"],
+      ["Arts / Physique-chimie", "Ce que cache un tableau", "Tableau en lumière visible, puis en infrarouge ou aux rayons X : dessin préparatoire, repentirs", "Visible", "Rayons X"],
+      ["Histoire / Langues", "Vestiges et reconstitution", "Forum romain, temple, château fort : la ruine, puis sa restitution en dessin ou en 3D", "Vestiges", "Reconstitution"],
+      ["Médias / Français", "Photo de presse recadrée", "Photo entière, puis cadrage publié : ce que le choix du cadre fait dire à l'image", "Photo entière", "Photo recadrée"],
     ]},
   ];
+  let ideaFilter = "";
   function renderIdeas(onPick) {
+    const matieres = it => it[0].split(" / "), garde = it => !ideaFilter || matieres(it).includes(ideaFilter);
+    const all = IDEAS.flatMap(g => g.items), fl = $("ideasFilters");
+    fl.innerHTML = "";
+    for (const s of ["", ...[...new Set(all.flatMap(matieres))].sort((u, v) => u.localeCompare(v, "fr"))]) {
+      const b = document.createElement("button"); b.type = "button";
+      b.textContent = `${s || "Toutes les matières"} (${s ? all.filter(it => matieres(it).includes(s)).length : all.length})`;
+      b.setAttribute("aria-pressed", String(s === ideaFilter));
+      b.onclick = () => { ideaFilter = s; renderIdeas(onPick); fl.querySelector("[aria-pressed=true]").focus(); };
+      fl.appendChild(b);
+    }
     const body = $("ideasBody");
     body.innerHTML = "";
     for (const g of IDEAS) {
+      const items = g.items.filter(garde);
+      if (!items.length) continue;
       const h = document.createElement("h3"); h.textContent = g.cat;
       const p = document.createElement("p"); p.textContent = g.hint;
       const ul = document.createElement("ul"); ul.className = "ideas";
-      for (const [sub, title, desc, la, lb] of g.items) {
+      for (const [sub, title, desc, la, lb] of items) {
         const li = document.createElement("li");
         const b = document.createElement("button"); b.type = "button";
         const s1 = document.createElement("span"); s1.className = "sub"; s1.textContent = sub;
         const t = document.createElement("b"); t.textContent = title;
         const d = document.createElement("small"); d.textContent = desc;
         b.append(s1, t, d);
-        b.onclick = () => onPick({ t: title, la: la || g.la, lb: lb || g.lb });
+        b.onclick = () => onPick(la && la.k ? { map: la } : { t: title, la: la || g.la, lb: lb || g.lb });
         li.appendChild(b); ul.appendChild(li);
       }
       body.append(h, p, ul);
@@ -1812,6 +1839,11 @@
   $("openBtn").addEventListener("click", () => window.open($("shareUrl").value, "_blank", "noopener"));
 
   renderIdeas(idea => {
+    if (idea.map) {
+      if (["title", "urlA", "urlB"].some(id => $(id).value.trim()) && !window.confirm("Remplacer la comparaison en cours par cette idée ?")) return;
+      $("ideas").close(); resetForm(); location.hash = "#nouvelle"; ideaMap(idea.map);
+      return;
+    }
     if (!$("title").value.trim() || window.confirm("Remplacer le titre et les étiquettes actuels par cette idée ?")) {
       $("title").value = idea.t; $("labA").value = idea.la; $("labB").value = idea.lb;
       render();
@@ -2082,6 +2114,20 @@
     if (m.w === 2) $("mapRes").querySelectorAll("button").forEach(b => b.classList.remove("on")); else $("mapRes").textContent = "";
     $("mapLayers").querySelectorAll("input").forEach(i => { const L = MAP_LAYERS.find(z => z.k === i.value); if (deZone(L)) i.checked = m.layers.includes(L); });
     mapTab(m.layers[0].g);
+    openMap();
+  }
+  // Ouvre la carte sur une idée : zone, lieu et couches déjà choisis
+  function ideaMap({ z, n, at, site, k }) {
+    const planete = typeof z === "string";
+    mapZone(planete ? 2 : z, planete ? z : astre);
+    $("mapLayers").querySelectorAll("input").forEach(i => { if (deZone(MAP_LAYERS.find(L => L.k === i.value))) i.checked = k.includes(i.value); });
+    if (planete) $("mapRes").querySelectorAll("button")[site].click();
+    else {
+      const [x, y] = at ? merc(at[1], at[0]) : [0, 2.5e6];
+      Object.assign(map, { x, y, z: at ? MAP_W.indexOf(at[2]) : MAP_W.length - 1, w: 0, name: n });
+      $("mapQ").value = ""; $("mapRes").textContent = "";
+    }
+    mapTab(MAP_LAYERS.find(L => L.k === k[0]).g);
     openMap();
   }
   $("mapEditBtn").addEventListener("click", editMap);
