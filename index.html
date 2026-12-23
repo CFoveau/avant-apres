@@ -834,6 +834,7 @@
   const LEG_ALTI_LUNE = degrade("6a40b8 5a6fd0 48b0c8 40c090 70c040 c0c030 e07030 d84030", ["plus bas", "moyen", "plus haut"]);
   const LEG_ALTI_VENUS = degrade("3a30a0 2a60b0 2f8f50 8a9a40 c06040 e07080 f8d8e8", ["plus bas", "moyen", "plus haut"]);
   const LEG_SOL = [["#218a21", "Forêt de conifères persistante"], ["#31cc31", "Forêt de feuillus persistante (dont tropicale)"], ["#98cc31", "Forêt de conifères caduque"], ["#96fa96", "Forêt de feuillus caduque"], ["#8dba8d", "Forêt mixte"], ["#ba8d8d", "Arbustes denses"], ["#f5deb3", "Arbustes clairsemés"], ["#daeb9d", "Savane boisée"], ["#ffd500", "Savane"], ["#f0b967", "Prairies"], ["#4783b5", "Zones humides"], ["#faef73", "Cultures"], ["#999356", "Cultures et végétation naturelle"], ["#ff0000", "Villes"], ["#ffffff", "Neige et glace"], ["#bfbfbd", "Sol nu, désert"], ["#86cae3", "Eau"]];
+  // k : code de la couche, écrit dans les liens courts déjà partagés. Ne jamais le renommer ni le réutiliser, ni retirer une couche de la liste.
   const MAP_LAYERS = [   // dans l'ordre : la première couche cochée devient l'image 1
 { g: "c", k: "cassini", n: "Carte de Cassini", h: "XVIIIe siècle", l: "Carte de Cassini", c: "Carte de Cassini : BnF / IGN", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=BNF-IGNF_GEOGRAPHICALGRIDSYSTEMS.CASSINI&FORMAT=image/png" },
 { g: "c", k: "em", n: "Carte d'état-major", h: "1820-1866", l: "Carte d'état-major", c: "© IGN – Géoplateforme", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40&FORMAT=image/jpeg" },
@@ -1287,8 +1288,48 @@
     u.search = ""; u.hash = "";
     return u.href;
   }
+  /* Lien court des comparaisons de cartes : codes des couches (m) et cadrage (z) au lieu des adresses complètes des images.
+     Étiquettes et crédits n'y figurent que s'ils diffèrent de ceux de la couche : la, lb, l3… l6 et ca, cb, c3… c6 ; nc=1 : aucun crédit. */
+  const suffixe = i => i < 2 ? "ab"[i] : i + 1;
+  const vueUrl = (L, box, w, h) => `${L.u}&BBOX=${box}&WIDTH=${w}&HEIGHT=${h}${/\/export\?/.test(L.u) ? `&size=${w},${h}` : ""}`;   // size : serveurs ArcGIS (NOAA)
+  const memeUrl = (u, v) => { const n = z => { const x = new URL(z); return x.origin + x.pathname + [...x.searchParams].map(String).sort().join("&"); }; return n(u) === n(v); };
+  function carteCourte(c) {   // null : au moins une image n'est pas exactement celle que redonnerait le lien court
+    const imgs = [{ u: c.a, l: c.la ?? "Avant", c: c.ca }, { u: c.b, l: c.lb ?? "Après", c: c.cb }, ...(c.x || []).filter(z => z && z.u)];
+    const L = imgs.map(i => /REQUEST=GetMap/i.test(i.u || "") ? COUCHES.get(mapKey(i.u)) : undefined);
+    if (L.some(z => !z)) return null;
+    const q = new URL(imgs[0].u).searchParams, box = q.get("BBOX") || "", w = q.get("WIDTH"), h = q.get("HEIGHT");
+    if (!BOX_OK.test(box) || !/^\d+$/.test(w) || !/^\d+$/.test(h) || !imgs.every((i, n) => memeUrl(i.u, vueUrl(L[n], box, w, h)))) return null;
+    return { imgs, L, box, w, h };
+  }
+  const BOX_OK = /^-?\d+(\.\d+)?(,-?\d+(\.\d+)?){3}$/;
+  function carteLien(p) {   // lecture d'un lien court : redonne les mêmes champs qu'un lien complet
+    const L = p.get("m").split("_").map(k => MAP_LAYERS.find(z => z.k === k)), v = (p.get("z") || "").split("_"), box = v.slice(0, 4).join(",");
+    const w = /^\d+$/.test(v[4]) ? v[4] : 1600, h = /^\d+$/.test(v[5]) ? v[5] : 1000;
+    if (L.length < 2 || L.some(z => !z) || !BOX_OK.test(box)) return null;
+    const [A, B, ...x] = L.slice(0, 6).map((z, i) => ({ u: vueUrl(z, box, w, h), l: p.get("l" + suffixe(i)) ?? z.l, c: p.get("nc") ? "" : p.get("c" + suffixe(i)) ?? z.c }));
+    const c = { a: A.u, b: B.u, la: A.l, lb: B.l, w: +w, h: +h };
+    if (A.c) c.ca = A.c;
+    if (B.c) c.cb = B.c;
+    if (x.length) c.x = x.map(({ u, l, c }) => c ? { u, l, c } : { u, l });
+    return c;
+  }
   function toQuery(c, embed) {
-    const p = new URLSearchParams();
+    const p = new URLSearchParams(), carte = carteCourte(c);
+    if (carte) {
+      const { imgs, L, box, w, h } = carte, nc = imgs.every(i => !i.c);
+      p.set("m", L.map(z => z.k).join("_"));
+      p.set("z", box.split(",").concat(w === "1600" && h === "1000" ? [] : [w, h]).join("_"));
+      for (const k of ["t", "d", "q"]) if (c[k]) p.set(k, c[k]);
+      if (c.o && c.o !== "v") p.set("o", c.o);
+      if (c.p !== undefined && c.p !== null && c.p !== "" && +c.p !== 50) p.set("p", c.p);
+      imgs.forEach((i, n) => {
+        if ((i.l || "") !== L[n].l) p.set("l" + suffixe(n), i.l || "");
+        if (!nc && (i.c || "") !== L[n].c) p.set("c" + suffixe(n), i.c || "");
+      });
+      if (nc) p.set("nc", "1");
+      if (embed) p.set("embed", "1");
+      return p.toString();
+    }
     for (const k of FIELDS) {
       const v = c[k];
       if (v === undefined || v === null || v === "") continue;
@@ -1327,6 +1368,12 @@
   }
   function fromQuery() {
     const p = new URLSearchParams(location.search);
+    if (p.get("m")) {
+      const c = carteLien(p);
+      if (!c) return null;
+      for (const k of ["t", "d", "o", "p", "q"]) if (p.has(k)) c[k] = p.get(k);
+      return { c, embed: p.get("embed") === "1" };
+    }
     if (!p.get("a") || !p.get("b")) return null;
     const c = {};
     for (const k of FIELDS) if (p.has(k)) c[k] = p.get(k);
@@ -2008,7 +2055,7 @@
     if (monde === 2) { const w = mapMercW() / 2, h = largeur() / degM() / 3.2; return [map.x - w, map.y - h, map.x + w, map.y + h].map(v => +v.toFixed(5)).join(","); }
     const hw = mapMercW() / 2, hh = hw / 1.6; return [map.x - hw, map.y - hh, map.x + hw, map.y + hh].map(v => Math.max(-20037508, Math.min(20037508, Math.round(v)))).join(",");
   }
-  const mapUrl = (L, w, h) => `${L.u}&BBOX=${mapBbox()}&WIDTH=${w}&HEIGHT=${entier() ? w / 2 : h}${/\/export\?/.test(L.u) ? `&size=${w},${h}` : ""}`;   // size : serveurs ArcGIS (NOAA)
+  const mapUrl = (L, w, h) => vueUrl(L, mapBbox(), w, entier() ? w / 2 : h);
   const fmtW = m => m === Infinity ? "astre entier" : m >= 4e7 ? "monde entier" : m >= 1000 ? `${(m / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} km` : `${Math.round(m)} m`;
   function mapRender() {
     mapClamp();
