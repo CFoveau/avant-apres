@@ -2,7 +2,7 @@
  "comment": "Catalogue de Comparo. Une fiche par comparaison : cat (type), m (matières), t, d, credit, la, lb, a, b, w, h ; facultatifs : o, p, x, q. Les noms de fichiers sans http renvoient au dossier exemples/.",
  "items": [
   {
-   "cat": "Brute / annotée",
+   "cat": "Brute / annotée : la même image, avec et sans explications",
    "a": "graphique-brut.jpg",
    "b": "graphique-annote.jpg",
    "w": 1600,
@@ -21,7 +21,7 @@
    "cb": "Graphique : Comparo"
   },
   {
-   "cat": "Brute / annotée",
+   "cat": "Brute / annotée : la même image, avec et sans explications",
    "m": [
     "Géographie",
     "SVT"
@@ -39,7 +39,7 @@
    "cb": "Copernicus Sentinel-2 (ESA), 2024 · annotations Comparo"
   },
   {
-   "cat": "Brute / annotée",
+   "cat": "Brute / annotée : la même image, avec et sans explications",
    "m": [
     "Maths"
    ],
@@ -56,7 +56,7 @@
    "cb": "Illustration : Comparo"
   },
   {
-   "cat": "Brute / annotée",
+   "cat": "Brute / annotée : la même image, avec et sans explications",
    "m": [
     "SVT"
    ],
@@ -73,7 +73,7 @@
    "cb": "Photo : Kilbad, domaine public · annotations Comparo"
   },
   {
-   "cat": "Brute / annotée",
+   "cat": "Brute / annotée : la même image, avec et sans explications",
    "m": [
     "SVT"
    ],
@@ -90,7 +90,7 @@
    "cb": "Photo et annotations : Christophe Foveau"
   },
   {
-   "cat": "Brute / annotée",
+   "cat": "Brute / annotée : la même image, avec et sans explications",
    "m": [
     "SVT"
    ],
@@ -131,7 +131,7 @@
    "cb": "Radiographie : M. Häggström (CC0)"
   },
   {
-   "cat": "Mode quiz",
+   "cat": "Mode quiz : chercher avant de voir la réponse",
    "a": "fond-oeil-brut.jpg",
    "b": "fond-oeil-annote.jpg",
    "w": 1000,
@@ -453,7 +453,7 @@
    "w": 1483
   },
   {
-   "cat": "Deux regards sur la même image",
+   "cat": "Deux regards sur le même lieu ou le même objet",
    "a": "histologie-brute.jpg",
    "b": "histologie-noyaux.jpg",
    "w": 1024,
@@ -485,12 +485,12 @@
     "SVT",
     "SNT"
    ],
-   "cat": "Deux regards sur la même image",
+   "cat": "Deux regards sur le même lieu ou le même objet",
    "ca": "Photo : M. Häggström (CC0)",
    "cb": "Photo : M. Häggström (CC0) · traitement scikit-image"
   },
   {
-   "cat": "Deux regards sur la même image",
+   "cat": "Deux regards sur le même lieu ou le même objet",
    "m": [
     "SVT"
    ],
@@ -507,7 +507,7 @@
    "cb": "Photo : Laurentb64 (CC BY-SA 4.0)"
   },
   {
-   "cat": "Deux regards sur la même image",
+   "cat": "Deux regards sur le même lieu ou le même objet",
    "m": [
     "SVT",
     "Géographie"
@@ -525,7 +525,7 @@
    "cb": "© BRGM"
   },
   {
-   "cat": "Deux regards sur la même image",
+   "cat": "Deux regards sur le même lieu ou le même objet",
    "m": [
     "SNT"
    ],
@@ -542,7 +542,7 @@
    "cb": "Copernicus Sentinel-2 (ESA), 2024 · pixellisation Comparo"
   },
   {
-   "cat": "Deux regards sur la même image",
+   "cat": "Deux regards sur le même lieu ou le même objet",
    "m": [
     "Physique-chimie"
    ],
@@ -559,7 +559,7 @@
    "w": 1600
   },
   {
-   "cat": "Plusieurs couches d'un même lieu",
+   "cat": "Plusieurs couches d'un même lieu ou d'un même objet",
    "a": "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg",
    "b": "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOLOGIE&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png",
    "w": 1600,
@@ -600,7 +600,7 @@
    "cb": "© BRGM"
   },
   {
-   "cat": "Plusieurs couches d'un même lieu",
+   "cat": "Plusieurs couches d'un même lieu ou d'un même objet",
    "m": [
     "Histoire des arts"
    ],

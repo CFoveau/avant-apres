@@ -426,7 +426,7 @@
       <button type="button" data-close="examples" aria-label="Fermer">✕</button>
     </div>
     <div class="dlg-b">
-      <p style="margin-top:12px">Voici cinq <b>exemples types</b>, un par usage de Comparo : comparer la même vue <b>avant et après</b> un événement, comparer une image <b>brute et annotée</b>, poser une question en <b>mode quiz</b>, montrer <b>deux regards sur la même image</b>, et faire défiler <b>plusieurs couches d'un même lieu</b>. Ils servent à repérer ce que l'outil permet de faire avant de créer vos propres comparaisons. « Présenter » ouvre l'exemple en grand (avec Précédent / Suivant) ; « Charger » le met dans l'éditeur pour le modifier, l'enregistrer ou récupérer son code d'intégration.</p>
+      <p style="margin-top:12px">Voici cinq <b>exemples types</b>, un par usage de Comparo : comparer la même vue <b>avant et après</b> un événement, comparer une image <b>brute et annotée</b>, poser une question en <b>mode quiz</b>, montrer <b>deux regards sur le même lieu ou le même objet</b>, et faire défiler <b>plusieurs couches d'un même lieu ou d'un même objet</b>. Ils servent à repérer ce que l'outil permet de faire avant de créer vos propres comparaisons. « Présenter » ouvre l'exemple en grand (avec Précédent / Suivant) ; « Charger dans l'éditeur » le met dans le formulaire pour le modifier, l'enregistrer ou récupérer son code d'intégration.</p>
       <p style="margin-top:6px">Pour trouver d'autres comparaisons prêtes à l'emploi, classées par matière, <a href="#" id="exToCat">ouvrez le Catalogue</a>.</p>
       <p class="pinleg"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span>En direct : les images sont téléchargées directement depuis les serveurs de cartes (IGN, BRGM…) et peuvent mettre quelques secondes à s'afficher.</span></p>
       <p class="pinleg"><span class="pin cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5-1.1A5 5 0 0 1 17.5 19z"/></svg></span><span>Dans le cloud : les images sont des fichiers hébergés en ligne avec Comparo.</span></p>
@@ -440,7 +440,7 @@
       <button type="button" data-close="catalogue" aria-label="Fermer">✕</button>
     </div>
     <div class="dlg-b">
-      <p style="margin-top:12px">Une banque de comparaisons prêtes à l'emploi. « Présenter » l'ouvre en grand, « Ajouter » la range dans vos comparaisons pour la retrouver, la partager ou l'intégrer.</p>
+      <p style="margin-top:12px">Une banque de comparaisons prêtes à l'emploi. « Présenter » l'ouvre en grand, « Ajouter à mes comparaisons » la range dans votre liste pour la retrouver, la partager ou l'intégrer.</p>
       <p class="pinleg"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span>En direct : les images sont téléchargées directement depuis les serveurs de cartes (IGN, BRGM…) et peuvent mettre quelques secondes à s'afficher.</span></p>
       <p class="pinleg"><span class="pin cloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5-1.1A5 5 0 0 1 17.5 19z"/></svg></span><span>Dans le cloud : les images sont des fichiers hébergés en ligne avec Comparo.</span></p>
       <p id="catCount" style="margin:4px 0 6px;font-weight:700"></p>
@@ -506,13 +506,13 @@
         <li><b>Dropbox</b> : Partager &gt; Copier le lien (accès : « Toute personne disposant du lien »).</li>
         <li><b>Google Drive, en dépannage seulement</b> : Partager &gt; « Tous les utilisateurs disposant du lien » &gt; Copier le lien. Google Drive fonctionne souvent, mais Google peut bloquer l'affichage de ses images sur d'autres sites (navigateurs qui bloquent les cookies tiers, comme Safari, images très consultées, comptes d'établissement qui interdisent le partage public). Préférez Nextcloud ou Dropbox pour une comparaison destinée aux élèves.</li>
         <li><b>Attention à la durée de vie des liens :</b> sur Nextcloud, ouvrez les options du partage et vérifiez la date d'expiration (souvent imposée sur apps.education.fr). Si le partage expire, ou si le fichier est déplacé ou supprimé, la comparaison ne s'affichera plus nulle part, y compris dans les sites où vous l'avez intégrée.</li>
-        <li>Collez les deux liens ici : le comparateur les transforme tout seul en liens directs et vérifie que les tailles correspondent.</li>
+        <li>Collez les deux liens ici : Comparo les transforme tout seul en liens directs et vérifie que les tailles correspondent.</li>
       </ol>
 
       <h3>5. Présenter : barre, transparence et légende</h3>
       <ol>
         <li><b>La barre</b> : faites-la glisser, ou cliquez sur l'image. Un clic sur une étiquette affiche son image en entier.</li>
-        <li><b>La transparence</b> : cliquez sur le bouton aux <b>deux cercles</b>, en bas à droite de l'image. Un curseur, au-dessus de l'image, fait apparaître peu à peu une image sur l'autre. Le même bouton ramène la barre. Pour que la comparaison s'ouvre directement ainsi, choisissez <b>Transparence</b> dans « Type de comparaison » à la création.</li>
+        <li><b>La transparence</b> : cliquez sur le bouton aux <b>deux cercles</b>, en bas à droite de l'image. Un curseur, au-dessus de l'image, fait apparaître peu à peu une image sur l'autre. Le même bouton ramène la barre. Pour que la comparaison s'ouvre directement ainsi, choisissez <b>Transparence</b> dans « Mode d'affichage » à la création.</li>
         <li><b>La légende</b> : quand une carte thématique est affichée (types de roches, séismes, altitudes…), un bouton <b>Légende</b> apparaît en bas à gauche de l'image. Elle suit les cartes affichées. Il n'y en a pas pour les photos ni pour vos propres images.</li>
         <li><b>Plusieurs images</b> : quand il y en a plus de deux, chaque étiquette est un menu qui permet de choisir les images comparées.</li>
         <li><b>Mode quiz</b> : la transparence et la légende de l'image 2 n'apparaissent qu'après « Voir la réponse ».</li>
@@ -577,7 +577,7 @@
       <button type="button" id="ideasClose" aria-label="Fermer">✕</button>
     </div>
     <div class="dlg-b">
-      <p style="margin-top:12px">Cliquez sur une idée : le titre et les étiquettes se remplissent, il ne reste qu'à coller vos deux liens d'image.</p>
+      <p style="margin-top:12px">Cliquez sur une idée : le titre et les étiquettes se remplissent, il ne reste qu'à coller les liens de vos images.</p>
       <p class="pinleg"><span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg></span><span>Carte prête : la carte s'ouvre avec le lieu et les couches déjà choisis, sans image à chercher.</span></p>
       <p class="choix" id="choixType">1. Choix du type de comparaison</p>
       <div id="ideasTypes" class="cat-filters" role="group" aria-labelledby="choixType"></div>
@@ -634,8 +634,8 @@
     <textarea id="desc" maxlength="1000" placeholder="Ex. : Faites glisser la barre pour mesurer le recul du glacier en un siècle. Ce texte s'affiche sous la comparaison et sert de texte alternatif."></textarea>
     <div class="opts">
       <div>
-        <label>Type de comparaison</label>
-        <div class="seg" role="radiogroup" aria-label="Type de comparaison">
+        <label>Mode d'affichage</label>
+        <div class="seg" role="radiogroup" aria-label="Mode d'affichage">
           <label><input type="radio" name="orient" value="v" checked>Barre verticale</label>
           <label><input type="radio" name="orient" value="h">Barre horizontale</label>
           <label><input type="radio" name="orient" value="f">Transparence</label>
@@ -670,7 +670,7 @@
   <section id="shareCard" class="card hidden">
     <h2>Partager et intégrer</h2>
     <div class="tip" style="background:#fff8e1;border:1px solid #f3d98b;border-radius:8px;padding:10px 12px;font-size:14px">
-      <b>Durée de validité :</b> le lien et l'iframe fonctionnent tant que les deux images restent en ligne chez leur hébergeur. Ils cesseront de marcher si le partage expire (Nextcloud apps.education.fr impose souvent une date d'expiration : vérifiez-la ou repoussez-la dans les options du partage), si le partage est retiré, ou si le fichier est déplacé, renommé ou supprimé. Remplacer le fichier par une nouvelle version au même endroit garde en général le lien valide.
+      <b>Durée de validité :</b> le lien et l'iframe fonctionnent tant que les images restent en ligne chez leur hébergeur. Ils cesseront de marcher si le partage expire (Nextcloud apps.education.fr impose souvent une date d'expiration : vérifiez-la ou repoussez-la dans les options du partage), si le partage est retiré, ou si le fichier est déplacé, renommé ou supprimé. Remplacer le fichier par une nouvelle version au même endroit garde en général le lien valide.
     </div>
     <label for="shareUrl">Lien partageable</label>
     <div class="code">
@@ -710,7 +710,7 @@
     <ul id="list" class="list"></ul>
     <div class="tip" style="background:#eef4ff;border:1px solid #c9dafc;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px">
       <b>Où est gardée cette liste ?</b> Uniquement dans ce navigateur, sur cet appareil. Elle n'apparaît pas sur un autre ordinateur ou sur votre téléphone, et elle disparaît si vous videz les données de navigation (cookies, historique) ou utilisez la navigation privée.<br>
-      <b>Pour la sauvegarder ou la retrouver ailleurs :</b> cliquez sur « Exporter » pour télécharger un fichier de sauvegarde, puis sur l'autre appareil (ou après un nettoyage) cliquez sur « Importer » et choisissez ce fichier. Vous pouvez importer plusieurs fichiers à la suite : tout se cumule, sans doublons. Si une même comparaison a été modifiée entre deux sauvegardes, c'est la version la plus récente qui est gardée.<br>
+      <b>Pour la sauvegarder ou la retrouver ailleurs :</b> cliquez sur « Exporter ma liste » pour télécharger un fichier de sauvegarde, puis sur l'autre appareil (ou après un nettoyage) cliquez sur « Importer une sauvegarde » et choisissez ce fichier. Vous pouvez importer plusieurs fichiers à la suite : tout se cumule, sans doublons. Si une même comparaison a été modifiée entre deux sauvegardes, c'est la version la plus récente qui est gardée.<br>
       <b>Les liens partagés et les iframes ne dépendent pas de cette liste :</b> ils contiennent toute la comparaison et fonctionnent partout, tant que les images restent en ligne chez leur hébergeur.
     </div>
     <div class="btns">
@@ -1389,24 +1389,24 @@
 
   /* ---------- Exemples ---------- */
   const EXAMPLES = [
-    { cat: "Avant / après", a: "nagasaki-avant.jpg", b: "nagasaki-apres.jpg", w: 1600, h: 843, sub: "Histoire / Géographie",
+    { cat: "Avant / après : la même vue à deux moments", a: "nagasaki-avant.jpg", b: "nagasaki-apres.jpg", w: 1600, h: 843, sub: "Histoire / Géographie",
       ca: "Photo : armée américaine, National Archives (domaine public)", cb: "Photo : armée américaine, National Archives (domaine public)", t: "Nagasaki avant et après la bombe atomique du 9 août 1945", la: "Avant", lb: "Après",
       d: "Le quartier d'Urakami, à Nagasaki (Japon), vu d'avion avant puis après l'explosion de la bombe atomique américaine, le 9 août 1945 à 11 h 02. Repérez ce qui reste visible des deux côtés (la rivière, le pont, les routes, le stade) et ce qui a disparu : presque toutes les habitations. Sur la seconde photo, l'armée américaine a marqué le point situé juste sous l'explosion (« Ground zero ») et tracé des cercles à 1 000 et 2 000 pieds de ce point, soit environ 300 et 600 m. Bilan : environ 40 000 morts sur le coup et plus de 70 000 selon le chiffre retenu par la ville.",
       credit: "Photos : armée américaine, National Archives (États-Unis), domaine public, via Wikimedia Commons. Superposition ajustée pour Comparo." },
-    { cat: "Brute / annotée", a: "graphique-brut.jpg", b: "graphique-annote.jpg", w: 1600, h: 1000, sub: "SVT / Maths / Physique",
+    { cat: "Brute / annotée : la même image, avec et sans explications", a: "graphique-brut.jpg", b: "graphique-annote.jpg", w: 1600, h: 1000, sub: "SVT / Maths / Physique-chimie",
       ca: "Graphique : Comparo", cb: "Graphique : Comparo", t: "Lire un graphique : activité d'une enzyme selon la température", la: "Graphique brut", lb: "Graphique annoté",
       d: "Le même graphique, brut puis annoté : axes et unités mis en évidence, lecture de l'optimum (37 °C) et d'un point (20 °C) avec les pointillés de lecture, interprétation de la chute au-delà de 50 °C.",
       credit: "Graphique réalisé pour Comparo (données illustratives), libre de droits." },
-    { cat: "Mode quiz", a: "fond-oeil-brut.jpg", b: "fond-oeil-annote.jpg", w: 1000, h: 1000, sub: "Quiz · SVT",
+    { cat: "Mode quiz : chercher avant de voir la réponse", a: "fond-oeil-brut.jpg", b: "fond-oeil-annote.jpg", w: 1000, h: 1000, sub: "Quiz · SVT",
       ca: "Photo : M. Häggström (CC0)", cb: "Photo : M. Häggström (CC0) · annotations Comparo", t: "Quiz : repérer les structures du fond d'œil", la: "À toi de chercher", lb: "Correction",
       q: "Repère la papille optique (tache aveugle) et la macula. Laquelle permet la vision la plus nette ?",
       d: "Mode quiz : l'élève observe d'abord la photographie seule et cherche les structures demandées, puis clique sur « Voir la réponse » pour faire apparaître l'image annotée.",
       credit: "Photo : Mikael Häggström, domaine public (CC0), via Wikimedia Commons." },
-    { cat: "Deux regards sur la même image", a: "histologie-brute.jpg", b: "histologie-noyaux.jpg", w: 1024, h: 1024, sub: "SVT",
+    { cat: "Deux regards sur le même lieu ou le même objet", a: "histologie-brute.jpg", b: "histologie-noyaux.jpg", w: 1024, h: 1024, sub: "SVT",
       ca: "Image : CMMI, via scikit-image", cb: "Image : CMMI · traitement scikit-image", t: "Coupe de côlon au microscope : coloration complète et noyaux seuls", la: "Coloration complète", lb: "Noyaux seuls",
       d: "Coupe de glandes du côlon. En brun, une protéine révélée par immunohistochimie ; en bleu, les noyaux colorés à l'hématoxyline. À droite, la couleur brune a été retirée par traitement numérique pour ne garder que les noyaux.",
       credit: "Image : Center for Microscopy And Molecular Imaging (CMMI), sans restriction de droits connue, via scikit-image." },
-    { cat: "Plusieurs couches d'un même lieu", a: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg", b: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOLOGIE&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", w: 1600, h: 1000, sub: "SVT / Géographie / Histoire",
+    { cat: "Plusieurs couches d'un même lieu ou d'un même objet", a: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/jpeg", b: "https://geoservices.brgm.fr/geologie?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOLOGIE&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", w: 1600, h: 1000, sub: "SVT / Géographie / Histoire",
       la: "Vue aérienne", lb: "Carte géologique",
       x: [
         { u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLES=&CRS=EPSG:3857&BBOX=323499,5739935,336402,5747999&WIDTH=1600&HEIGHT=1000&FORMAT=image/png", c: "© IGN – Géoplateforme", l: "Plan IGN" },
@@ -1527,7 +1527,7 @@
       ["SVT / Géographie", "Recul d'un glacier", "Mer de Glace, glacier d'Aletsch : photo ancienne et récente", "1900", "Aujourd'hui"],
       ["SVT", "Éruption volcanique", "Mont Saint Helens en 1980, ou paysage avant et après une coulée de lave"],
       ["Histoire", "Ville détruite puis reconstruite", "Le Havre, Saint-Malo, Oradour… 1944 et aujourd'hui", "1944", "Aujourd'hui"],
-      ["Arts / Histoire", "Restauration d'une œuvre", "Tableau ou monument avant et après restauration"],
+      ["Histoire des arts / Histoire", "Restauration d'une œuvre", "Tableau ou monument avant et après restauration"],
       ["SVT / Géographie", "Forêt avant et après un incendie", "Images Sentinel-2 d'un massif incendié, puis la repousse"],
       ["SVT", "Croissance d'une plante", "Même cadrage au jour 0 et au jour 10 (germination, tropisme)", "J0", "J+10"],
       ["SVT", "Saisons et phénologie", "Même arbre ou forêt en hiver et en été", "Hiver", "Été"],
@@ -1540,12 +1540,12 @@
       ["SVT", "Radiographie ou IRM", "Squelette, fracture, cerveau : image médicale et structures nommées"],
       ["SVT", "Affleurement ou paysage géologique", "Photo de terrain puis couches, failles et plis tracés"],
       ["Géographie", "Paysage ou image satellite", "Ville, delta, littoral : photo, puis plans, éléments repérés ou croquis superposé"],
-      ["Arts / Histoire", "Œuvre d'art analysée", "Tableau puis lignes de force, personnages, symboles"],
+      ["Histoire des arts / Histoire", "Œuvre d'art analysée", "Tableau puis lignes de force, personnages, symboles"],
       ["Histoire", "Document historique", "Affiche, caricature ou manuscrit, puis éléments à décrypter ou texte transcrit"],
       ["Physique-chimie", "Expérience ou montage", "Photo du montage puis noms du matériel et schéma électrique"],
       ["Physique-chimie", "Chronophotographie", "Mouvement brut puis positions pointées et vecteurs vitesse"],
-      ["Mathématiques", "Géométrie dans le réel", "Bâtiment ou objet puis figures, axes de symétrie, angles"],
-      ["Mathématiques / SVT / Physique-chimie", "Lire un graphique", "Axes et unités surlignés, lecture d'un point, tangente ou asymptote, interprétation", "Graphique brut", "Graphique annoté"],
+      ["Maths", "Géométrie dans le réel", "Bâtiment ou objet puis figures, axes de symétrie, angles"],
+      ["Maths / SVT / Physique-chimie", "Lire un graphique", "Axes et unités surlignés, lecture d'un point, tangente ou asymptote, interprétation", "Graphique brut", "Graphique annoté"],
       ["Français / Langues", "Texte ou manuscrit", "Page brute puis surlignages et annotations d'analyse"],
       ["Musique", "Partition à analyser", "Partition seule, puis thèmes, nuances et entrées des instruments repérés"],
     ]},
@@ -1554,7 +1554,7 @@
       ["SVT", "Où sont les volcans ?", "Monde : le relief de la Terre, puis les volcans et les limites des plaques", { z: 1, n: "Où sont les volcans ?", k: ["wgebco", "wvolcpl"], q: "Observe le relief des terres et des océans. Où places-tu les volcans ? Pourquoi ?" }],
       ["SVT", "Nommer les structures", "Cellule, organe ou fond d'œil sans légende, puis la correction", , , { q: "Repère et nomme les structures que tu reconnais." }],
       ["Physique-chimie", "Prévoir le résultat", "Le montage au départ, puis à la fin de l'expérience", "Début", "Fin", { q: "Que va-t-il se passer ? Écris ton hypothèse avant de voir le résultat." }],
-      ["Mathématiques", "De la figure à la preuve", "La figure et la question, puis la solution rédigée", "Question", "Solution", { q: "Quelle longueur manque ? Justifie ta réponse." }],
+      ["Maths", "De la figure à la preuve", "La figure et la question, puis la solution rédigée", "Question", "Solution", { q: "Quelle longueur manque ? Justifie ta réponse." }],
       ["Langues / Français", "Le mot juste", "Une scène ou des objets, puis les mots de vocabulaire", , , { q: "Comment s'appellent les éléments de cette image ?" }],
     ]},
     { nom: "Deux regards", cat: "Deux regards sur le même lieu ou le même objet", hint: "Même cadrage, mais deux façons de voir : capteur, éclairage, type de carte.", la: "Vue 1", lb: "Vue 2", items: [
@@ -1569,13 +1569,13 @@
       ["SVT / SNT", "Image couleur et canal vert", "Photo du fond d'œil puis sa seule composante verte, contraste renforcé : les vaisseaux ressortent", "Couleur", "Canal vert"],
       ["SVT", "Lumière naturelle et polarisée", "Lame mince observée en LPNA puis en LPA", "LPNA", "LPA"],
       ["Physique-chimie", "Le ciel dans deux longueurs d'onde", "Nébuleuse vue par Hubble (visible) et par James Webb (infrarouge)", "Hubble", "James Webb"],
-      ["Arts / Physique-chimie", "Ce que cache un tableau", "Tableau en lumière visible, puis en infrarouge ou aux rayons X : dessin préparatoire, repentirs", "Visible", "Rayons X"],
+      ["Histoire des arts / Physique-chimie", "Ce que cache un tableau", "Tableau en lumière visible, puis en infrarouge ou aux rayons X : dessin préparatoire, repentirs", "Visible", "Rayons X"],
       ["Histoire / Langues", "Vestiges et reconstitution", "Forum romain, temple, château fort : la ruine, puis sa restitution en dessin ou en 3D", "Vestiges", "Reconstitution"],
     ]},
     { nom: "Plusieurs couches", cat: "Plusieurs couches d'un même lieu ou d'un même objet", hint: "De 3 à 6 images superposées : un menu sur chaque étiquette choisit les deux images comparées.", la: "Image 1", lb: "Image 2", items: [
       ["Histoire / Géographie", "Cartes anciennes et carte actuelle", "France : Lyon sur la carte de Cassini, la carte d'état-major et le plan IGN", { z: 0, n: "Lyon du XVIIIe siècle à aujourd'hui", at: [45.757, 4.835, 10000], k: ["cassini", "em", "plan"] }],
       ["SVT", "Un océan, trois couches", "Monde : l'Atlantique, relief, âge des fonds, puis séismes et plaques", { z: 1, n: "L'océan Atlantique : relief, âge des fonds et séismes", at: [15, -40, 1e7], k: ["wgebco", "wages", "wseispl"] }],
-      ["Arts", "Un même motif, plusieurs lumières", "Série de Monet : la cathédrale de Rouen le matin, en plein soleil, par temps gris", "Matin", "Plein soleil", { x: ["Temps gris"] }],
+      ["Histoire des arts", "Un même motif, plusieurs lumières", "Série de Monet : la cathédrale de Rouen le matin, en plein soleil, par temps gris", "Matin", "Plein soleil", { x: ["Temps gris"] }],
       ["SVT", "Un organe, plusieurs imageries", "Même coupe : schéma, scanner et IRM", "Schéma", "Scanner", { x: ["IRM"] }],
     ]},
   ];
@@ -2423,7 +2423,7 @@
     const shown = CAT.filter(x => !catFilter || (x.m || []).includes(catFilter));
     const pl = n => n + " comparaison" + (n > 1 ? "s" : "") + " disponible" + (n > 1 ? "s" : "");
     $("catCount").textContent = catFilter ? `${pl(shown.length)} en ${catFilter}, sur ${CAT.length} au total` : pl(CAT.length);
-    const cats = [...new Set(shown.map(x => x.cat))];
+    const cats = [...new Set([...IDEAS.map(g => g.cat), ...shown.map(x => x.cat)])].filter(k => shown.some(x => x.cat === k));   // même ordre des types que dans les Idées
     for (const cat of cats) {
       const h = document.createElement("li"); h.className = "ex-cat"; h.textContent = cat; ul.appendChild(h);
       for (const x of shown.filter(y => y.cat === cat)) {
@@ -2483,7 +2483,7 @@
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "avant-apres-sauvegarde-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.download = "comparo-sauvegarde-" + new Date().toISOString().slice(0, 10) + ".json";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     setMsg($("ioMsg"), `${list.length} comparaison${list.length > 1 ? "s" : ""} exportée${list.length > 1 ? "s" : ""}. Le fichier est dans vos téléchargements.`, "ok");
@@ -2504,7 +2504,7 @@
       for (const x of incoming) {
         if (!x || typeof x.a !== "string" || typeof x.b !== "string") { invalid++; continue; }
         const item = {};
-        for (const k of ["id", "a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "x", "q", "created", "updated"]) if (x[k] !== undefined) item[k] = x[k];
+        for (const k of ["id", "a", "b", "t", "d", "la", "lb", "o", "p", "w", "h", "x", "q", "ca", "cb", "created", "updated"]) if (x[k] !== undefined) item[k] = x[k];
         let i = item.id ? list.findIndex(y => y.id === item.id) : -1;
         if (i < 0) i = list.findIndex(y => pair(y) === pair(item));
         if (i >= 0) {
@@ -2526,7 +2526,7 @@
       if (invalid) parts.push(invalid + " invalide" + (invalid > 1 ? "s" : "") + " ignorée" + (invalid > 1 ? "s" : ""));
       setMsg($("ioMsg"), parts.join(", ") + ".", "ok");
     } catch {
-      setMsg($("ioMsg"), "Ce fichier n'est pas une sauvegarde valide du comparateur.", "err");
+      setMsg($("ioMsg"), "Ce fichier n'est pas une sauvegarde valide de Comparo.", "err");
     }
   });
 
