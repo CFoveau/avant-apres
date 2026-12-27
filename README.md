@@ -193,6 +193,10 @@ Après avoir enregistré une comparaison, copiez l'un des deux codes proposés e
 
 </details>
 
+## Signaler une anomalie
+
+Malgré les précautions prises pour proposer des couches de cartes en ligne automatiquement, un problème reste possible. Si vous constatez une anomalie, n'hésitez pas à la signaler dans les [Issues](https://github.com/CFoveau/avant-apres/issues) du dépôt.
+
 ## Crédits des images
 
 - **Fond d'œil** : Mikael Häggström, domaine public (CC0), via Wikimedia Commons. Canal vert : traitement scikit-image.
