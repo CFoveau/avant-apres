@@ -470,8 +470,8 @@
         <li>Cliquez sur <b>Remplir la comparaison</b> : les liens, les étiquettes et les crédits se remplissent tout seuls.</li>
       </ol>
       <table>
-        <tr><td>France</td><td>41 couches, de 500 m à 500 km de large : photos aériennes (huit périodes de 1950-1965 à aujourd'hui, et infrarouge), cartes anciennes et actuelles, relief et sols, géologie, séismes, risques, forêts et nature, occupation du sol.</td></tr>
-        <tr><td>Monde</td><td>31 couches, de 10 km de large à la Terre entière : relief et pays, séismes et volcans, géologie et plaques, images satellite, climat, végétation et sols, population.</td></tr>
+        <tr><td>France</td><td>44 couches, de 500 m à 500 km de large : photos aériennes (huit périodes de 1950-1965 à aujourd'hui, et infrarouge), cartes anciennes et actuelles, relief et sols, géologie, séismes, risques, forêts et nature, occupation du sol.</td></tr>
+        <tr><td>Monde</td><td>32 couches, de 10 km de large à la Terre entière : relief et pays, séismes et volcans, géologie et plaques, images satellite, climat, végétation, sols et eaux, population.</td></tr>
         <tr><td>Planètes</td><td>Lune, Mars, Mercure, Vénus, Titan, Pluton et Charon : choisissez un astre, puis un site connu dans la liste. Photos des sondes, altitudes, infrarouge ou radar selon l'astre.</td></tr>
       </table>
       <p><b>Une vignette est blanche ?</b> La couche n'a en général pas de données à cet endroit : choisissez-en une autre.</p>
@@ -566,7 +566,7 @@
       <div class="maptabs" id="mapTabs" role="tablist" aria-label="Familles de couches"></div>
       <div class="mapfam" id="mapLayers"></div>
       <p style="font-size:12px" data-zone="">Couches publiques de l'IGN, du BRGM, de Géorisques, de l'INPN, du Gis Sol, de l'Insee et de leurs partenaires, pour la France métropolitaine. Les cartes thématiques sont posées sur le plan IGN, avec un bouton Légende dans la comparaison. Elles servent à l'étude en classe et ne remplacent pas un document officiel sur les risques. Les photos aériennes anciennes ne couvrent pas tout le territoire et mettent plus de temps à s'afficher ; la carte de Cassini est un document ancien au tracé approximatif.</p>
-      <p style="font-size:12px" data-zone="1" hidden>Couches publiques de la NASA, de la NOAA, de GEBCO, de la CCGM (Commission de la carte géologique du monde) et d'EOX, à partir de données Copernicus et OpenStreetMap. Les cartes thématiques sont posées sur le relief mondial, avec un bouton Légende dans la comparaison. Les séismes et les volcans mettent quelques secondes à s'afficher. Sur une carte du monde entier, les régions proches des pôles paraissent beaucoup plus grandes qu'en réalité ; la largeur indiquée est celle du centre de la vue. L'image satellite 2025 est réservée à un usage non commercial.</p>
+      <p style="font-size:12px" data-zone="1" hidden>Couches publiques de la NASA, de la NOAA, du JRC (Commission européenne), de GEBCO, de la CCGM (Commission de la carte géologique du monde) et d'EOX, à partir de données Copernicus et OpenStreetMap. Les cartes thématiques sont posées sur le relief mondial, avec un bouton Légende dans la comparaison. Les séismes et les volcans mettent quelques secondes à s'afficher. Sur une carte du monde entier, les régions proches des pôles paraissent beaucoup plus grandes qu'en réalité ; la largeur indiquée est celle du centre de la vue. L'image satellite 2025 est réservée à un usage non commercial.</p>
       <p style="font-size:12px" data-zone="2" hidden>Couches publiques d'USGS Astrogeology (service géologique américain), à partir des données de la NASA, de la JAXA et de l'ESA. Seuls les astres qui ont au moins deux vues à comparer sont proposés. Les couleurs des altitudes sont celles des producteurs ; la légende indique seulement le plus bas et le plus haut. Sur une vue de l'astre entier, les régions proches des pôles sont très étirées ; la largeur indiquée est celle du centre de la vue.</p>
       <div class="mapbar"><div class="mapsel"><b id="mapNb"></b><span id="mapSel"></span></div><button type="button" class="primary" id="mapGo" disabled>Remplir la comparaison</button><p class="msg" id="mapMsg"></p></div>
     </div>
@@ -833,6 +833,7 @@
   const LEG_ALTI_MARS = degrade("6a1fa8 2a2fd0 1f7fe8 20d8b0 30d820 e8f020 ffa020 e05030 8a4a40 ffffff", ["plus bas", "moyen", "plus haut"]);
   const LEG_ALTI_LUNE = degrade("6a40b8 5a6fd0 48b0c8 40c090 70c040 c0c030 e07030 d84030", ["plus bas", "moyen", "plus haut"]);
   const LEG_ALTI_VENUS = degrade("3a30a0 2a60b0 2f8f50 8a9a40 c06040 e07080 f8d8e8", ["plus bas", "moyen", "plus haut"]);
+  const LEG_EAUX = [["#0000dd", "Eau permanente"], ["#22b14c", "Nouvelle eau permanente"], ["#d12d3e", "Eau permanente disparue"], ["#99d9ea", "Eau saisonnière"], ["#b5e61d", "Nouvelle eau saisonnière"], ["#e6a1aa", "Eau saisonnière disparue"], ["#ff7f27", "Saisonnière devenue permanente"], ["#ffc90e", "Permanente devenue saisonnière"], ["#7f7f7f", "Eau permanente éphémère"], ["#c3c3c3", "Eau saisonnière éphémère"]];
   const LEG_SOL = [["#218a21", "Forêt de conifères persistante"], ["#31cc31", "Forêt de feuillus persistante (dont tropicale)"], ["#98cc31", "Forêt de conifères caduque"], ["#96fa96", "Forêt de feuillus caduque"], ["#8dba8d", "Forêt mixte"], ["#ba8d8d", "Arbustes denses"], ["#f5deb3", "Arbustes clairsemés"], ["#daeb9d", "Savane boisée"], ["#ffd500", "Savane"], ["#f0b967", "Prairies"], ["#4783b5", "Zones humides"], ["#faef73", "Cultures"], ["#999356", "Cultures et végétation naturelle"], ["#ff0000", "Villes"], ["#ffffff", "Neige et glace"], ["#bfbfbd", "Sol nu, désert"], ["#86cae3", "Eau"]];
   // k : code de la couche, écrit dans les liens courts déjà partagés. Ne jamais le renommer ni le réutiliser, ni retirer une couche de la liste.
   const MAP_LAYERS = [   // dans l'ordre : la première couche cochée devient l'image 1
@@ -872,10 +873,13 @@
     { g: "v", k: "humides", n: "Zones humides probables", h: "estimées par calcul", l: "Zones humides probables", c: "© OFB / PatriNat", bg: 2, leg: [["#599ebc", "Zone humide probable"], ["#2579ff", "Eau (lacs, étangs, cours d'eau)"]], u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=OFB_ZONES-HUMIDES-PROBABLES&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "v", k: "znieff", n: "ZNIEFF de type 1", h: "secteurs riches en espèces", l: "ZNIEFF de type 1", c: "© INPN / PatriNat", bg: 2, leg: [["#008714", "ZNIEFF de type 1"]], u: "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=Patrinat_ZNIEFF1_France&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "v", k: "natura", n: "Natura 2000", h: "habitats et oiseaux", l: "Natura 2000", c: "© INPN / PatriNat", bg: 2, leg: [["#d4b01c", "Directive Habitats-Faune-Flore"], ["#a7c827", "Directive Oiseaux"]], u: "https://data.geopf.fr/wms-v/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=,&CRS=EPSG:3857&LAYERS=Patrinat_SIC_France,Patrinat_ZPS_France&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { g: "t", k: "sol19", n: "Occupation du sol", h: "XIXe siècle ; dans beaucoup de départements, les forêts seules", l: "Occupation du sol, XIXe siècle", c: "BD CARTO État-major © IGN – Géoplateforme", bg: 1, leg: "https://data.geopf.fr/annexes/ressources/legendes/BDCARTO_ETAT-MAJOR-legend.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=BDCARTO_ETAT-MAJOR.NIVEAU3&FORMAT=image/png" },
     { g: "t", k: "clc90", n: "Occupation du sol", h: "1990, CORINE Land Cover", l: "Occupation du sol 1990", c: "CORINE Land Cover © SDES / UE Copernicus", leg: "https://data.geopf.fr/annexes/ressources/legendes/CLC_FR.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=LANDCOVER.CLC90_FR&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "t", k: "clc18", n: "Occupation du sol", h: "2018, CORINE Land Cover", l: "Occupation du sol 2018", c: "CORINE Land Cover © SDES / UE Copernicus", leg: "https://data.geopf.fr/annexes/ressources/legendes/CLC_FR.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=LANDCOVER.CLC18_FR&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "t", k: "cosia17", n: "Couverture du sol détaillée", h: "2017-2020, lente à charger", l: "Couverture du sol 2017-2020", c: "CoSIA © IGN – Géoplateforme", mx: 20000, leg: "https://data.geopf.fr/annexes/ressources/legendes/CoSIA-legend.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=IGNF_COSIA_2017-2020&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "t", k: "cosia21", n: "Couverture du sol détaillée", h: "2021-2023, lente à charger", l: "Couverture du sol 2021-2023", c: "CoSIA © IGN – Géoplateforme", mx: 20000, leg: "https://data.geopf.fr/annexes/ressources/legendes/CoSIA-legend.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=IGNF_COSIA_2021-2023&FORMAT=image/png&TRANSPARENT=TRUE" },
+    { g: "t", k: "urb17", n: "Espaces urbanisés", h: "2017-2020, villes, villages et routes", l: "Espaces urbanisés 2017-2020", c: "OCS GE © IGN – Géoplateforme", tw: 1200, leg: "https://data.geopf.fr/annexes/ressources/legendes/OCSGE_espaces-urbanises-legend.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=OCSGE.URBA_2017-2020&FORMAT=image/png" },
+    { g: "t", k: "urb21", n: "Espaces urbanisés", h: "2021-2023, villes, villages et routes", l: "Espaces urbanisés 2021-2023", c: "OCS GE © IGN – Géoplateforme", tw: 1200, leg: "https://data.geopf.fr/annexes/ressources/legendes/OCSGE_espaces-urbanises-legend.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=OCSGE.URBA_2021-2023&FORMAT=image/png" },
     { g: "t", k: "rpg", n: "Parcelles agricoles", h: "2025, grandes catégories de cultures", l: "Parcelles agricoles 2025", c: "RPG © Ministère de l'Agriculture", bg: 2, mn: 10000, leg: "https://data.geopf.fr/annexes/ressources/legendes/LANDUSE-AGRICULTURE-legend.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=IGNF_RPG_GRANDES-CATEGORIES-PARCELLES_2025&FORMAT=image/png&TRANSPARENT=TRUE" },
     { g: "t", k: "pop", n: "Densité de population", h: "Insee", l: "Densité de population", c: "© Insee", bg: 2, leg: "https://data.geopf.fr/annexes/ressources/legendes/INSEE.FILOSOFI.POPULATION-tot-legend-2017.png", u: "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=INSEE.FILOSOFI.POPULATION&FORMAT=image/png&TRANSPARENT=TRUE" },
     // Couches mondiales (w: 1), proposées quand on choisit « Monde »
@@ -908,6 +912,7 @@
     { w: 1, g: "wv", k: "wndvi7", n: "Activité de la végétation", h: "juillet 2024 (indice NDVI)", l: "Végétation, juillet 2024", c: "NASA EOSDIS GIBS / MODIS", bg: 1, mn: 200000, leg: LEG_NDVI, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MODIS_Terra_L3_NDVI_16Day&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-07-11" },
     { w: 1, g: "wv", k: "wsol2001", n: "Occupation du sol", h: "2001, forêts, savanes, cultures, déserts", l: "Occupation du sol 2001", c: "NASA EOSDIS GIBS / MODIS", mn: 200000, leg: LEG_SOL, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2001-01-01" },
     { w: 1, g: "wv", k: "wsol2024", n: "Occupation du sol", h: "2024, forêts, savanes, cultures, déserts", l: "Occupation du sol 2024", c: "NASA EOSDIS GIBS / MODIS", mn: 200000, leg: LEG_SOL, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual&FORMAT=image/png&TRANSPARENT=TRUE&TIME=2024-01-01" },
+    { w: 1, g: "wv", k: "weaux", n: "Eaux disparues ou apparues", h: "lacs, rivières et barrages, de 1984 à 2021", l: "Eaux, changements 1984-2021", c: "Source : EC JRC / Google", bg: 1, leg: LEG_EAUX, u: "https://storage.googleapis.com/global-surface-water/tiles2021/transitions?REQUEST=GetMap&LAYERS=transitions&TUILES=13" },
     { w: 1, g: "wp", k: "wpop2000", n: "Densité de population", h: "2000", l: "Population 2000", c: "NASA EOSDIS GIBS / CIESIN GPWv4", bg: 1, mn: 200000, leg: LEG_POP, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GPW_Population_Density_2000&FORMAT=image/png&TRANSPARENT=TRUE" },
     { w: 1, g: "wp", k: "wpop2020", n: "Densité de population", h: "2020", l: "Population 2020", c: "NASA EOSDIS GIBS / CIESIN GPWv4", bg: 1, mn: 200000, leg: LEG_POP, u: "https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&LAYERS=GPW_Population_Density_2020&FORMAT=image/png&TRANSPARENT=TRUE" },
     // Planètes et lunes (w: 2, b : astre) : seulement les astres qui ont au moins deux vues différentes à comparer
@@ -915,6 +920,7 @@
     { w: 2, b: "lune", g: "p-lune", k: "plola", n: "Altitudes", h: "du plus bas (violet) au plus haut (rouge)", l: "Altitudes", c: "USGS Astrogeology / NASA / GSFC", leg: LEG_ALTI_LUNE, on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/earth/moon_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=LOLA_color&FORMAT=image/jpeg" },
     { w: 2, b: "lune", g: "p-lune", k: "pkag", n: "Photo très détaillée", h: "sonde japonaise Kaguya, 2007-2009", l: "Photo (Kaguya)", c: "USGS Astrogeology / JAXA", u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/earth/moon_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=KaguyaTC_Ortho&FORMAT=image/jpeg" },
     { w: 2, b: "lune", g: "p-lune", k: "pclem", n: "Reflets du sol", h: "sonde Clementine, 1994 : mers sombres, sols clairs", l: "Reflets du sol (Clementine)", c: "USGS Astrogeology / NASA", u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/earth/moon_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=uv_v2&FORMAT=image/jpeg" },
+    { w: 2, b: "lune", g: "p-lune", k: "plomb", n: "Relief ombré", h: "la forme des cratères ; manque près des pôles", l: "Relief ombré", c: "USGS Astrogeology / NASA / JAXA", u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/earth/moon_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=LOLA_Kaguya_Shade&FORMAT=image/jpeg" },
     { w: 2, b: "mars", g: "p-mars", k: "pviking", n: "Mars en couleurs", h: "sondes Viking, vers 1976-1980", l: "Mars en couleurs (Viking)", c: "USGS Astrogeology / NASA", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mars/mars_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MDIM21_color&FORMAT=image/jpeg" },
     { w: 2, b: "mars", g: "p-mars", k: "pmola", n: "Altitudes", h: "des plaines du nord aux grands volcans", l: "Altitudes", c: "USGS Astrogeology / NASA / GSFC", leg: LEG_ALTI_MARS, on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mars/mars_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MOLA_color&FORMAT=image/jpeg" },
     { w: 2, b: "mars", g: "p-mars", k: "pomb", n: "Relief ombré", h: "sans couleur, la forme du terrain", l: "Relief ombré", c: "USGS Astrogeology / ESA / DLR / NASA", u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mars/mars_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=HRSC_MOLA_Blend_Hillshade&FORMAT=image/jpeg" },
@@ -954,6 +960,34 @@
     const L = themeOf(u); if (!L || !L.bg) return "";
     const q = new URL(u).searchParams;
     return `${MAP_LAYERS.find(z => z.k === (L.w ? "wgebco" : "plan")).u}&BBOX=${q.get("BBOX")}&WIDTH=${q.get("WIDTH")}&HEIGHT=${q.get("HEIGHT")}`;
+  }
+  // Couches servies en petits carreaux (TUILES = zoom maximal du producteur) : les carreaux du cadrage sont assemblés en une seule image
+  const enCarreaux = u => /^https:\/\/storage\.googleapis\.com\/.*[?&]TUILES=\d/.test(u || "");
+  const assemblees = new Map();
+  function assembler(u) {
+    if (assemblees.has(u)) return assemblees.get(u);
+    const U = new URL(u), q = U.searchParams, [x0, y0, x1, y1] = q.get("BBOX").split(",").map(Number), W = +q.get("WIDTH"), H = +q.get("HEIGHT");
+    const T = 40075016.68, z = Math.max(0, Math.min(+q.get("TUILES"), Math.round(Math.log2(T / (x1 - x0) * W / 256)))), n = 2 ** z, t = T / n;
+    const cv = document.createElement("canvas"), g = cv.getContext("2d"), jobs = [];
+    cv.width = W; cv.height = H; g.imageSmoothingEnabled = false;
+    const borne = v => Math.max(0, Math.min(n - 1, Math.floor(v)));
+    const px = i => Math.round((i * t - T / 2 - x0) / (x1 - x0) * W), py = j => Math.round((y1 - T / 2 + j * t) / (y1 - y0) * H);
+    for (let i = borne((x0 + T / 2) / t); i <= borne((x1 + T / 2) / t); i++) for (let j = borne((T / 2 - y1) / t); j <= borne((T / 2 - y0) / t); j++)
+      jobs.push(new Promise(res => {
+        const im = new Image(); im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer";
+        im.onload = () => { g.drawImage(im, px(i), py(j), px(i + 1) - px(i), py(j + 1) - py(j)); res(1); };
+        im.onerror = () => res(0);   // pas de carreau près des pôles
+        im.src = `${U.origin}${U.pathname}/${z}/${i}/${j}.png`;
+      }));
+    const p = Promise.all(jobs).then(r => { if (!r.includes(1)) throw new Error("aucun carreau"); return new Promise(res => cv.toBlob(res)); }).then(b => URL.createObjectURL(b));
+    assemblees.set(u, p); p.catch(() => assemblees.delete(u));
+    if (assemblees.size > 20) { const [k, v] = assemblees.entries().next().value; assemblees.delete(k); v.then(b => URL.revokeObjectURL(b), () => {}); }
+    return p;
+  }
+  function poser(img, u) {   // remplace img.src = u : assemble d'abord les couches en carreaux
+    img.voulue = u;
+    if (!enCarreaux(u)) { img.src = u; return; }
+    assembler(u).then(b => { if (img.voulue === u) img.src = b; }, () => { if (img.voulue === u) img.dispatchEvent(new Event("error")); });
   }
   function legendNode(L) {
     const d = document.createElement("div"), b = document.createElement("b");
@@ -1255,7 +1289,7 @@
       img.onload = () => res({ ok: true, w: img.naturalWidth, h: img.naturalHeight });
       img.onerror = () => res({ ok: false });
       img.referrerPolicy = "no-referrer";
-      img.src = src;
+      poser(img, src);
     });
     const load = async (img, src) => {
       setFond(img, src);
@@ -1540,8 +1574,8 @@
       const c = exComparison(x);
       const li = document.createElement("li"); li.className = "ex-card";
       const th = document.createElement("div"); th.className = "thumb";
-      const ia = new Image(); ia.src = c.a; ia.alt = ""; ia.loading = "lazy";
-      const ib = new Image(); ib.src = c.b; ib.alt = ""; ib.loading = "lazy"; ib.className = "b";
+      const ia = new Image(); poser(ia, c.a); ia.alt = ""; ia.loading = "lazy";
+      const ib = new Image(); poser(ib, c.b); ib.alt = ""; ib.loading = "lazy"; ib.className = "b";
       th.append(ia, ib);
       const body = document.createElement("div"); body.className = "body";
       const sub = document.createElement("span"); sub.className = "sub"; sub.textContent = x.sub;
@@ -1792,11 +1826,11 @@
           }
         };
         im.onerror = () => {
-          if (++k < urls.length) { im.src = urls[k]; return; }
+          if (++k < urls.length) { poser(im, urls[k]); return; }
           $("checkMsg").append(` L'image ${i + 3} (${z.l}) ne se charge pas.`);
           $("checkMsg").className = "msg err";
         };
-        im.src = urls[0];
+        poser(im, urls[0]);
       });
     });
   }
@@ -1901,7 +1935,7 @@
     for (const item of list) {
       const li = document.createElement("li");
       const img = document.createElement("img");
-      img.referrerPolicy = "no-referrer"; img.src = item.b; img.alt = "";
+      img.referrerPolicy = "no-referrer"; poser(img, item.b); img.alt = "";
       if (fondUrl(item.b)) img.style.background = `#fff url("${fondUrl(item.b)}") center / cover`;
       const t = document.createElement("div"); t.className = "t";
       const b = document.createElement("b"); b.textContent = item.t || item.d || "Sans titre";
@@ -1993,7 +2027,7 @@
     ["wg", "Géologie et plaques", "Les roches, l'âge des fonds océaniques et les limites des plaques. À regarder à l'échelle d'un océan ou d'un continent.", 1],
     ["wi", "Images satellite", "La Terre vue de l'espace, de jour et de nuit.", 1],
     ["wc", "Climat", "Températures, pluies et neige : comparez janvier et juillet.", 1],
-    ["wv", "Végétation et sols", "La végétation selon la saison, et ce qui couvre le sol en 2001 et en 2024.", 1],
+    ["wv", "Végétation, sols, eaux", "La végétation selon la saison, ce qui couvre le sol en 2001 et en 2024, et les eaux disparues ou apparues.", 1],
     ["wp", "Population", "Le nombre d'habitants au km², en 2000 et en 2020.", 1],
     ["p-lune", "Lune", "La Lune vue par les sondes. La face visible depuis la Terre est au centre de la carte.", 2],
     ["p-mars", "Mars", "Volcans géants, canyons et bassins d'impact.", 2],
@@ -2092,13 +2126,13 @@
       const w = largeur(), msg = w < (L.mn || 0) ? `Dézoomez : visible à partir de ${fmtW(L.mn)} de large` : w > (L.mx || Infinity) ? `Zoomez : visible jusqu'à ${fmtW(L.mx)} de large` : "";
       lab.classList.toggle("off", !!msg);
       const th = lab.querySelector(".th"); th.dataset.m = msg; th.classList.remove("ok", "ko");
-      if (msg) { if (im) { im.hidden = true; im.removeAttribute("src"); } th.classList.remove("ld"); th.style.background = ""; return; }
+      if (msg) { if (im) { im.hidden = true; im.voulue = ""; im.removeAttribute("src"); } th.classList.remove("ld"); th.style.background = ""; return; }
       if (!im) { im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.onerror = () => { im.hidden = true; const th = im.parentNode; th.classList.remove("ld"); th.classList.add("ko"); th.style.background = ""; }; im.onload = () => { im.parentNode.classList.remove("ld"); im.parentNode.classList.add("ok"); }; lab.querySelector(".th").appendChild(im); }
       im.hidden = false; im.parentNode.classList.add("ld");
       const u = mapUrl(L, L.tw || 320, L.tw ? L.tw / 1.6 : 200), f = fondUrl(mapUrl(L, 320, 200));
       th.style.background = f ? `#fff url("${f}") center / cover` : "";
       im.style.mixBlendMode = L.bg === 2 ? "multiply" : "";
-      im.src = u;
+      poser(im, u);
     });
   }
   const mapCard = L => `<label data-k="${L.k}"><div class="th"></div><div class="cap"><input type="checkbox" value="${L.k}"${L.on ? " checked" : ""}><span>${L.n}<small>${L.h}</small></span></div></label>`;
@@ -2477,8 +2511,8 @@
         const c = catComparison(x);
         const li = document.createElement("li"); li.className = "ex-card";
         const th = document.createElement("div"); th.className = "thumb";
-        const ia = new Image(); ia.src = thumbUrl(c.a); ia.alt = ""; ia.loading = "lazy";
-        const ib = new Image(); ib.src = thumbUrl(c.b); ib.alt = ""; ib.loading = "lazy"; ib.className = "b";
+        const ia = new Image(); poser(ia, thumbUrl(c.a)); ia.alt = ""; ia.loading = "lazy";
+        const ib = new Image(); poser(ib, thumbUrl(c.b)); ib.alt = ""; ib.loading = "lazy"; ib.className = "b";
         th.append(ia, ib);
         const body = document.createElement("div"); body.className = "body";
         const sub = document.createElement("span"); sub.textContent = (x.m || []).join(" / ");
