@@ -474,7 +474,7 @@
       <table>
         <tr><td>France</td><td>43 couches, de 500 m à 500 km de large : photos aériennes (huit périodes de 1950-1965 à aujourd'hui, et infrarouge), cartes anciennes et actuelles, relief et sols, géologie, séismes, risques, forêts et nature, occupation du sol.</td></tr>
         <tr><td>Monde</td><td>32 couches, de 10 km de large à la Terre entière : relief et pays, séismes et volcans, géologie et plaques, images satellite, climat, végétation, sols et eaux, population.</td></tr>
-        <tr><td>Planètes</td><td>Lune, Mars, Mercure, Vénus, Titan, Pluton et Charon : choisissez un astre, puis un site connu dans la liste. Photos des sondes, altitudes, infrarouge ou radar selon l'astre.</td></tr>
+        <tr><td>Planètes</td><td>Lune, Mars, Mercure, Vénus, Ganymède, Titan, Pluton et Charon : choisissez un astre, puis un site connu dans la liste. Photos des sondes, altitudes, infrarouge, radar ou carte géologique selon l'astre.</td></tr>
       </table>
       <p><b>Une vignette est blanche ?</b> La couche n'a en général pas de données à cet endroit : choisissez-en une autre.</p>
       <p><b>Pour changer le lieu ou les couches plus tard :</b> dans « Mes comparaisons », cliquez sur <b>Modifier / intégrer</b>. La carte se rouvre avec vos choix déjà cochés. Dans le formulaire, le bouton <b>Modifier sur la carte</b> fait la même chose.</p>
@@ -570,7 +570,7 @@
       <div class="mapfam" id="mapLayers"></div>
       <p style="font-size:12px" data-zone="">Couches publiques de l'IGN, du BRGM, de Géorisques, de l'INPN, du Gis Sol, de l'Insee et de leurs partenaires, pour la France métropolitaine. Les cartes thématiques sont posées sur le plan IGN, avec un bouton Légende dans la comparaison. Elles servent à l'étude en classe et ne remplacent pas un document officiel sur les risques. Les photos aériennes anciennes ne couvrent pas tout le territoire et mettent plus de temps à s'afficher ; la carte de Cassini est un document ancien au tracé approximatif.</p>
       <p style="font-size:12px" data-zone="1" hidden>Couches publiques de la NASA, de la NOAA, du JRC (Commission européenne), de GEBCO, de la CCGM (Commission de la carte géologique du monde) et d'EOX, à partir de données Copernicus et OpenStreetMap. Les cartes thématiques sont posées sur le relief mondial, avec un bouton Légende dans la comparaison. Les séismes et les volcans mettent quelques secondes à s'afficher. Sur une carte du monde entier, les régions proches des pôles paraissent beaucoup plus grandes qu'en réalité ; la largeur indiquée est celle du centre de la vue. L'image satellite 2025 est réservée à un usage non commercial.</p>
-      <p style="font-size:12px" data-zone="2" hidden>Couches publiques d'USGS Astrogeology (service géologique américain), à partir des données de la NASA, de la JAXA et de l'ESA. Seuls les astres qui ont au moins deux vues à comparer sont proposés. Les couleurs des altitudes sont celles des producteurs ; la légende indique seulement le plus bas et le plus haut. Sur une vue de l'astre entier, les régions proches des pôles sont très étirées ; la largeur indiquée est celle du centre de la vue.</p>
+      <p style="font-size:12px" data-zone="2" hidden>Couches publiques d'USGS Astrogeology (service géologique américain) et de NASA Trek, à partir des données de la NASA, de la JAXA et de l'ESA. Seuls les astres qui ont au moins deux vues à comparer sont proposés. Les couleurs des altitudes sont celles des producteurs ; la légende indique seulement le plus bas et le plus haut. Sur une vue de l'astre entier, les régions proches des pôles sont très étirées ; la largeur indiquée est celle du centre de la vue.</p>
       <div class="mapbar"><div class="mapsel"><b id="mapNb"></b><span id="mapSel"></span></div><button type="button" class="primary" id="mapGo" disabled>Remplir la comparaison</button><p class="msg" id="mapMsg"></p></div>
     </div>
   </dialog>
@@ -836,6 +836,12 @@
   const LEG_ALTI_MARS = degrade("6a1fa8 2a2fd0 1f7fe8 20d8b0 30d820 e8f020 ffa020 e05030 8a4a40 ffffff", ["plus bas", "moyen", "plus haut"]);
   const LEG_ALTI_LUNE = degrade("6a40b8 5a6fd0 48b0c8 40c090 70c040 c0c030 e07030 d84030", ["plus bas", "moyen", "plus haut"]);
   const LEG_ALTI_VENUS = degrade("3a30a0 2a60b0 2f8f50 8a9a40 c06040 e07080 f8d8e8", ["plus bas", "moyen", "plus haut"]);
+  // Carte géologique de Ganymède (USGS SIM 3237) : trois teintes par case = du plus ancien au plus récent
+  const teintes = (...c) => `linear-gradient(90deg, ${c.map((x, i) => `${x} ${Math.round(i * 100 / c.length)}% ${Math.round((i + 1) * 100 / c.length)}%`).join(", ")})`;
+  const LEG_GANYMEDE = [["", "Terrains sombres, les plus anciens"], ["#894444", "criblés de cratères"], ["#cd8966", "striés"], ["#d7b09e", "non détaillés"],
+    ["", "Terrains clairs (du plus ancien au plus récent)"], [teintes("#005ce6", "#73b2ff", "#bed2ff"), "à sillons"], [teintes("#00e6a9", "#73ffdf", "#beffe8"), "à relief atténué"], [teintes("#aa66cd", "#ca7af5", "#c29ed7"), "irréguliers"], ["#0084a8", "non détaillés"],
+    ["", "Impacts"], [teintes("#dc7e15", "#ffebaf", "#ffffd4"), "Cratères : dégradés, peu dégradés, frais"], ["#988523", "Cratères non datés"], [teintes("#1c48a9", "#ffbebe", "#4c7300"), "Anciens cratères aplatis : vieux, jeunes, non datés"], [teintes("#ff4500", "#ff7f7f", "#fff5f5"), "Grand bassin d'impact"],
+    ["#d4f2bf", "Terrain quadrillé ou centre de cratère aplati"], ["#ffffff", "Pas de données"]];
   const LEG_EAUX = [["#0000dd", "Eau permanente"], ["#22b14c", "Nouvelle eau permanente"], ["#d12d3e", "Eau permanente disparue"], ["#99d9ea", "Eau saisonnière"], ["#b5e61d", "Nouvelle eau saisonnière"], ["#e6a1aa", "Eau saisonnière disparue"], ["#ff7f27", "Saisonnière devenue permanente"], ["#ffc90e", "Permanente devenue saisonnière"], ["#7f7f7f", "Eau permanente éphémère"], ["#c3c3c3", "Eau saisonnière éphémère"]];
   const LEG_SOL = [["#218a21", "Forêt de conifères persistante"], ["#31cc31", "Forêt de feuillus persistante (dont tropicale)"], ["#98cc31", "Forêt de conifères caduque"], ["#96fa96", "Forêt de feuillus caduque"], ["#8dba8d", "Forêt mixte"], ["#ba8d8d", "Arbustes denses"], ["#f5deb3", "Arbustes clairsemés"], ["#daeb9d", "Savane boisée"], ["#ffd500", "Savane"], ["#f0b967", "Prairies"], ["#4783b5", "Zones humides"], ["#faef73", "Cultures"], ["#999356", "Cultures et végétation naturelle"], ["#ff0000", "Villes"], ["#ffffff", "Neige et glace"], ["#bfbfbd", "Sol nu, désert"], ["#86cae3", "Eau"]];
   // k : code de la couche, écrit dans les liens courts déjà partagés. Ne jamais le renommer ni le réutiliser, ni retirer une couche de la liste.
@@ -934,6 +940,8 @@
     { w: 2, b: "venus", g: "p-venus", k: "pmagc", n: "Surface au radar, colorisée", h: "sonde Magellan, 1990-1994", l: "Radar colorisé", c: "USGS Astrogeology / NASA / JPL", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MAGELLAN_color&FORMAT=image/jpeg" },
     { w: 2, b: "venus", g: "p-venus", k: "pmagt", n: "Altitudes", h: "bleu : bas, rose et blanc : haut", l: "Altitudes", c: "USGS Astrogeology / NASA / JPL", leg: LEG_ALTI_VENUS, on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MAGELLAN_topography&FORMAT=image/jpeg" },
     { w: 2, b: "venus", g: "p-venus", k: "pmag", n: "Surface au radar", h: "plus détaillée ; bandes blanches sans données", l: "Radar", c: "USGS Astrogeology / NASA / JPL", u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=MAGELLAN&FORMAT=image/jpeg" },
+    { w: 2, b: "ganymede", g: "p-ganymede", k: "pgan", n: "Photo de Ganymède", h: "sondes Voyager, 1979, et Galileo, 1995-2003 ; noir : pas de données", l: "Photo (Voyager, Galileo)", c: "USGS Astrogeology / NASA / JPL", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/jupiter/ganymede_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=GALILEO_VOYAGER&FORMAT=image/jpeg" },
+    { w: 2, b: "ganymede", g: "p-ganymede", k: "pgangeo", n: "Carte géologique", h: "terrains sombres anciens, terrains clairs plus récents, cratères", l: "Carte géologique", c: "USGS (Collins et al., 2013) / NASA Trek", leg: LEG_GANYMEDE, on: true, u: "https://trek.nasa.gov/moon/arcgis/rest/services/ganymede/Ganymede_Voyager_GalileoSSI_GeologicMapUnits/MapServer/export?REQUEST=GetMap&format=png32&f=image" },
     { w: 2, b: "titan", g: "p-titan", k: "ptit", n: "Titan en infrarouge", h: "sonde Cassini, à travers la brume", l: "Infrarouge (Cassini)", c: "USGS Astrogeology / NASA / JPL", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/saturn/titan_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=CASSINI&FORMAT=image/jpeg" },
     { w: 2, b: "titan", g: "p-titan", k: "ptisar", n: "Titan au radar", h: "lacs d'hydrocarbures en noir ; blanc : pas de données", l: "Radar (Cassini)", c: "USGS Astrogeology / NASA / JPL", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/saturn/titan_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=Titan_HiSAR_Mosaic&FORMAT=image/jpeg" },
     { w: 2, b: "pluton", g: "p-pluton", k: "pplu", n: "Photo de Pluton", h: "sonde New Horizons, 2015", l: "Photo (New Horizons)", c: "USGS Astrogeology / NASA / JHUAPL / SwRI", on: true, u: "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&STYLES=&SRS=EPSG:4326&LAYERS=NEWHORIZONS_PLUTO_MOSAIC&FORMAT=image/jpeg" },
@@ -964,14 +972,34 @@
     return `${MAP_LAYERS.find(z => z.k === (L.w ? "wgebco" : "plan")).u}&BBOX=${q.get("BBOX")}&WIDTH=${q.get("WIDTH")}&HEIGHT=${q.get("HEIGHT")}`;
   }
   // Couches servies en petits carreaux (TUILES = zoom maximal du producteur) : les carreaux du cadrage sont assemblés en une seule image
-  const enCarreaux = u => /^https:\/\/storage\.googleapis\.com\/.*[?&]TUILES=\d/.test(u || "");
+  // NASA Trek : un serveur ArcGIS élargit le cadrage quand ses proportions en degrés ne sont pas celles de l'image ; on demande donc l'image aux proportions du cadrage, puis on l'étire
+  const aEtirer = u => /^https:\/\/trek\.nasa\.gov\/.*\/export\?/.test(u || "");
+  const enCarreaux = u => /^https:\/\/storage\.googleapis\.com\/.*[?&]TUILES=\d/.test(u || "") || aEtirer(u);
   const assemblees = new Map();
   function assembler(u) {
     if (assemblees.has(u)) return assemblees.get(u);
     const U = new URL(u), q = U.searchParams, [x0, y0, x1, y1] = q.get("BBOX").split(",").map(Number), W = +q.get("WIDTH"), H = +q.get("HEIGHT");
-    const T = 40075016.68, z = Math.max(0, Math.min(+q.get("TUILES"), Math.round(Math.log2(T / (x1 - x0) * W / 256)))), n = 2 ** z, t = T / n;
     const cv = document.createElement("canvas"), g = cv.getContext("2d"), jobs = [];
     cv.width = W; cv.height = H; g.imageSmoothingEnabled = false;
+    if (aEtirer(u)) {
+      // Le serveur s'arrête à 180° : un cadrage à cheval sur cette ligne est fait de deux morceaux
+      const d = (x1 - x0) / (y1 - y0), larg = Math.min(4000, Math.max(W, H * d)), haut = Math.max(1, Math.round(larg / d)), ech = haut / (y1 - y0);
+      g.imageSmoothingEnabled = true; q.delete("WIDTH"); q.delete("HEIGHT");
+      for (let k = Math.floor((x0 + 180) / 360); 360 * k - 180 < x1; k++) {
+        const a = Math.max(x0, 360 * k - 180), w = Math.max(1, Math.round((Math.min(x1, 360 * k + 180) - a) * ech)), b = a + w / ech;   // largeur en pixels entiers : proportions exactes
+        q.set("BBOX", [a - 360 * k, y0, b - 360 * k, y1].join(",")); q.set("size", `${w},${haut}`);
+        const src = U.href, X = (a - x0) / (x1 - x0) * W, L = (b - a) / (x1 - x0) * W;
+        jobs.push(new Promise(res => {
+          const im = new Image(); im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer";
+          im.onload = () => { g.drawImage(im, X, 0, L, H); res(1); };
+          im.onerror = () => res(0);
+          im.src = src;
+        }));
+      }
+      // un morceau manquant ferait passer la zone pour vide : on signale l'échec
+      return garder(u, cv, [Promise.all(jobs).then(r => r.includes(0) ? 0 : 1)]);
+    }
+    const T = 40075016.68, z = Math.max(0, Math.min(+q.get("TUILES"), Math.round(Math.log2(T / (x1 - x0) * W / 256)))), n = 2 ** z, t = T / n;
     const borne = v => Math.max(0, Math.min(n - 1, Math.floor(v)));
     const px = i => Math.round((i * t - T / 2 - x0) / (x1 - x0) * W), py = j => Math.round((y1 - T / 2 + j * t) / (y1 - y0) * H);
     for (let i = borne((x0 + T / 2) / t); i <= borne((x1 + T / 2) / t); i++) for (let j = borne((T / 2 - y1) / t); j <= borne((T / 2 - y0) / t); j++)
@@ -981,6 +1009,9 @@
         im.onerror = () => res(0);   // pas de carreau près des pôles
         im.src = `${U.origin}${U.pathname}/${z}/${i}/${j}.png`;
       }));
+    return garder(u, cv, jobs);
+  }
+  function garder(u, cv, jobs) {
     const p = Promise.all(jobs).then(r => { if (!r.includes(1)) throw new Error("aucun carreau"); return new Promise(res => cv.toBlob(res)); }).then(b => URL.createObjectURL(b));
     assemblees.set(u, p); p.catch(() => assemblees.delete(u));
     if (assemblees.size > 20) { const [k, v] = assemblees.entries().next().value; assemblees.delete(k); v.then(b => URL.revokeObjectURL(b), () => {}); }
@@ -1327,7 +1358,7 @@
   /* Lien court des comparaisons de cartes : codes des couches (m) et cadrage (z) au lieu des adresses complètes des images.
      Étiquettes et crédits n'y figurent que s'ils diffèrent de ceux de la couche : la, lb, l3… l6 et ca, cb, c3… c6 ; nc=1 : aucun crédit. */
   const suffixe = i => i < 2 ? "ab"[i] : i + 1;
-  const vueUrl = (L, box, w, h) => `${L.u}&BBOX=${box}&WIDTH=${w}&HEIGHT=${h}${/\/export\?/.test(L.u) ? `&size=${w},${h}` : ""}`;   // size : serveurs ArcGIS (NOAA)
+  const vueUrl = (L, box, w, h) => `${L.u}&BBOX=${box}&WIDTH=${w}&HEIGHT=${h}${/\/export\?/.test(L.u) ? `&size=${w},${h}` : ""}`;   // size : serveurs ArcGIS (NOAA, NASA Trek)
   const memeUrl = (u, v) => { const n = z => { const x = new URL(z); return x.origin + x.pathname + [...x.searchParams].map(String).sort().join("&"); }; return n(u) === n(v); };
   function carteCourte(c) {   // null : au moins une image n'est pas exactement celle que redonnerait le lien court
     const imgs = [{ u: c.a, l: c.la ?? "Avant", c: c.ca }, { u: c.b, l: c.lb ?? "Après", c: c.cb }, ...(c.x || []).filter(z => z && z.u)];
@@ -2035,6 +2066,7 @@
     ["p-mars", "Mars", "Volcans géants, canyons et bassins d'impact.", 2],
     ["p-mercure", "Mercure", "Une surface couverte de cratères.", 2],
     ["p-venus", "Vénus", "Ses nuages cachent le sol : les cartes viennent du radar.", 2],
+    ["p-ganymede", "Ganymède", "La plus grande lune de Jupiter et du Système solaire, faite de glace et de roche.", 2],
     ["p-titan", "Titan", "La plus grande lune de Saturne, avec ses lacs d'hydrocarbures près des pôles.", 2],
     ["p-pluton", "Pluton", "Survolée une seule fois, en 2015 : une partie n'a pas été vue.", 2],
     ["p-charon", "Charon", "La plus grande lune de Pluton, survolée en 2015.", 2],
@@ -2045,6 +2077,7 @@
     mars: { n: "Mars", r: 3389500, s: [["Olympus Mons", 18.65, -133.8, 1e6], ["Valles Marineris", -10, -65, 5e6], ["Bassin Hellas", -42.4, 70.5, 5e6], ["Cratère Jezero (Perseverance)", 18.4, 77.6, 2e5], ["Cratère Gale (Curiosity)", -5.4, 137.8, 5e5]] },
     mercure: { n: "Mercure", r: 2439400, s: [["Bassin Caloris", 31.5, 162, 2e6], ["Cratère Kuiper", -11.3, -31.2, 5e5], ["Cratère Debussy", -33.9, 12.5, 1e6], ["Bassin Rembrandt", -32.9, 87.9, 1e6]] },
     venus: { n: "Vénus", r: 6051800, s: [["Monts Maxwell", 65.2, 3.3, 2e6], ["Maat Mons (volcan)", 0.5, 194.6, 2e6], ["Terre d'Aphrodite", -5.8, 104.8, 1e7], ["Cratère Mead", 12.5, 57.2, 1e6]] },
+    ganymede: { n: "Ganymède", r: 2632345, s: [["Région de Galilée (terrain sombre)", 30, -130, 5e6], ["Uruk Sulcus (sillons)", 3.4, -160, 2e6], ["Cratère Tros", 11.1, -27.3, 1e6], ["Cratère Osiris", -38, -166.3, 1e6], ["Bassin Gilgamesh", -62.8, -124.8, 2e6]] },
     titan: { n: "Titan", r: 2574700, s: [["Mer du Kraken", 68, 50, 2e6], ["Mer de Ligeia", 79, 112, 1e6], ["Site de Huygens", -10.2, 167.7, 1e6]] },
     pluton: { n: "Pluton", r: 1188300, s: [["Plaine Spoutnik (glace d'azote)", 20, 178, 2e6], ["Wright Mons", -22, 173, 5e5]] },
     charon: { n: "Charon", r: 606000, s: [["Plaines et failles de l'équateur", 20, -10, 1e6]] },
